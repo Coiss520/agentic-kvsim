@@ -1,0 +1,556 @@
+# 实验记录（v0.12.0）
+
+记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18（Asia/Shanghai）；当前 v0.12.0
+
+## 环境
+
+- Windows + CPython 3.13.9
+- 代码：`agentic-kvsim 0.12.0`（当前工作区）
+- v0 运行时只依赖 Python 标准库
+- 测试依赖：`pytest`（53 项）
+- 真实 SGLang server：**已完成本地微验证（2026-12-18）**：SGLang v1.0.0
+  GPU 镜像 + Qwen2.5-0.5B，LRU token-ID 与聊天回放；官方固定模型、
+  长上下文和四策略真实 server 网格仍未对齐，见
+  [docs/13-real-server-calibration.md](13-real-server-calibration.md)
+- 本地 GPU：RTX 5060 8GB（sm_120，CUDA 12.8 toolkit）；仅适合短上下文
+  微校准，见 `docs/06-hardware-and-calibration.md`
+
+## 1. 自动化测试
+
+命令：
+
+```powershell
+python -m pytest -q
+```
+
+结果：
+
+```text
+30 passed
+```
+
+覆盖：
+
+- leaf-only radix 前缀树；
+- LRU 叶节点驱逐与前缀保留；
+- SLRU 的 probationary/protected 语义；
+- priority 的“低优先级先驱逐”；
+- TLRU 的 TEL-safe 预算与尾部优先驱逐；
+- AgentX main/subagent 展开、timestamps、think_time；
+- **每条 trace 的局部 hash id 命名空间隔离**；
+- 扩展 JSON 的 trace round-trip；
+- session 内到达时间单调性校验；
+- 容量扫描的确定性；
+- v0.2 新增：变长 radix 节点、匹配时 split、整节点驱逐、短请求前缀命中。
+- v0.3 新增：本地 fake HTTP server 上的闭环回放、下一轮历史拼接、录制
+  assistant 回复优先、OpenAI/native usage 字段提取。
+- v0.4 新增：trace 级哈希切分、逐字节保留原始行、source SHA-256、split
+  manifest 与请求/token 统计。
+- v0.5 新增：Weka block ID 改用 32-bit `array('I')` 紧凑存储、全量文件
+  checksum 下载、全量 LRU/SLRU/priority 容量扫描。
+- v0.6 新增：`cache_scope=per_model`（默认）/`global`（ablation）；
+  不同 model 的 KV 缓存隔离，full 数据重跑。
+- v0.7 新增：AgentX block → Autobench token-ID 导出（唯一首 token 保证
+  block 前缀保真）；与官方 HiSim 的 16 请求试点在 page_size=1/64、容量
+  8192 tokens 下得到 0.0000pp 误差。
+
+## 2. 合成数据 smoke run
+
+数据：`data/fixtures/synthetic_agentx.jsonl`（3 条手写 Weka 风格 trace，
+4 个 conversation、13 个请求）。这些数据只验证管线，不代表竞争表现。
+
+结果文件：`results/smoke_synthetic_capacity_sweep.json`
+
+```text
+policy     capacity_blocks   hit_rate  evicted_blocks
+lru                      4     0.0000              80
+lru                      8     0.0119              75
+lru                     16     0.2976              43
+lru                     32     0.6548               0
+lru                     64     0.6548               0
+slru                     4     0.0000              80
+slru                     8     0.0357              73
+slru                    16     0.4405              31
+...
+```
+
+用途：确认“局部 block id 跨 trace 不共享”“TLRU 尾部优先”“SLRU 保护重用
+前缀”这些机制在端到端管线中可运行。
+
+## 3. AgentX 真实样本 smoke run
+
+### 数据
+
+- 来源：`semianalysisai/cc-traces-weka-062126-256k`（Apache-2.0）
+- 本地样本：前 6 条完整 trace（约 4.8 MB），不提交到 Git
+- 样本 SHA-256：
+  `a25026dcb30fb81a374546de11e6094a101ce9d8e9cb89ff627cc55e1a85f7de`
+- 原始数据：393 条 trace、568,864,747 bytes
+
+样本规模：
+
+| 指标 | 值 |
+| --- | ---: |
+| trace 数 | 6 |
+| 请求数 | 658 |
+| conversation 数 | 30 |
+| prompt tokens | 60,821,888 |
+| prompt blocks（64-token） | 950,342 |
+| 唯一 blocks | 51,442 |
+
+### 容量扫描
+
+配置：`experiments/configs/agentx_sample.json`。容量单位为 **64-token
+KV blocks**。TLRU 参数是未调参的 smoke 值：
+`threshold=32768, next_prompt_estimate=2048`。
+
+下面这组是 **block ablation**（v0.1 的默认；一个 block 一个节点），保留
+用于衡量节点粒度的影响。
+
+结果文件：`results/agentx_weka_sample_capacity_sweep.json`
+
+| policy | 2048 | 4096 | 8192 | 16384 | 32768 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| lru | 0.6079 | 0.8221 | 0.8980 | 0.9367 | 0.9459 |
+| slru | 0.0923 | 0.1489 | 0.2287 | 0.3999 | 0.6651 |
+| priority | 0.6079 | 0.8221 | 0.8980 | 0.9367 | 0.9459 |
+| tlru | 0.4592 | 0.6117 | 0.6995 | 0.7806 | 0.9286 |
+
+整张 4×5 网格耗时约 **14.6 秒**（本机、首次运行，未做性能优化）。SQLite/
+缓存预热/其他负载未测，不作为性能承诺。
+
+### Radix 节点模式（v0.2 默认）
+
+配置：`experiments/configs/agentx_sample_radix.json`。与上表相同的 trace、
+策略、容量和 TLRU 参数，只把节点粒度换成 SGLang `RadixCache` 风格的
+**变长节点 + split + 整叶节点驱逐**。
+
+结果文件：`results/agentx_weka_sample_radix_capacity_sweep.json`
+
+| policy | 2048 | 4096 | 8192 | 16384 | 32768 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| lru | 0.3573 | 0.7462 | 0.8912 | 0.9355 | 0.9459 |
+| slru | 0.1355 | 0.1892 | 0.2744 | 0.4038 | 0.6248 |
+| priority | 0.3573 | 0.7462 | 0.8912 | 0.9355 | 0.9459 |
+| tlru | 0.3482 | 0.7285 | 0.8610 | 0.8757 | 0.9310 |
+
+整张 4×5 网格耗时约 **1.8 秒**（同样本、本机、未优化）。因为节点更少，
+遍历速度更快；这不是“更准”的证明。
+
+**关键观察**：
+
+- 在 LRU、4096 blocks 下，block 0.8221 vs radix 0.7462，相差 **7.59pp**；
+- 在 LRU、2048 blocks 下，block 0.6079 vs radix 0.3573，相差 **25.06pp**；
+- 无限容量/32768 blocks 下两者都接近 0.9459，说明差距主要来自**容量压力
+  下的驱逐粒度**；
+- 这说明“节点粒度”本身就足以决定是否能通过 2pp 验收线。v0.2 把默认切到
+  `radix`，但**仍必须用真实 SGLang server 的指标确认哪一种粒度与官方一致**。
+
+### 无限容量基线
+
+`lru`、`capacity_blocks=1,000,000`：
+
+- 命中率：**0.945870**
+- 期间没有驱逐；最终占用 51,442 blocks
+
+### 局部 hash 命名空间检查
+
+同一份样本、同一请求顺序：
+
+- 正确按 trace namespace：任意历史 block 复用率 = **0.945870**
+- 把局部 hash id 直接跨 trace 混用（错误诊断）：任意历史 block 复用率 =
+  **0.98155**
+
+这个差异全部来自**不同 trace 恰好用了相同局部编号**，不是真实复用。
+`hash_id_scope: local` 必须被正确实现，否则会把命中率凭空抬高约 3.6pp，
+足以把误差验收线冲穿。
+
+重要：AgentX/InferenceX 摘要里报告的 `cachedPct` 约为 0.980。
+**目前不能确定该摘要是否已经按 trace 隔离局部 hash id**；这也是
+`notes/mentor-questions.md` 中需要确认的问题。仿真器的验收基准应是
+真实 SGLang server 的 `cached_tokens` / 命中率，而不是直接拿摘要百分比
+当 ground truth。
+
+### 当前能得出的结论
+
+- v0 能处理真实 AgentX 形状、main/subagent 会话、工具间隔和 64-token
+  局部 block；
+- 局部 hash namespace 是实际误差源，不是理论风险；
+- 6 条样本上，prefix-only 无限缓存命中与任意位置复用的结果一致，说明
+  这批样本的复用基本是前缀复用；
+- `priority` 结果与 `lru` 完全相同，是因为 AgentX 请求没有 `priority`
+  字段（全部为 0），**不是** priority 策略无效的证据；
+- `slru`/`tlru` 的数值只是 v0 语义下的 smoke 结果，**不能**用于判断真实
+  SGLang 中哪个策略更好。
+
+### Trace 级切分（v0.4）
+
+命令与规则见 `README.md` 和 `docs/09-data-split.md`。6 条样本、seed=2027、
+holdout≈1/3 的结果：
+
+- train：4 traces、471 requests、40,283,136 input tokens、3,248,693 bytes；
+- holdout：2 traces、187 requests、20,538,752 input tokens、1,554,042 bytes；
+- holdout trace IDs：
+  `002001296e8a8c38ad9d7cc436d691afc602`、
+  `0196085d85d2075a50b74cd8795ffbdcea9a`；
+- 按 trace 切分，turn 不会跨 train/holdout；两个子集没有重复 ID，原始 JSONL
+  行逐字节保留；
+- 源文件 SHA-256 已写入 manifest。
+
+全量文件下载与切分（2026-12-17）：
+
+- 下载：568,864,747 bytes，SHA-256
+  `e39cd2ff3eba21d4a3664be51da743ac3d2149a1933898cafc7bfeac8147eeef`，
+  与 Hugging Face LFS oid 一致；
+- 解析统计：**393 traces、68,266 requests、6,891,228,864 input tokens、
+  58,728,807 output tokens**，与官方数据说明一致；
+- seed=2027、holdout=0.2：train **314 traces / 52,730 requests**，holdout
+  **79 traces / 15,536 requests**；
+- train 4,531,791,103 bytes；holdout 115,685,644 bytes；两个输出文件逐行数
+  分别为 314 / 79；
+- 完整 manifest（含 source hash、全部 trace ID、各 split 统计）：
+  `results/agentx_weka_full_split_manifest.json`。
+
+全量紧凑加载与仿真（v0.5）：
+
+- block ID 改为 32-bit `array('I')`，避免 1.08 亿个 Python int 的元组开销；
+- 全量加载耗时约 **33.7s**，进程 RSS 约 **0.81GB**；
+- 读取后为 **68,266 turns、2,090 conversations**；
+- radix LRU 在 5 档容量上的单次仿真约 8–14s，RSS 维持约 0.82GB；
+- 15 个配置（lru/slru/priority × 5 capacities）整批约 **177s**（包含加载）。
+
+全量 radix 结果（`cache_scope=global`，旧 ablation）：
+
+| capacity blocks | LRU | SLRU | priority |
+| ---: | ---: | ---: | ---: |
+| 32,768 | 0.5480 | 0.0445 | 0.5480 |
+| 65,536 | 0.6561 | 0.0618 | 0.6561 |
+| 131,072 | 0.7903 | 0.0942 | 0.7903 |
+| 262,144 | 0.9035 | 0.1534 | 0.9035 |
+| 524,288 | 0.9443 | 0.2445 | 0.9443 |
+
+结果文件：
+`results/agentx_weka_full_radix_capacity_sweep.json`。priority 与 LRU 相同，
+仍是因为 AgentX 没有 priority 输入；SLRU 在该全量并发 workload 下显著偏低，
+可能与 protected 段被旧前缀占满有关，数值仍需真实 server 验证。TLru 需要 TTFT/next-prompt
+目标，本轮不把拍脑袋参数混入全量主表。
+
+### 多模型隔离（v0.6 默认）
+
+AgentX 的简单统计显示：393 条 trace 中有 **186 条包含多个模型**。同一
+deployment 中不同模型的 KV 不能共享；v0.6 将 `cache_scope` 默认设为
+`per_model`（每个模型各自拥有完整容量），`global` 仅作为消融。
+
+全量 `per_model` 结果：
+
+| capacity blocks | LRU | SLRU | priority |
+| ---: | ---: | ---: | ---: |
+| 32,768 | 0.6951 | 0.0985 | 0.6951 |
+| 65,536 | 0.8051 | 0.1420 | 0.8051 |
+| 131,072 | 0.8998 | 0.2547 | 0.8998 |
+| 262,144 | 0.9413 | 0.4686 | 0.9413 |
+| 524,288 | 0.9567 | 0.6465 | 0.9567 |
+
+以上是 v0.6–v0.8 的整节点驱逐结果。v0.9 改为页面级默认后，仅 LRU 用
+当前默认重跑了全量 393 traces（68,266 requests）：
+
+| capacity blocks | LRU (page) |
+| ---: | ---: |
+| 32,768 | 0.6998 |
+| 65,536 | 0.8078 |
+| 131,072 | 0.9005 |
+| 262,144 | 0.9414 |
+| 524,288 | 0.9567 |
+
+证据：`results/agentx_weka_full_radix_per_model_page_lru_capacity_sweep.json`。
+
+在 524,288 blocks 的 per-model cache 下，按模型的 LRU 命中率：
+
+| model | requests | hit rate |
+| --- | ---: | ---: |
+| claude-fable-5 | 12,176 | 0.9717 |
+| claude-haiku-4-5-20251001 | 7,973 | 0.9224 |
+| claude-opus-4-6 | 5,450 | 0.9746 |
+| claude-opus-4-7 | 6,080 | 0.9763 |
+| claude-opus-4-8 | 35,904 | 0.9477 |
+| claude-sonnet-4-5 | 107 | 0.9103 |
+| claude-sonnet-4-6 | 576 | 0.9665 |
+
+结果文件：
+`results/agentx_weka_full_radix_per_model_capacity_sweep.json`。这组比
+global 高 1.2–14.9pp，说明模型隔离是重大语义差异。实际验收如果固定单模型，
+应明确该模型与 per-model 容量；如果使用当前混合 trace，需要官方确认
+per-model 的解释。
+
+## 4. 官方 HiSim 环境打通（2026-12-17）
+
+- 本地条件：WSL2 Ubuntu 已确认可用（Python 3.12、RTX 5060 8GB 可见），
+  Docker Desktop 4.70 的 Linux engine 可用；
+- 拉取并运行官方 **`lmsysorg/sglang:v1.0.0-xeon`** CPU 镜像；
+- 安装 `tools/sglang-simulator[aisimulate]` 后，官方 simulator 的
+  Autobench smoke 通过；
+- smoke 结果：3 请求 / 12 input tokens / `prefix_cache_reused_ratio=0.25`，
+  第 2 个请求的 `before_adder_device_hit_len=3`；
+- 该次 server 配置：**page_size=1**、`radix_eviction_policy=lru`、
+  Unified Radix Cache、max_total_num_tokens=183,385、context_len=40,960；
+- 这证明官方 CPU HiSim 可以作为缓存基线使用，且明确暴露了一个新误差源：
+  官方 token/page 粒度与本项目当前的 64-token block 粒度不同；
+- 详细命令与 Autobench token-ID 格式见 `docs/11-hisim-runbook.md`。
+
+仍不是“真实模型 server 对照”：HiSim 是缓存/调度参考，不能替代官方固定
+模型、tokenizer 和真实 GPU 的最终验收。
+
+### Autobench 对齐试点（v0.7）
+
+为了与官方 HiSim 比较缓存模型，新增 `export-autobench`：
+
+- 从 6-trace 样本中选取 prompt ≤ 8192 tokens 的 16 个请求；
+- 展开后总输入 67,840 tokens，max prompt 7,744；346 个唯一 block；
+- 每个 block 分配唯一首 token，其余 63 个 token 由确定性 RNG 生成，因此
+  page_size=1 时也不能发生非 block 对齐的假前缀匹配；
+- 生成 Autobench JSONL（timestamp 每 100ms 一个，output_len=1）。
+
+官方 HiSim 使用服务端 `--max-running-requests 1` 串行化，不使用客户端
+`--max-concurrency 1`（后者会与 simulator 等待“预期全部请求”屏障僵持）。
+结果：
+
+| 配置 | 自定义仿真 | HiSim | 误差 |
+| --- | ---: | ---: | ---: |
+| page_size=64，默认容量 | 0.673584906 | 0.673584906 | 0.0000pp |
+| page_size=1，默认容量 | 0.673584906 | 0.673584906 | 0.0000pp |
+| page_size=64，max_total_tokens=8192 | 0.673584906 | 0.673584906 | 0.0000pp |
+
+官方 page_size=64/1 的默认 `max_total_num_tokens` 分别为 183,360/183,385，
+自定义对齐侧使用 183,360；三者都远大于该工作负载的 22,144 个唯一 token。
+
+注意：这是 16 请求、LRU、串行、单一模型的高/低容量试点，不是完整四策略
+容量网格；输出 token 只有 1 个且未发现其对命中率的影响。结果见
+`results/hisim_agentx_8192_lru_alignment.json`、`results/hisim_agentx_8192_lru_cap8192_alignment.json`
+及 `results/hisim_agentx_8192_p64_metrics.json` 等。
+
+### 驱逐策略探针（v1.0.0，2026-12-17）
+
+把试点扩大到 prompt ≤40960 tokens 的 142 个请求（3,550,016 input tokens，
+6405 个唯一 block），page_size=64、服务端串行、缓存容量 65536 tokens
+（自定义容量 1024 blocks），运行四种官方/自定义策略探针：
+
+> 本节的自定义结果使用 v0.8 及更早的整节点驱逐；v0.9 页面级默认的
+> 重新对比见后面的“页面级驱逐默认”小节。
+
+| 方法 | 自定义仿真 | 官方 HiSim v1.0.0 | 误差 |
+| --- | ---: | ---: | ---: |
+| LRU | 0.863509348 | 0.865240044 | **-0.1731pp** |
+| SLRU 默认 (`protected_threshold=2`) | 0.074221637 | 0.866339757 | **-79.21pp** |
+| SLRU threshold=1 | 0.863509348 | 0.865240044 | -0.1731pp |
+
+额外观察：
+
+- 官方 v1.0.0 的 SLRU 在 threshold=1 时**恰好等于 LRU**（0.865240044）；
+- 官方默认 SLRU 也接近 LRU（差 0.11pp），而自定义 SLRU 因 later-match
+  hit_count 被大量提升而出现严重 protected 段污染；
+- 关闭 chunked prefill（`--chunked-prefill-size 40960`）后官方 SLRU 为
+  0.870522274，仍与自定义 0.074221637 完全不同，故差异不只是 chunk 边界；
+- 结论：**v1.0.0 的 hit_count 生命周期与我们的模型不一致**。官方
+  `_assert_every_node_hit_once` 测试只验证了“一个请求结束后每个节点
+  hit_count=1”；它没有覆盖后续请求如何更新命中计数。当前不能把自定义
+  SLRU 当作已校准结果，必须以官方指定版本的行为为准。
+
+证据：`results/hisim_agentx_40960_policy_probe.json` 与
+`results/hisim_agentx_40960_{lru,slru,slru_th1,slru_nochunk}_cap65536_metrics.json`。
+
+### 官方 HiSim 后端（v0.8，2026-12-17）
+
+- 新增 `src/agentic_kvsim/hisim.py`、`simulate-hisim` 与 `sweep-hisim`：
+  自动从 trace 导出前缀保真的 Autobench token workload，在
+  `agentic-kvsim-hisim:v1.0.0` 容器中启动官方 HiSim，解析
+  `prefix_cache_reused_ratio` 及 `total_input/total_new_input`。
+- 后端在 Docker 前校验 workload 请求数与 `num_prompts` 一致，避免
+  expected-request 屏障死锁；仍使用服务端 `--max-running-requests 1`。
+- 16 请求 LRU 端到端验证：`cache_hit_rate=0.6735849056603773`，与先前手动
+  官方运行及自定义 LRU 完全一致。证据：
+  `results/hisim_backend_probe.json`。
+- 新增测试覆盖 Docker 命令契约、策略配置文件、workload 数量检查、
+  官方 metrics→summary 映射、dry-run 和 CLI 集成；当时 **39 passed**
+  （v0.9 页面驱逐后为 41 passed）。
+- 官方四策略网格（142 请求、page_size=64、串行；LRU/SLRU/priority 默认，
+  TLRU `threshold=4096`, `next_prompt_estimate=512`）：
+
+  | 策略 | 65536 tokens | 131072 tokens | 183360 tokens |
+  | --- | ---: | ---: | ---: |
+  | LRU | 0.865240044 | 0.884530098 | 0.884530098 |
+  | SLRU | 0.866339757 | 0.877895762 | 0.877895762 |
+  | priority | 0.865240044 | 0.884530098 | 0.884530098 |
+  | TLRU | 0.856316141 | 0.873875498 | 0.873262543 |
+
+  priority 在 AgentX 无优先级字段时等于 LRU。证据：
+  `results/hisim_agentx_40960_policy_grid.json` 与
+  `results/hisim_agentx_40960_policy_grid_131072_183360.json`。
+- 该后端需要本仓库的 Docker runner 与镜像；纯 `pip install` 的自定义
+  仿真器仍是可移植的快速路径。
+
+官方后端已具备运行“四策略 × 多容量”官方网格的能力；隐藏验收能否接受
+官方 Docker 后端仍取决于 Mentor 对交付/运行环境的确认。SLRU/TLRU 最终
+数值必须以锁定版本后的官方后端为准。
+
+### 驱逐粒度观察（2026-12-17）
+
+在 142 请求、page_size=64、串行 LRU 探针中：
+
+| 缓存容量 | 官方 HiSim LRU | 自定义 radix（整节点驱逐） | 自定义 block（页面级） |
+| ---: | ---: | ---: | ---: |
+| 65,536 | 0.865240044 | 0.863509348 | 0.866303701 |
+| 131,072 | 0.884530098 | 0.882619121 | 0.884530098 |
+
+官方在 131,072 容量下与 block 模式完全一致，而 radix 模式因整节点驱逐
+多丢了一部分可复用前缀。这说明官方 Unified Radix Cache 的有效驱逐粒度
+更接近页面/block。v0.9 据此把自定义 radix 的默认驱逐改为按页进行（见下）。
+
+### 页面级驱逐默认（v0.9，2026-12-17）
+
+- `CacheConfig.eviction_granularity` 新增 `page`（默认）与 `node` 选项；
+  默认 `page` 从被选中的叶节点尾部逐块驱逐，保留其可复用前缀；`node`
+  保留旧的整叶驱逐 ablation。CLI 已同步到 `simulate`/`sweep`。
+- 页面级默认下的自定义对比（同 142 请求、page_size=64、串行、
+  `cache_scope=global`，`tlru` 使用 threshold=4096/next=512）：
+
+  | 策略 | 65536 tokens | 131072 tokens | 183360 tokens |
+  | --- | ---: | ---: | ---: |
+  | LRU | 0.866303701 | 0.884530098 | 0.884530098 |
+  | SLRU | 0.175611603 | 0.480538679 | 0.597739278 |
+  | priority | 0.866303701 | 0.884530098 | 0.884530098 |
+  | TLRU | 0.854891922 | 0.873767329 | 0.874019723 |
+
+  与官方 v1.0.0 相比，LRU/TLRU/priority 已明显更接近；SLRU 仍差
+  数十个百分点，不能用于官方四策略误差。证据：
+  `results/hisim_agentx_40960_custom_page_policy_grid.json`。
+- 新增页面驱逐和 granularity 接线测试；当时测试 **41 passed**（v0.10 为 46）。
+- page_size 敏感性：同一 142 请求、65536-token 容量下，官方
+  page_size=1 的 LRU 仍为 `0.865240044`，与 page_size=64 完全一致。
+  证据：`results/hisim_agentx_40960_page1_lru_65536.json`。这只是
+  块对齐合成 workload 的对照，不能替代隐藏评测的 page_size 确认。
+
+### 官方后端资产打包（v0.10，2026-12-17）
+
+- 把容器 runner 与固定 SGLang v1.0.0 Dockerfile 放入
+  `src/agentic_kvsim/hisim_assets/`，通过 `package-data`/`MANIFEST.in`
+  随 wheel/sdist 分发；
+- 新增 `build-hisim-image` CLI 直接构建固定镜像；`simulate-hisim`/
+  `sweep-hisim` 支持 `--workdir` 持久工作区；省略时优先使用当前源码
+  checkout，否则使用 `~/.agentic-kvsim/hisim`（可用
+  `AGENTIC_KVSIM_HISIM_WORKSPACE` 覆盖）；
+- 新增资产同步、工作区物化、回退路径、镜像 build 命令和 CLI 测试；
+  当时测试 **46 passed**（v0.11 为 48）。
+- 已构建 wheel 并在全新 venv 中安装；wheel 包含两个 `hisim_assets` 文件，
+  安装后的 console script 能物化 Docker 资产并完成
+  `build-hisim-image --dry-run` / `simulate-hisim --dry-run`。证据：
+  `results/packaging_verification_v0.10.0.json`。
+- 这使官方 HiSim 精度路径不再要求克隆仓库：`pip install` 后只需 Docker
+  和 `agentic-kvsim build-hisim-image`；真实 Docker build 仍取决于本机
+  Docker/网络。
+
+### Token-ID 回放器（v0.11，2026-12-17）
+
+- 新增 `token_replay.py` 与 CLI `replay-autobench`：直接读取官方 Autobench
+  JSONL（`prompt`/`prompt_len`/`output_len`/`timestamp`），向 SGLang 原生
+  `/generate` 发送 `input_ids`，按文件顺序串行请求，聚合
+  `meta_info.cached_tokens`；
+- 输出逐请求 `cached_tokens`、服务端 `prompt_tokens`、延迟和总
+  `cached_tokens / prompt_tokens`，可与官方 HiSim 的
+  `prefix_cache_reused_ratio` 在同一 token workload 上直接对照；
+- 现有聊天回放器现在在 OpenAI-compatible 请求中发送
+  `return_cached_tokens_details: true`，以配合 SGLang cache report；
+- 新增两个 fake-server 测试；当时测试 **48 passed**。真实 SGLang server
+  验证随后在 2026-12-18 完成，见下方 v0.12/真实 server 小节。
+
+### 真实 SGLang server 微验证（2026-12-18）
+
+- 环境：`lmsysorg/sglang:v1.0.0-cu130-runtime` GPU 镜像，镜像 digest
+  `lmsysorg/sglang@sha256:3770a68e212566200004d4f526fc1d518762a59f281e83817b8e1220a61ebec0`；
+  本地 `Qwen2.5-0.5B-Instruct`；RTX 5060 8GB，driver 610.88；
+  `--max-running-requests 1`、`--enable-cache-report`、context 16,384。
+- 16 请求、67,840 输入 tokens 的 AgentX Autobench token-ID 工作负载：
+  官方 v1.0.0 CPU HiSim 在 page_size=64/1 的默认容量
+  （183,360/183,385 tokens）以及 page_size=64、8,192-token 容量下，
+  真实 server 在 page_size=64/1、65,536-token 容量以及 page_size=64、
+  8,192-token 容量下，均给出 `0.6735849056603773`，三组对照绝对误差
+  **0.0000pp**。官方另有 page_size=64、65,536-token 的后端探针也复现了
+  该值。8,192 容量低于 22,144 个唯一 token，官方对齐文件记录 15 个
+  evicted blocks；这说明 token 级缓存记账与分页/容量控制一致，但本工作
+  负载的命中率在该容量下恰好不变，不能当作完整驱逐误差基准。
+- 闭环聊天 fixture（2 session、3 请求）：page_size=1 命中
+  `65/131`（0.496183），page_size=64 因短 prompt 小于一个页为 `0/131`；
+  3 个请求均成功，验证了 session 依赖、服务端 assistant 回复进入下一轮、
+  OpenAI usage 的 `cached_tokens` 字段。该 fixture 是短文本，不是 AgentX
+  长上下文。
+- 结论边界：这是**本地、单模型、LRU、短上下文/合成 token** 微验证，不是
+  官方固定模型/隐藏 trace/四策略网格的验收。完整说明与产物见
+  [docs/13-real-server-calibration.md](13-real-server-calibration.md)。
+
+### v0.12：AgentX agentic-trace 消息桥（2026-12-18）
+
+- 从 GitHub API 取得公开上游参考：
+  - SGLang PR #38812（closed，未合入）实现
+    `sglang/test/agentic_trace_utils.py` / `agentic_trace_replay.py`：用只含
+    `in/out` 的长度合成消息，主 agent 默认只取 `type="s"`；确定性 filler
+    使每轮历史 token 长度跟踪记录值，每 conversation 唯一前缀
+    （对应 `--cache-bust first_turn_prefix`）；context 缩水超过 10% 切新
+    conversation；每轮可带记录 `output_tokens`；`--recorded-output-len`
+    语义。
+  - SGLang PR #47050（open，`timed-trace`）：用 hash chunks 展开 token ID，
+    保留 exact token counts、到达时间和 hash 前缀；是 hash-faithful 的
+    候选官方回放协议。
+  - 进一步评论显示 #38812 已被 #49534 取代，#49534 基于 #49443 使用
+    InferenceX 自己的 AgentX harness（hash-based）；当前 SGLang AgentX
+    基准倾向 InferenceX，但这仍不等于 Track 3.2 官方确认。
+- 本项目实现可选 `agentic_bridge.py` / `export-agentic-trace`：
+  - 保留任务要求的 `arrival_ts_ms`、`tool_wait_ms`、`session_id`、`model`
+    等字段；
+  - 新增消息式 trace 的 live replay 支持（无需 cache_keys）；
+  - replay 支持 `--recorded-output-len` 逐轮设置 `max_tokens`；
+  - 新增 fake tokenizer 测试，当前 **53 passed**。
+- 真实 server 小烟雾：一个由合成 Weka 记录生成的 2 turn 消息式 trace 在
+  `Qwen2.5-0.5B-Instruct` + SGLang v1.0.0 上 2/2 成功，实际请求输出长度
+  4/6，服务端 prompt lengths 93/167（规划 64/128），第二轮 cached 64/260；
+  证据 `results/real_server_message_bridge_smoke.json`。
+- 该桥按 SGLang recipe 做**长度合成**，不保留原始 hash 块跨轨迹复用；它与
+  `export-autobench`/`simulate-hisim` 的 hash-faithful 路径不可混用。隐藏
+  Track 3.2 采用哪种协议仍需 Mentor 确认。
+- 打包：v0.12.0 wheel 在全新 venv 安装成功，安装后的新模块、CLI 帮助、
+  `--recorded-output-len`、HiSim 资产 dry-run 和消息桥 smoke 均通过；
+  证据 `results/packaging_verification_v0.12.0.json`，当前测试仍 **53 passed**。
+
+## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
+
+| 缺口 | 当前 v0 | 对误差的潜在影响 |
+| --- | --- | --- |
+| 真实 server 对照 | 已完成本地微验证（LRU，Qwen2.5-0.5B，16 请求，page_size=1/64，容量 65,536/8,192，0.0000pp）；官方固定模型、长上下文和四策略真实 server 未做 | 只能证明缓存记账与分页，尚不能证明官方 ≤2pp |
+| 四策略语义校准 | 官方后端已实现；page 默认下 LRU/TLRU/priority 接近，SLRU 仍差数十 pp | 必须锁定 SGLang commit/tag；四策略预测使用官方后端 |
+| 回放器真实 server 验证 | 已对真实 SGLang v1.0.0 运行 3 请求闭环 fixture，并用消息式 AgentX 桥生成 trace 做 2-turn smoke（输出 4/6，第二轮 cached 64/260） | 官方 AgentX 桥协议（length-synthetic vs timed-trace）和长上下文仍待确认 |
+| 闭环回放 | 按记录到达时间 open-loop | 并发/排队/完成顺序会改变缓存 |
+| active request pinning | 无 | 容量紧张时仿真可能过早驱逐 |
+| 输出 token 入缓存 | 不插入 | 占据缓存容量并影响后续前缀 |
+| 多模型 | 已实现 per_model（默认）/ global ablation | 官方是否先按固定模型过滤、以及每模型容量口径仍需确认 |
+| partial page | 固定 64-token 块 | 非 64 对齐 prompt 的尾块会有偏差 |
+| radix 节点语义 | 变长节点/split；v0.9 默认按页驱逐，node mode 保留为 ablation | 剩余 hit_count、lock/pinning、page_size=1/64 细节仍需真实 server 对齐 |
+| 文本/token 桥接 | v0.12 已实现长度合成消息桥（SGLang PR #38812 设计）；hash-faithful 的 timed-trace 路径尚未定 | 消息式回放可用，但丢失 hash 跨轨迹前缀；官方隐藏协议未确认 |
+| 全量加载 | 已用 array('I') 紧凑化；全量 RSS 0.81GB | 仍是全量内存模型，不是严格流式 |
+| 全量数据运行 | 已跑 393 traces × 3 policies × 5 capacities（node 历史）及 v0.9 page LRU 5 容量 | 尚未跑 TLRU 全量；模型未与 server 对齐 |
+| 性能 | 全量 15 配置约 177s（含加载） | 规模可接受；尚未做更细优化 |
+
+## 6. 下一步（按计划 W1–W4）
+
+1. 等 Mentor/审核确认并锁定 SGLang commit、模型/tokenizer、page size、
+   命中率定义和四策略网格；
+2. 已完成 v1.0.0 官方 4×3 网格；版本确认后按官方镜像重跑，并补
+   page_size=1/64 对照；
+3. 分析官方 SLRU hit_count 生命周期并补 page_size=1 对照，判断自定义 SLRU
+   能否安全近似；
+4. 把 open-loop 请求顺序替换成闭环调度，并加入 active request
+   lock/pinning；
+5. 本地真实 server 的 LRU `cached_tokens` 对照已完成（2026-12-18）；后续
+   在官方固定模型、page size 和四策略网格上重做并保留 run 证据；
+6. 处理输出 token、多模型 cache pool、partial page；每项都做误差归因；
+7. 将 6-trace smoke 扩展为 trace-level 80/20 切分与全量实验。
+
+**本页所有数字都标注了 v0/未校准状态。正式提交材料中不得把它们写成已经
+达到官方验收线。**

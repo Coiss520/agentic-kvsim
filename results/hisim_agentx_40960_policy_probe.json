@@ -1,0 +1,97 @@
+{
+  "workload": {
+    "requests": 142,
+    "input_tokens": 3550016,
+    "unique_blocks": 6405,
+    "page_size": 64,
+    "server_max_running_requests": 1,
+    "server_cache_capacity_tokens": 65536,
+    "output_len": 1
+  },
+  "official": {
+    "official_lru_cap65536": {
+      "metrics_file": "results/hisim_agentx_40960_lru_cap65536_metrics.json",
+      "policy": "lru",
+      "policy_config": {},
+      "prefix_cache_reused_ratio": 0.8652400439885342,
+      "total_new_input": 478400,
+      "num_requests": 142,
+      "total_input": 3550016
+    },
+    "official_slru_default_cap65536": {
+      "metrics_file": "results/hisim_agentx_40960_slru_cap65536_metrics.json",
+      "policy": "slru",
+      "policy_config": {},
+      "prefix_cache_reused_ratio": 0.8663397573419387,
+      "total_new_input": 474496,
+      "num_requests": 142,
+      "total_input": 3550016
+    },
+    "official_slru_threshold1_cap65536": {
+      "metrics_file": "results/hisim_agentx_40960_slru_th1_cap65536_metrics.json",
+      "policy": "slru",
+      "policy_config": {
+        "protected_threshold": 1
+      },
+      "prefix_cache_reused_ratio": 0.8652400439885342,
+      "total_new_input": 478400,
+      "num_requests": 142,
+      "total_input": 3550016
+    },
+    "official_slru_default_no_chunk_cap65536": {
+      "metrics_file": "results/hisim_agentx_40960_slru_nochunk_cap65536_metrics.json",
+      "policy": "slru",
+      "policy_config": {},
+      "prefix_cache_reused_ratio": 0.8705222737024284,
+      "total_new_input": 459648,
+      "num_requests": 142,
+      "total_input": 3550016
+    }
+  },
+  "custom": {
+    "custom_lru_cap1024": {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 1024,
+      "capacity_tokens": 65536,
+      "cache_hit_rate": 0.863509347563504,
+      "hit_tokens": 3065472,
+      "prompt_tokens": 3550016,
+      "evicted_blocks": 131
+    },
+    "custom_slru_default_cap1024": {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 1024,
+      "capacity_tokens": 65536,
+      "cache_hit_rate": 0.07422163731093043,
+      "hit_tokens": 263488,
+      "prompt_tokens": 3550016,
+      "evicted_blocks": 141
+    },
+    "custom_slru_threshold1_cap1024": {
+      "policy": "slru",
+      "policy_config": {
+        "protected_threshold": 1
+      },
+      "capacity_blocks": 1024,
+      "capacity_tokens": 65536,
+      "cache_hit_rate": 0.863509347563504,
+      "hit_tokens": 3065472,
+      "prompt_tokens": 3550016,
+      "evicted_blocks": 131
+    }
+  },
+  "comparisons": {
+    "lru_diff_pp": -0.17306964250302093,
+    "slru_default_diff_pp": -79.21181200310082,
+    "slru_threshold1_diff_pp": -0.17306964250302093
+  },
+  "findings": [
+    "Custom LRU is 0.173pp below official HiSim at the 65536-token capacity.",
+    "Official v1.0.0 SLRU (default threshold 2) is close to LRU; threshold=1 is exactly LRU in this run.",
+    "Custom SLRU (which increments matched-node hit_count on every later match) is far below official v1.0.0 SLRU.",
+    "Disabling chunked prefill did not make official SLRU match the custom model.",
+    "Likely cause: version-specific hit-count lifecycle in SGLang; official commit/release must be pinned before locking SLRU semantics."
+  ]
+}

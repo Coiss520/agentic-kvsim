@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Raw upstream traces can be hundreds of MB; do not commit them.
+data/raw/
+data/cache/
+
+# Personal registration materials are local-only and must not be published.
+registration/
+
+# Large per-request dumps stay local; aggregate JSON results are tracked.
+results/runs/
+
+# Windows sandbox / pytest cache-provider leftovers
+pytest-cache-files-*/

@@ -1,0 +1,62 @@
+{
+  "flat_trace": "results/runs/agentx_autobench_8192_flat.json",
+  "custom": {
+    "capacity_blocks": 2865,
+    "capacity_tokens": 183360,
+    "block_size": 64,
+    "policy": "lru",
+    "policy_config": {},
+    "mode": "radix",
+    "cache_scope": "global",
+    "summary": {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 2865,
+      "capacity_tokens": 183360,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "requests": 16,
+      "prompt_tokens": 67840,
+      "hit_tokens": 45696,
+      "miss_tokens": 22144,
+      "cache_hit_rate": 0.6735849056603773,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 346,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 13,
+          "prompt_tokens": 65856,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.6938775510204082
+        }
+      ]
+    }
+  },
+  "official": [
+    {
+      "label": "p64",
+      "metrics_file": "results\\hisim_agentx_8192_p64_metrics.json",
+      "prefix_cache_reused_ratio": 0.6735849056603773,
+      "total_input": 67840,
+      "difference_pp": 0.0,
+      "max_concurrent_requests": 1
+    },
+    {
+      "label": "p1",
+      "metrics_file": "results\\hisim_agentx_8192_p1_metrics.json",
+      "prefix_cache_reused_ratio": 0.6735849056603773,
+      "total_input": 67840,
+      "difference_pp": 0.0,
+      "max_concurrent_requests": 1
+    }
+  ]
+}

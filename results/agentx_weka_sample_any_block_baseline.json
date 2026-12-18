@@ -1,0 +1,9 @@
+{
+  "trace": "data/raw/agentx_weka_sample.jsonl",
+  "requests": 658,
+  "block_size": 64,
+  "total_prompt_blocks": 950342,
+  "unique_blocks": 51442,
+  "any_block_reuse_rate": 0.9458700131110694,
+  "note": "Diagnostic only. A real prefix cache cannot hit a block just because it appeared in an earlier non-prefix position."
+}

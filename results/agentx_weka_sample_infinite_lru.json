@@ -1,0 +1,22 @@
+{
+  "cache": {
+    "capacity_blocks": 1000000,
+    "block_size": 64,
+    "policy": "lru",
+    "policy_config": {}
+  },
+  "summary": {
+    "policy": "lru",
+    "policy_config": {},
+    "capacity_blocks": 1000000,
+    "capacity_tokens": 64000000,
+    "block_size": 64,
+    "requests": 658,
+    "prompt_tokens": 60821888,
+    "hit_tokens": 57529600,
+    "miss_tokens": 3292288,
+    "cache_hit_rate": 0.9458700131110694,
+    "evicted_blocks": 0,
+    "cache_blocks_after": 51442
+  }
+}

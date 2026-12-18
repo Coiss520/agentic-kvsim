@@ -1,0 +1,6 @@
+{
+  "tlru": {
+    "threshold": 4096,
+    "next_prompt_estimate": 512
+  }
+}

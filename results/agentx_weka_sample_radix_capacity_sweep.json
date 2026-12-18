@@ -1,0 +1,396 @@
+{
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-cache-trace.v0",
+      "source": "semianalysisai/cc-traces-weka-062126-256k",
+      "source_format": "weka-jsonl",
+      "source_license": "Apache-2.0",
+      "block_size": 64,
+      "hash_id_scope": "local",
+      "block_id_namespace": "local_hash_ids_offset_per_trace",
+      "sglang_agentic_trace_replay_ready": false,
+      "text_available": false,
+      "notes": "Hash-only AgentX rows. A text/token bridge is required before SGLang chat replay; this v0 file is for offline cache simulation.",
+      "trace_count": 6,
+      "conversation_count": 30,
+      "total_prompt_tokens": 60821888,
+      "total_output_tokens": 667657
+    },
+    "requests": 658,
+    "conversations": 30
+  },
+  "grid": {
+    "policies": [
+      "lru",
+      "slru",
+      "priority",
+      "tlru"
+    ],
+    "capacities_blocks": [
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "block_size": 64,
+    "cache_mode": "radix",
+    "policy_configs": {
+      "tlru": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      }
+    }
+  },
+  "rows": [
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 21728768,
+      "miss_tokens": 39093120,
+      "cache_hit_rate": 0.35725244175254806,
+      "evicted_blocks": 621,
+      "cache_blocks_after": 1952
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 45383040,
+      "miss_tokens": 15438848,
+      "cache_hit_rate": 0.7461629602816671,
+      "evicted_blocks": 610,
+      "cache_blocks_after": 3717
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 54204224,
+      "miss_tokens": 6617664,
+      "cache_hit_rate": 0.8911960115411084,
+      "evicted_blocks": 557,
+      "cache_blocks_after": 8162
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 56899200,
+      "miss_tokens": 3922688,
+      "cache_hit_rate": 0.9355053233467531,
+      "evicted_blocks": 475,
+      "cache_blocks_after": 14655
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 57529600,
+      "miss_tokens": 3292288,
+      "cache_hit_rate": 0.9458700131110694,
+      "evicted_blocks": 256,
+      "cache_blocks_after": 32753
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 8242624,
+      "miss_tokens": 52579264,
+      "cache_hit_rate": 0.13552068623716515,
+      "evicted_blocks": 650,
+      "cache_blocks_after": 2034
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 11510144,
+      "miss_tokens": 49311744,
+      "cache_hit_rate": 0.18924345130489867,
+      "evicted_blocks": 642,
+      "cache_blocks_after": 4090
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 16689536,
+      "miss_tokens": 44132352,
+      "cache_hit_rate": 0.2744001633096296,
+      "evicted_blocks": 613,
+      "cache_blocks_after": 8186
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 24562688,
+      "miss_tokens": 36259200,
+      "cache_hit_rate": 0.40384619431741414,
+      "evicted_blocks": 524,
+      "cache_blocks_after": 16383
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 38001664,
+      "miss_tokens": 22820224,
+      "cache_hit_rate": 0.6248024395428172,
+      "evicted_blocks": 283,
+      "cache_blocks_after": 32759
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 21728768,
+      "miss_tokens": 39093120,
+      "cache_hit_rate": 0.35725244175254806,
+      "evicted_blocks": 621,
+      "cache_blocks_after": 1952
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 45383040,
+      "miss_tokens": 15438848,
+      "cache_hit_rate": 0.7461629602816671,
+      "evicted_blocks": 610,
+      "cache_blocks_after": 3717
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 54204224,
+      "miss_tokens": 6617664,
+      "cache_hit_rate": 0.8911960115411084,
+      "evicted_blocks": 557,
+      "cache_blocks_after": 8162
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 56899200,
+      "miss_tokens": 3922688,
+      "cache_hit_rate": 0.9355053233467531,
+      "evicted_blocks": 475,
+      "cache_blocks_after": 14655
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 57529600,
+      "miss_tokens": 3292288,
+      "cache_hit_rate": 0.9458700131110694,
+      "evicted_blocks": 256,
+      "cache_blocks_after": 32753
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 21176576,
+      "miss_tokens": 39645312,
+      "cache_hit_rate": 0.3481736048706676,
+      "evicted_blocks": 652,
+      "cache_blocks_after": 2021
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 44308352,
+      "miss_tokens": 16513536,
+      "cache_hit_rate": 0.7284935318022354,
+      "evicted_blocks": 608,
+      "cache_blocks_after": 3717
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 52364864,
+      "miss_tokens": 8457024,
+      "cache_hit_rate": 0.8609542669901993,
+      "evicted_blocks": 608,
+      "cache_blocks_after": 8190
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 53263616,
+      "miss_tokens": 7558272,
+      "cache_hit_rate": 0.8757310526105339,
+      "evicted_blocks": 606,
+      "cache_blocks_after": 16288
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 56623872,
+      "miss_tokens": 4198016,
+      "cache_hit_rate": 0.9309785319390282,
+      "evicted_blocks": 414,
+      "cache_blocks_after": 32767
+    }
+  ],
+  "run": {
+    "tool": "agentic-kvsim",
+    "tool_version": "0.1.0",
+    "generated_at_utc": "2026-12-17T04:50:39.940374+00:00",
+    "config_path": "experiments\\configs\\agentx_sample_radix.json",
+    "config": {
+      "trace": "data/raw/agentx_weka_sample.jsonl",
+      "trace_format": "weka-jsonl",
+      "trace_limit": null,
+      "policies": [
+        "lru",
+        "slru",
+        "priority",
+        "tlru"
+      ],
+      "cache_mode": "radix",
+      "capacities": [
+        2048,
+        4096,
+        8192,
+        16384,
+        32768
+      ],
+      "policy_configs": {
+        "tlru": {
+          "threshold": 32768,
+          "next_prompt_estimate": 2048
+        }
+      },
+      "output": "results/agentx_weka_sample_radix_capacity_sweep.json",
+      "collect_requests": false
+    },
+    "note": "v0 reference simulator; see docs/03-experiment-log.md for known modeling gaps and calibration status."
+  }
+}

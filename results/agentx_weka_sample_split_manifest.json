@@ -1,0 +1,45 @@
+{
+  "schema_version": "agentx-split.v1",
+  "split_rule": "trace-level; sorted by sha256('<seed>:<trace_id>'); first N to holdout",
+  "seed": "2027",
+  "holdout_fraction": 0.3333333333333333,
+  "source": {
+    "file": "agentx_weka_sample.jsonl",
+    "bytes": 4807735,
+    "sha256": "a25026dcb30fb81a374546de11e6094a101ce9d8e9cb89ff627cc55e1a85f7de"
+  },
+  "total": {
+    "traces": 6,
+    "requests": 658,
+    "input_tokens": 60821888,
+    "output_tokens": 667657
+  },
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "traces": 4,
+      "requests": 471,
+      "input_tokens": 40283136,
+      "output_tokens": 437634,
+      "bytes": 3248693
+    },
+    "holdout": {
+      "file": "holdout.jsonl",
+      "traces": 2,
+      "requests": 187,
+      "input_tokens": 20538752,
+      "output_tokens": 230023,
+      "bytes": 1559042
+    }
+  },
+  "holdout_trace_ids": [
+    "002001296e8a8c38ad9d7cc436d691afc602",
+    "0196085d85d2075a50b74cd8795ffbdcea9a"
+  ],
+  "train_trace_ids": [
+    "006c98de37d819e95b0840e25426bb7ca99d",
+    "00ca01c4aaeccee751ae6285beb54dea262f",
+    "02bc0afb13f7a2d9efa86c28511261d85c0e",
+    "03e110ac6921c2fe9ac7772a9654314a2beb"
+  ]
+}

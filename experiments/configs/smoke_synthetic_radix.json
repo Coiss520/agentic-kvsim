@@ -1,0 +1,17 @@
+{
+  "trace": "data/fixtures/synthetic_agentx.jsonl",
+  "trace_format": "weka-jsonl",
+  "trace_limit": null,
+  "policies": ["lru", "slru", "priority", "tlru"],
+  "cache_mode": "radix",
+  "cache_scope": "global",
+  "capacities": [4, 8, 16, 32, 64],
+  "policy_configs": {
+    "tlru": {
+      "threshold": 384,
+      "next_prompt_estimate": 64
+    }
+  },
+  "output": "results/smoke_synthetic_radix_capacity_sweep.json",
+  "collect_requests": false
+}

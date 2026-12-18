@@ -1,0 +1,207 @@
+# Weekly log
+
+## 2026-12-18
+
+- **真实 SGLang server 微验证**：使用 `lmsysorg/sglang:v1.0.0-cu130-runtime`
+  GPU 镜像和本地 `Qwen2.5-0.5B-Instruct`。16 请求 Autobench token-ID 工作负载：
+  官方 v1.0.0 CPU HiSim 在 page_size=64/1 默认容量（183,360/183,385）及
+  page_size=64、8,192-token 容量下，真实 server 在 page_size=64/1、
+  65,536-token 容量及 page_size=64、8,192-token 容量下，均为
+  `0.6735849056603773`，三组绝对误差 0.0000pp；官方另有 page_size=64、
+  65,536-token 的后端探针也复现该值。8,192 容量低于 22,144 个唯一 token，
+  触发过驱逐，但该工作负载命中率恰好不变。
+- **真实闭环聊天回放**：3 请求 fixture 全部成功；page_size=1 命中
+  65/131 cached tokens，page_size=64 因短 prompt 小于一页为 0/131。
+  验证了 session 依赖、真实 assistant 回复进入下一轮及 OpenAI
+  `prompt_tokens_details.cached_tokens`。
+- 新增 [docs/13-real-server-calibration.md](../docs/13-real-server-calibration.md)
+  并更新 README、提交清单、结果索引和校准方案。当时测试 48 passed。
+- **v0.12 AgentX agentic-trace 消息桥**：从 GitHub API 读取公开 SGLang PR
+  #38812（closed/未合入）和 #47050（open）实现，确认前者是只使用 in/out
+  长度的确定性 filler 转换，后者是 hash chunk → token ID 的 timed-trace。
+  #38812 随后被 #49534（基于 #49443 的 InferenceX harness）取代；当前
+  SGLang AgentX 基准倾向 hash-based InferenceX harness，但仍不是本赛道官方
+  协议的最终确认。
+  新增可选 `agentic_bridge.py` / `export-agentic-trace`、消息式 agentic-trace
+  装载、`--recorded-output-len` 逐轮输出长度；新增 5 个测试，当前 **53 passed**。
+  真实 server 小烟雾：生成的 2-turn 消息 trace 成功回放，输出 max tokens
+  4/6，第二轮 cached 64/260。证据
+  `results/real_server_message_bridge_smoke.json`。该桥为长度合成，不保留
+  hash 前缀；官方隐藏协议仍需 Mentor 确认。
+- **v0.12.0 打包验证**：wheel 在全新 venv 安装成功，确认 wheel 含
+  `agentic_bridge.py`、`token_replay.py` 和两个 HiSim 资产；安装后的 CLI
+  帮助、`--recorded-output-len`、HiSim dry-run 和消息桥 smoke 均通过。
+  证据 `results/packaging_verification_v0.12.0.json`。
+
+## 2026-12-17
+
+- **v0.11 token-ID 回放器**：新增 `replay-autobench`，把 Autobench token
+  workload 直接发给真实 SGLang `/generate`，汇总 `meta_info.cached_tokens`；
+  聊天回放器补充 `return_cached_tokens_details`。新增两个 fake-server 测试，
+  总测试 48 passed。正在准备本机 GPU 真实 server 验证。
+- **v0.10 官方后端自包含打包**：把 `docker_hisim_autobench.sh` 与固定
+  `HiSim.Dockerfile` 放入 wheel/sdist 的 `hisim_assets/`；新增
+  `build-hisim-image`，默认工作区自动物化到当前 checkout 或
+  `~/.agentic-kvsim/hisim`。新增 5 个打包/CLI 测试，总测试 46 passed。
+  wheel 已在全新 venv 安装，打包资产与 CLI dry-run 验证通过。
+- **v0.9 页面级驱逐**：官方 HiSim 对比表明 radix 整节点驱逐过粗；新增
+  `eviction_granularity=page/node`，v0.9 默认 page。142 请求下 custom LRU/
+  TLRU/priority 已接近官方；SLRU 仍差数十个百分点。新增测试共 41 passed。
+  页面默认的 142 请求自定义四策略×3 容量结果：
+  `results/hisim_agentx_40960_custom_page_policy_grid.json`。
+  另补 page_size=1 的官方 LRU 对照（65536 tokens）：仍为 `0.865240044`，
+  与 page_size=64 完全一致。
+- **v0.8 官方 HiSim 后端**：新增 `simulate-hisim`/`sweep-hisim`（CLI→Autobench
+  →Docker 官方 HiSim→metrics），端到端 16 请求 LRU 验证
+  `0.6735849056603773`，与手动官方结果一致；新增 9 个后端/CLI 测试，共 39
+  passed。四策略精度仍以官方 HiSim 为准，仍需锁定 SGLang commit 并跑官方
+  四策略×多容量网格。
+- **官方四策略探针（65536-token）**：LRU 0.865240044、SLRU 0.866339757、
+  priority 0.865240044（等于 LRU）、TLRU 0.856316141（threshold=4096,
+  next_prompt_estimate=512）。扩展到 131072/183360 后：LRU/priority
+  均 0.884530098，SLRU 0.877895762，TLRU 0.873875498/0.873262543。
+- **策略探针（v1.0.0）**：142 请求、3.55M input tokens、65536-token 容量、
+  串行、page_size=64。官方 LRU=0.865240，自定义 LRU=0.863509（误差
+  0.17pp）；官方 SLRU=0.866340（接近 LRU，threshold=1 恰等于 LRU），
+  自定义 SLRU=0.074222（误差 79pp）。关闭 chunked prefill 仍未消除差异。
+  结论：SGLang v1.0.0 的 hit_count 生命周期与自定义模型不一致，必须先锁定
+  官方 SGLang commit；四策略很可能应直接用官方 HiSim 作为权威后端。
+- **v0.7 Autobench 对齐**：新增 AgentX block→token-ID 导出（每个 block 唯一
+  首 token，保持块前缀保真）；从 6-trace 样本取 16 个 ≤8192-token 请求，
+  与官方 v1.0.0 HiSim 在 page_size=1/64、默认容量和 8192-token 容量下
+  命中率均为 0.673584906，误差 0.0000pp。确认客户端
+  `--max-concurrency 1` 会与 simulator 的预期请求屏障死锁，需用服务端
+  `--max-running-requests 1`。30 项测试通过。
+- **官方 HiSim 环境**：确认 WSL2 Ubuntu + RTX 5060 可用；Docker Desktop Linux
+  engine 启动；拉取 `lmsysorg/sglang:v1.0.0-xeon` 并以
+  `tools/sglang-simulator[aisimulate]` 跑通官方 Autobench smoke。官方
+  `prefix_cache_reused_ratio=0.25`，第 2 请求命中 3 tokens；观察到
+  page_size=1、Unified Radix Cache、radix policy=lru。详
+  `docs/11-hisim-runbook.md`。
+- **协议核实**：找到 SGLang PR #38812 的 AgentX→agentic-trace 转换与
+  per-turn replay driver；它只保留长度/会话内前缀增长，不保留原始
+  hash_ids 前缀结构。这可能是官方隐藏验收的协议，需 Mentor 确认
+  hash-faithful 还是 length-synthetic。
+- **v0.6 cache scope**：新增 `cache_scope=per_model`（默认）/`global`；
+  186/393 AgentX traces 含多模型，按模型隔离后 full 数据 LRU 命中提升
+  1.2–14.9pp（524288 blocks: 0.9443→0.9567）；27 项测试通过。
+- **v0.5 全量数据**：下载并校验完整 AgentX 文件（568,864,747 bytes，
+  SHA-256 与 LFS oid 一致）；393 traces / 68,266 requests / 6.89B input
+  tokens；seed=2027, holdout=0.2 切成 314/79 traces。block ID 用
+  `array('I')` 紧凑存储，全量加载约 33.7s、RSS 0.81GB；全量 radix
+  LRU/SLRU/priority×5 容量已跑，RSS 0.82GB。26 项测试通过。
+- **v0.4 数据切分**：新增 `split_weka_jsonl` / CLI `split`，按 trace ID 的
+  sha256 排序切分，逐字节保留行，输出 source SHA、请求/token 统计与 manifest；
+  25 项测试通过。6 条样本按 seed=2027 切成 4 train / 2 holdout traces。
+- **v0.3 回放器**：新增闭环 chat replayer、usage 提取、工具等待、
+  recorded-assistant 选项和 fake-server 测试；23 项测试通过。真实 SGLang
+  server 尚未验证；AgentX 无文本 trace 仍会被拒绝，需 token/text bridge。
+- **v0.2 技术推进**：新增变长 radix 节点模式（split + 整叶驱逐），设为默认；
+  `block` 保留作 ablation。18 项测试通过。6 条 AgentX 样本 LRU/4096 blocks：
+  radix 0.7462 vs block 0.8221，节点粒度差异 7.59pp；无限容量均为 0.9459。
+  新增 `docs/07-sglang-reading-notes.md` 与两组 radix 结果文件。
+- **Profile 完成**：`https://github.com/Coiss520` 已正常显示带标题/列表的
+  README；报名信息反馈已修改完毕。注册与个人主页不再有未完成动作，等待初筛。
+- 完成 W2 低强度阅读，新增 `docs/07-sglang-reading-notes.md`：记录
+  AgenticTraceDataset 多轮 replay、RadixCache 变长节点/split/lock/leaf
+  驱逐、四种 policy score、以及 v0 与真实 RadixCache 的差距。
+- 主选课题 = 3.2；GitHub 用户名 = `Coiss520`，已创建同名 public 仓库；
+- 过程中曾把内容上传成 `github-profile-README.md`、以及粘贴成无格式文本，
+  现已修复；GitHub Profile 只认根目录 `README.md`；
+- 看到“我的队伍/成绩”页面：已组队、已报名，队伍名 `Coiss`，队长 `Coiss520`，
+ 当前 1 人（可再邀 2 人，但按单人计划不邀请）；
+- “我的成绩”为空；主选课题已另行确认 = 3.2；
+- 报名页显示截止时间 2027-01-10 18:00，与早期活动接口的 10:00 不同；
+- 当前仍缺：WSL2/Docker/远程 GPU 路线（GPU 决策可等 WorkBuddy 后处理）。
+- 之前的截图显示 Kaggle GGA notebook 使用过 RTX Pro 6000（会话已取消，
+  Internet: off）；已把“普通 Kaggle notebook 作为临时远程 GPU”列为备选，
+  不改动 GGA notebook。
+
+## 2026-12-15 更新（同一天稍晚）
+
+- 报名已提交成功，页面显示“报名提交成功，请等待审核；”；
+- 登录后的报名页显示截止时间 2027-01-10 18:00；
+- 本人提供的 GitHub 链接是 `https://github.com/` 首页，不是个人主页，
+  需要在审核前改为真实可审阅的 GitHub profile；
+- 本机算力确认：RTX 5060 8GB（8151 MiB），驱动 610.88，compute capability
+  12.0，nvcc 12.8；查询时约 5.7GB 可用；Docker daemon 未运行，当前会话
+  WSL 访问被拒绝；
+- 新增 `docs/06-hardware-and-calibration.md`：8GB 只做短上下文微校准，
+  全量 AgentX 需要远程/官方 GPU。
+
+**需要本人做的 3 个动作**
+
+1. 在报名信息里确认主选课题=3.2，并把个人主页更新为真实 profile；
+2. 给我 GitHub 用户名（或完整 profile URL）；
+3. 确认是否能在本机启用 WSL2/Docker GPU；若不想折腾，后续直接用远程/官方
+   GPU 做 L5–L6。
+
+**下周计划**
+
+- 继续 W2 的低强度阅读；
+- 本地只做 CPU 侧开发，不把 8GB 卡当作全量校准环境；
+- 审核结果出来后更新状态。
+
+## 2026-12-15（W1）
+
+**官方核实**
+
+- 核实活动页、专题页、活动详情接口；
+- 确认 1–3 人（支持单人）、25 个课题、滚动初筛、3 月上旬提交；
+- 截止时间存在 10:00（活动接口/列表）与 18:00（专题页）冲突，按 10:00
+  处理，建议 1 月 8 日前完成；
+- 专题页按钮仍显示“报名暂未开放”，需登录后确认。
+
+**选课题**
+
+- 候选 9 个课题对比；
+- 唯一主选：3.2 Agentic trace/回放器/离线 KV-cache 仿真器；
+- 备选不填，不再并行准备第二题。
+
+**实际产出**
+
+- `docs/00-official-facts.md`
+- `docs/01-track-decision.md`
+- `docs/02-execution-plan.md`
+- `docs/03-experiment-log.md`
+- `docs/05-track-catalog.md`
+- `data/fixtures/synthetic_agentx.jsonl`
+- `data/fixtures/extended_agentic_trace.json`
+- `src/agentic_kvsim/*.py`
+- `tests/*.py`（13 项通过）
+- `experiments/run_capacity_sweep.py`
+- `experiments/any_block_baseline.py`
+- `experiments/configs/*.json`
+- `results/smoke_synthetic_capacity_sweep.json`
+- `results/agentx_weka_sample_capacity_sweep.json`
+- `results/agentx_weka_sample_infinite_lru.json`
+- `results/agentx_weka_sample_any_block_baseline.json`
+- `registration/proposal-draft.md`、`form-map.md`、主页骨架
+
+**实验记录**
+
+- 6 条 AgentX 样本：658 请求、30 conversations、60,821,888 prompt tokens、
+  51,442 unique 64-token blocks；
+- 无限容量 LRU 前缀命中：0.945870；
+- 局部 hash 正确命名空间下，任意历史块复用率同样为 0.945870；
+- 若错误跨 trace 混用局部 hash id，则任意历史块复用率变为 0.98155；
+- 4×5 容量网格约 14.6 秒（Python，本机）；
+- 尚未运行真实 SGLang server。
+
+**阻塞**
+
+- 还没有 GPU/真实 SGLang 对照；
+- 报名入口状态与截止时间冲突需要确认；
+- HiSim 具体版本、模型/tokenizer、命中率口径、四策略网格需 Mentor 确认。
+
+**本人需要做的 3 个动作**
+
+1. 登录魔搭，按 3.2 报名，粘贴提案草稿，完成 1 月 10 日前的报名；
+2. 补全并发布 GitHub 个人主页，把 URL 发我；
+3. 回复当前可用 GPU/算力与 12/29 前每周可投入时间。
+
+**下周计划**
+
+- WorkBuddy 优先；本赛只读 SGLang trace/cache/eviction/Simulator 代码，
+  完成 design note 与 Mentor 问题清单；
+- 12 月 29 日后开始全量数据与 LRU 阶段任务。

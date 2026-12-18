@@ -1,0 +1,396 @@
+{
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-cache-trace.v0",
+      "source": "semianalysisai/cc-traces-weka-062126-256k",
+      "source_format": "weka-jsonl",
+      "source_license": "Apache-2.0",
+      "block_size": 64,
+      "hash_id_scope": "local",
+      "block_id_namespace": "local_hash_ids_offset_per_trace",
+      "sglang_agentic_trace_replay_ready": false,
+      "text_available": false,
+      "notes": "Hash-only AgentX rows. A text/token bridge is required before SGLang chat replay; this v0 file is for offline cache simulation.",
+      "trace_count": 3,
+      "conversation_count": 4,
+      "total_prompt_tokens": 5376,
+      "total_output_tokens": 315
+    },
+    "requests": 13,
+    "conversations": 4
+  },
+  "grid": {
+    "policies": [
+      "lru",
+      "slru",
+      "priority",
+      "tlru"
+    ],
+    "capacities_blocks": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "block_size": 64,
+    "cache_mode": "radix",
+    "policy_configs": {
+      "tlru": {
+        "threshold": 384,
+        "next_prompt_estimate": 64
+      }
+    }
+  },
+  "rows": [
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 4,
+      "capacity_tokens": 256,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 8,
+      "capacity_tokens": 512,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 16,
+      "capacity_tokens": 1024,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 384,
+      "miss_tokens": 4992,
+      "cache_hit_rate": 0.07142857142857142,
+      "evicted_blocks": 12,
+      "cache_blocks_after": 14
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 32,
+      "capacity_tokens": 2048,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 64,
+      "capacity_tokens": 4096,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 4,
+      "capacity_tokens": 256,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 8,
+      "capacity_tokens": 512,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 16,
+      "capacity_tokens": 1024,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 640,
+      "miss_tokens": 4736,
+      "cache_hit_rate": 0.11904761904761904,
+      "evicted_blocks": 11,
+      "cache_blocks_after": 4
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 32,
+      "capacity_tokens": 2048,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 64,
+      "capacity_tokens": 4096,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 4,
+      "capacity_tokens": 256,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 8,
+      "capacity_tokens": 512,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 16,
+      "capacity_tokens": 1024,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 384,
+      "miss_tokens": 4992,
+      "cache_hit_rate": 0.07142857142857142,
+      "evicted_blocks": 12,
+      "cache_blocks_after": 14
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 32,
+      "capacity_tokens": 2048,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 64,
+      "capacity_tokens": 4096,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 384,
+        "next_prompt_estimate": 64
+      },
+      "capacity_blocks": 4,
+      "capacity_tokens": 256,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 384,
+        "next_prompt_estimate": 64
+      },
+      "capacity_blocks": 8,
+      "capacity_tokens": 512,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 0,
+      "miss_tokens": 5376,
+      "cache_hit_rate": 0.0,
+      "evicted_blocks": 13,
+      "cache_blocks_after": 0
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 384,
+        "next_prompt_estimate": 64
+      },
+      "capacity_blocks": 16,
+      "capacity_tokens": 1024,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 2560,
+      "miss_tokens": 2816,
+      "cache_hit_rate": 0.47619047619047616,
+      "evicted_blocks": 11,
+      "cache_blocks_after": 16
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 384,
+        "next_prompt_estimate": 64
+      },
+      "capacity_blocks": 32,
+      "capacity_tokens": 2048,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 384,
+        "next_prompt_estimate": 64
+      },
+      "capacity_blocks": 64,
+      "capacity_tokens": 4096,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "requests": 13,
+      "prompt_tokens": 5376,
+      "hit_tokens": 3520,
+      "miss_tokens": 1856,
+      "cache_hit_rate": 0.6547619047619048,
+      "evicted_blocks": 0,
+      "cache_blocks_after": 29
+    }
+  ],
+  "run": {
+    "tool": "agentic-kvsim",
+    "tool_version": "0.1.0",
+    "generated_at_utc": "2026-12-17T04:50:35.871303+00:00",
+    "config_path": "experiments\\configs\\smoke_synthetic_radix.json",
+    "config": {
+      "trace": "data/fixtures/synthetic_agentx.jsonl",
+      "trace_format": "weka-jsonl",
+      "trace_limit": null,
+      "policies": [
+        "lru",
+        "slru",
+        "priority",
+        "tlru"
+      ],
+      "cache_mode": "radix",
+      "capacities": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "policy_configs": {
+        "tlru": {
+          "threshold": 384,
+          "next_prompt_estimate": 64
+        }
+      },
+      "output": "results/smoke_synthetic_radix_capacity_sweep.json",
+      "collect_requests": false
+    },
+    "note": "v0 reference simulator; see docs/03-experiment-log.md for known modeling gaps and calibration status."
+  }
+}

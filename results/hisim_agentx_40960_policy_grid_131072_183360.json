@@ -1,0 +1,2022 @@
+{
+  "backend": "hisim",
+  "dry_run": false,
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-cache-trace.v0",
+      "source": "semianalysisai/cc-traces-weka-062126-256k",
+      "source_format": "weka-jsonl",
+      "source_license": "Apache-2.0",
+      "block_size": 64,
+      "hash_id_scope": "local",
+      "block_id_namespace": "local_hash_ids_offset_per_trace",
+      "sglang_agentic_trace_replay_ready": false,
+      "text_available": false,
+      "notes": "Hash-only AgentX rows. A text/token bridge is required before SGLang chat replay; this v0 file is for offline cache simulation.",
+      "source_path": "<REPO_ROOT>\\data\\raw\\agentx_weka_sample.jsonl",
+      "trace_count": 6,
+      "conversation_count": 30,
+      "total_prompt_tokens": 60821888,
+      "total_output_tokens": 667657
+    },
+    "requests": 658,
+    "conversations": 30
+  },
+  "grid": {
+    "policies": [
+      "lru",
+      "slru",
+      "priority",
+      "tlru"
+    ],
+    "capacities_tokens": [
+      131072,
+      183360
+    ],
+    "page_size": 64,
+    "policy_configs": {
+      "tlru": {
+        "threshold": 4096,
+        "next_prompt_estimate": 512
+      }
+    },
+    "run_prefix": "hisim_policy_grid"
+  },
+  "workload": {
+    "workload_path": "<REPO_ROOT>\\results\\runs\\agentx_hisim_40960_policy_grid.jsonl",
+    "manifest_path": "<REPO_ROOT>\\results\\runs\\agentx_hisim_40960_policy_grid.manifest.json",
+    "manifest": {
+      "schema_version": "agentic-autobench-export.v1",
+      "description": "Prefix-faithful AgentX block expansion for SGLang Simulator Autobench; first tokens are unique per block.",
+      "selection": {
+        "max_prompt_tokens": 40960,
+        "max_requests": null,
+        "selected_requests": 142
+      },
+      "mapping": {
+        "block_size": 64,
+        "vocab_size": 151936,
+        "token_base": 100,
+        "seed": "agentic-kvsim-autobench-v1",
+        "unique_blocks": 6405,
+        "first_token_range": [
+          100,
+          6504
+        ]
+      },
+      "timestamp": {
+        "mode": "sequential",
+        "start_ms": 0.0,
+        "gap_ms": 100.0
+      },
+      "output": {
+        "path": "<REPO_ROOT>\\results\\runs\\agentx_hisim_40960_policy_grid.jsonl",
+        "requests": 142,
+        "input_tokens": 3550016,
+        "max_prompt_tokens": 40896,
+        "bytes": 22406420
+      },
+      "requests": [
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602",
+          "turn_index": 0,
+          "timestamp": 0.0,
+          "prompt_len": 640
+        },
+        {
+          "session_id": "006c98de37d819e95b0840e25426bb7ca99d",
+          "turn_index": 0,
+          "timestamp": 100.0,
+          "prompt_len": 448
+        },
+        {
+          "session_id": "00ca01c4aaeccee751ae6285beb54dea262f",
+          "turn_index": 0,
+          "timestamp": 200.0,
+          "prompt_len": 640
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 0,
+          "timestamp": 300.0,
+          "prompt_len": 37760
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb",
+          "turn_index": 0,
+          "timestamp": 400.0,
+          "prompt_len": 704
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_001_d7c3d5d2",
+          "turn_index": 0,
+          "timestamp": 500.0,
+          "prompt_len": 26368
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_001_d7c3d5d2",
+          "turn_index": 1,
+          "timestamp": 600.0,
+          "prompt_len": 27584
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_002_e411ff6e",
+          "turn_index": 0,
+          "timestamp": 700.0,
+          "prompt_len": 26368
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_003_157ce302",
+          "turn_index": 0,
+          "timestamp": 800.0,
+          "prompt_len": 26304
+        },
+        {
+          "session_id": "00ca01c4aaeccee751ae6285beb54dea262f::subagent_001_bd16facd",
+          "turn_index": 0,
+          "timestamp": 900.0,
+          "prompt_len": 34880
+        },
+        {
+          "session_id": "00ca01c4aaeccee751ae6285beb54dea262f::subagent_002_77fc326d",
+          "turn_index": 0,
+          "timestamp": 1000.0,
+          "prompt_len": 34944
+        },
+        {
+          "session_id": "00ca01c4aaeccee751ae6285beb54dea262f::subagent_003_f8e1a8f5",
+          "turn_index": 0,
+          "timestamp": 1100.0,
+          "prompt_len": 34880
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 0,
+          "timestamp": 1200.0,
+          "prompt_len": 17536
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 1,
+          "timestamp": 1300.0,
+          "prompt_len": 17728
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 2,
+          "timestamp": 1400.0,
+          "prompt_len": 17856
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 0,
+          "timestamp": 1500.0,
+          "prompt_len": 17408
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 3,
+          "timestamp": 1600.0,
+          "prompt_len": 18048
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 1,
+          "timestamp": 1700.0,
+          "prompt_len": 18560
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 2,
+          "timestamp": 1800.0,
+          "prompt_len": 18688
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 4,
+          "timestamp": 1900.0,
+          "prompt_len": 18816
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 3,
+          "timestamp": 2000.0,
+          "prompt_len": 19200
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 5,
+          "timestamp": 2100.0,
+          "prompt_len": 19136
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 4,
+          "timestamp": 2200.0,
+          "prompt_len": 19776
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 5,
+          "timestamp": 2300.0,
+          "prompt_len": 29760
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 6,
+          "timestamp": 2400.0,
+          "prompt_len": 19264
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 6,
+          "timestamp": 2500.0,
+          "prompt_len": 29888
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 7,
+          "timestamp": 2600.0,
+          "prompt_len": 24064
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_001_5b12db49",
+          "turn_index": 8,
+          "timestamp": 2700.0,
+          "prompt_len": 37056
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 7,
+          "timestamp": 2800.0,
+          "prompt_len": 30528
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_002_5cfd1090",
+          "turn_index": 8,
+          "timestamp": 2900.0,
+          "prompt_len": 39488
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_004_e80b5a20",
+          "turn_index": 0,
+          "timestamp": 3000.0,
+          "prompt_len": 28800
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a",
+          "turn_index": 6,
+          "timestamp": 3100.0,
+          "prompt_len": 3840
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a::subagent_001_a0680b81",
+          "turn_index": 0,
+          "timestamp": 3200.0,
+          "prompt_len": 25984
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a::subagent_001_a0680b81",
+          "turn_index": 1,
+          "timestamp": 3300.0,
+          "prompt_len": 27200
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a::subagent_002_5fe25116",
+          "turn_index": 0,
+          "timestamp": 3400.0,
+          "prompt_len": 26304
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a::subagent_002_5fe25116",
+          "turn_index": 1,
+          "timestamp": 3500.0,
+          "prompt_len": 27328
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a::subagent_003_1a50b604",
+          "turn_index": 0,
+          "timestamp": 3600.0,
+          "prompt_len": 26240
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb",
+          "turn_index": 9,
+          "timestamp": 3700.0,
+          "prompt_len": 640
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 0,
+          "timestamp": 3800.0,
+          "prompt_len": 17600
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 1,
+          "timestamp": 3900.0,
+          "prompt_len": 17920
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 2,
+          "timestamp": 4000.0,
+          "prompt_len": 18112
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 3,
+          "timestamp": 4100.0,
+          "prompt_len": 18496
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 4,
+          "timestamp": 4200.0,
+          "prompt_len": 18688
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 5,
+          "timestamp": 4300.0,
+          "prompt_len": 20224
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 6,
+          "timestamp": 4400.0,
+          "prompt_len": 20352
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 7,
+          "timestamp": 4500.0,
+          "prompt_len": 20800
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 8,
+          "timestamp": 4600.0,
+          "prompt_len": 21120
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 9,
+          "timestamp": 4700.0,
+          "prompt_len": 21248
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 10,
+          "timestamp": 4800.0,
+          "prompt_len": 21952
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 11,
+          "timestamp": 4900.0,
+          "prompt_len": 22400
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 12,
+          "timestamp": 5000.0,
+          "prompt_len": 22528
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 13,
+          "timestamp": 5100.0,
+          "prompt_len": 23104
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 14,
+          "timestamp": 5200.0,
+          "prompt_len": 23232
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 15,
+          "timestamp": 5300.0,
+          "prompt_len": 23424
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 16,
+          "timestamp": 5400.0,
+          "prompt_len": 23552
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 17,
+          "timestamp": 5500.0,
+          "prompt_len": 24384
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 18,
+          "timestamp": 5600.0,
+          "prompt_len": 25088
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 19,
+          "timestamp": 5700.0,
+          "prompt_len": 25536
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 20,
+          "timestamp": 5800.0,
+          "prompt_len": 27776
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_003_e7ee775f",
+          "turn_index": 21,
+          "timestamp": 5900.0,
+          "prompt_len": 30080
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 13,
+          "timestamp": 6000.0,
+          "prompt_len": 20224
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 0,
+          "timestamp": 6100.0,
+          "prompt_len": 17664
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 1,
+          "timestamp": 6200.0,
+          "prompt_len": 18176
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 2,
+          "timestamp": 6300.0,
+          "prompt_len": 18688
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 3,
+          "timestamp": 6400.0,
+          "prompt_len": 24064
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 4,
+          "timestamp": 6500.0,
+          "prompt_len": 24256
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_005_fb7f13d2",
+          "turn_index": 0,
+          "timestamp": 6600.0,
+          "prompt_len": 17792
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 5,
+          "timestamp": 6700.0,
+          "prompt_len": 30080
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 6,
+          "timestamp": 6800.0,
+          "prompt_len": 30464
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_005_fb7f13d2",
+          "turn_index": 1,
+          "timestamp": 6900.0,
+          "prompt_len": 17984
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 7,
+          "timestamp": 7000.0,
+          "prompt_len": 31680
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 8,
+          "timestamp": 7100.0,
+          "prompt_len": 31808
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_005_fb7f13d2",
+          "turn_index": 2,
+          "timestamp": 7200.0,
+          "prompt_len": 18176
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 9,
+          "timestamp": 7300.0,
+          "prompt_len": 38144
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_004_73285f26",
+          "turn_index": 10,
+          "timestamp": 7400.0,
+          "prompt_len": 38336
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_005_fb7f13d2",
+          "turn_index": 3,
+          "timestamp": 7500.0,
+          "prompt_len": 19264
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_005_fb7f13d2",
+          "turn_index": 4,
+          "timestamp": 7600.0,
+          "prompt_len": 19904
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 23,
+          "timestamp": 7700.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_005_c0c87fc2",
+          "turn_index": 0,
+          "timestamp": 7800.0,
+          "prompt_len": 30528
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_006_ddf1bcea",
+          "turn_index": 0,
+          "timestamp": 7900.0,
+          "prompt_len": 30144
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_007_3182b3ea",
+          "turn_index": 0,
+          "timestamp": 8000.0,
+          "prompt_len": 30144
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_005_c0c87fc2",
+          "turn_index": 1,
+          "timestamp": 8100.0,
+          "prompt_len": 30848
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_006_ddf1bcea",
+          "turn_index": 1,
+          "timestamp": 8200.0,
+          "prompt_len": 30784
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_005_c0c87fc2",
+          "turn_index": 2,
+          "timestamp": 8300.0,
+          "prompt_len": 31104
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_007_3182b3ea",
+          "turn_index": 1,
+          "timestamp": 8400.0,
+          "prompt_len": 33024
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_005_c0c87fc2",
+          "turn_index": 3,
+          "timestamp": 8500.0,
+          "prompt_len": 31616
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_007_3182b3ea",
+          "turn_index": 2,
+          "timestamp": 8600.0,
+          "prompt_len": 36416
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_005_c0c87fc2",
+          "turn_index": 4,
+          "timestamp": 8700.0,
+          "prompt_len": 32320
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_006_ddf1bcea",
+          "turn_index": 2,
+          "timestamp": 8800.0,
+          "prompt_len": 34048
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_005_c0c87fc2",
+          "turn_index": 5,
+          "timestamp": 8900.0,
+          "prompt_len": 33216
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a",
+          "turn_index": 12,
+          "timestamp": 9000.0,
+          "prompt_len": 448
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_005_c0c87fc2",
+          "turn_index": 6,
+          "timestamp": 9100.0,
+          "prompt_len": 39744
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb::subagent_007_3182b3ea",
+          "turn_index": 3,
+          "timestamp": 9200.0,
+          "prompt_len": 40896
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 26,
+          "timestamp": 9300.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 70,
+          "timestamp": 9400.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_006_f45d4f13",
+          "turn_index": 0,
+          "timestamp": 9500.0,
+          "prompt_len": 17728
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_006_f45d4f13",
+          "turn_index": 1,
+          "timestamp": 9600.0,
+          "prompt_len": 18752
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_006_f45d4f13",
+          "turn_index": 2,
+          "timestamp": 9700.0,
+          "prompt_len": 20032
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_006_f45d4f13",
+          "turn_index": 3,
+          "timestamp": 9800.0,
+          "prompt_len": 22400
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 92,
+          "timestamp": 9900.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 93,
+          "timestamp": 10000.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_001_f552fe6f",
+          "turn_index": 0,
+          "timestamp": 10100.0,
+          "prompt_len": 35008
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 0,
+          "timestamp": 10200.0,
+          "prompt_len": 35008
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_003_788ad06a",
+          "turn_index": 0,
+          "timestamp": 10300.0,
+          "prompt_len": 35008
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_003_788ad06a",
+          "turn_index": 1,
+          "timestamp": 10400.0,
+          "prompt_len": 35392
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_001_f552fe6f",
+          "turn_index": 1,
+          "timestamp": 10500.0,
+          "prompt_len": 35456
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_003_788ad06a",
+          "turn_index": 2,
+          "timestamp": 10600.0,
+          "prompt_len": 36288
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 1,
+          "timestamp": 10700.0,
+          "prompt_len": 35392
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_003_788ad06a",
+          "turn_index": 3,
+          "timestamp": 10800.0,
+          "prompt_len": 36416
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_001_f552fe6f",
+          "turn_index": 2,
+          "timestamp": 10900.0,
+          "prompt_len": 36992
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 2,
+          "timestamp": 11000.0,
+          "prompt_len": 36288
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 3,
+          "timestamp": 11100.0,
+          "prompt_len": 36480
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 4,
+          "timestamp": 11200.0,
+          "prompt_len": 36608
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 5,
+          "timestamp": 11300.0,
+          "prompt_len": 37056
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 6,
+          "timestamp": 11400.0,
+          "prompt_len": 37312
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 7,
+          "timestamp": 11500.0,
+          "prompt_len": 37440
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_001_f552fe6f",
+          "turn_index": 3,
+          "timestamp": 11600.0,
+          "prompt_len": 38464
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 8,
+          "timestamp": 11700.0,
+          "prompt_len": 38528
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 9,
+          "timestamp": 11800.0,
+          "prompt_len": 39680
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 10,
+          "timestamp": 11900.0,
+          "prompt_len": 40512
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 11,
+          "timestamp": 12000.0,
+          "prompt_len": 40768
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_002_7bd2099b",
+          "turn_index": 12,
+          "timestamp": 12100.0,
+          "prompt_len": 40896
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602",
+          "turn_index": 60,
+          "timestamp": 12200.0,
+          "prompt_len": 448
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602::subagent_004_27c95af7",
+          "turn_index": 0,
+          "timestamp": 12300.0,
+          "prompt_len": 35264
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 94,
+          "timestamp": 12400.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 0,
+          "timestamp": 12500.0,
+          "prompt_len": 17792
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 1,
+          "timestamp": 12600.0,
+          "prompt_len": 18048
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 2,
+          "timestamp": 12700.0,
+          "prompt_len": 18176
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 3,
+          "timestamp": 12800.0,
+          "prompt_len": 20096
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 4,
+          "timestamp": 12900.0,
+          "prompt_len": 20928
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 5,
+          "timestamp": 13000.0,
+          "prompt_len": 21248
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 6,
+          "timestamp": 13100.0,
+          "prompt_len": 21376
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 7,
+          "timestamp": 13200.0,
+          "prompt_len": 21440
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 8,
+          "timestamp": 13300.0,
+          "prompt_len": 26112
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 9,
+          "timestamp": 13400.0,
+          "prompt_len": 29952
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 10,
+          "timestamp": 13500.0,
+          "prompt_len": 32832
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 11,
+          "timestamp": 13600.0,
+          "prompt_len": 32960
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 12,
+          "timestamp": 13700.0,
+          "prompt_len": 36224
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 13,
+          "timestamp": 13800.0,
+          "prompt_len": 37568
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e::subagent_007_533c0636",
+          "turn_index": 14,
+          "timestamp": 13900.0,
+          "prompt_len": 39360
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 95,
+          "timestamp": 14000.0,
+          "prompt_len": 7360
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 96,
+          "timestamp": 14100.0,
+          "prompt_len": 7744
+        }
+      ]
+    },
+    "requests": 142
+  },
+  "runs": [
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "lru",
+        "policy_config": {},
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=lru",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_lru_131072",
+        "64",
+        "142",
+        "1",
+        "131072",
+        "/workspace/results/runs/hisim_policy_grid_lru_131072.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "lru",
+        "policy_config": {},
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_lru_131072",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3140096,
+        "miss_tokens": 409920,
+        "cache_hit_rate": 0.8845300978925166,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_131072\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.10439202745056,
+        "request_throughput": 10.067785957993342,
+        "input_throughput": 251695.78334825137,
+        "output_throughput": 10.067785957993342,
+        "total_throughput": 251705.85113420937,
+        "prefix_cache_reused_ratio": 0.8845300978925166,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8845300978925166,
+        "total_new_input": 409920,
+        "new_input_write_throughput_tokens_per_s": 29063.28746408895,
+        "mean_ttft_ms": 9.381760712851406,
+        "median_ttft_ms": 5.0772424468986666,
+        "std_ttft_ms": 12.193873939950132,
+        "p90_ttft_ms": 16.471071220399264,
+        "p95_ttft_ms": 35.64786231613059,
+        "p99_ttft_ms": 69.99543992614748,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 9.381760712851406,
+        "median_e2e_latency_ms": 5.0772424468986666,
+        "std_e2e_latency_ms": 12.193873939950132,
+        "p90_e2e_latency_ms": 16.471071220399264,
+        "p95_e2e_latency_ms": 35.64786231613059,
+        "p99_e2e_latency_ms": 69.99543992614748,
+        "concurrency": 0.09445355876609898,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 1.8130102157592773,
+        "predictor_time_cost": 0.007131800983188441,
+        "iterations": 294,
+        "avg_iter_latency_ms": 4.530847010969305,
+        "mean_exec_ms": 9.381760712851406,
+        "avg_iters_per_req": 2.0706416902044817,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 294,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 294,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_131072\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_131072\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_131072\\server.log"
+    },
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "lru",
+        "policy_config": {},
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=lru",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_lru_183360",
+        "64",
+        "142",
+        "1",
+        "183360",
+        "/workspace/results/runs/hisim_policy_grid_lru_183360.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "lru",
+        "policy_config": {},
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_lru_183360",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3140096,
+        "miss_tokens": 409920,
+        "cache_hit_rate": 0.8845300978925166,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_183360\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.103705858779906,
+        "request_throughput": 10.06827577247022,
+        "input_throughput": 251708.02876536362,
+        "output_throughput": 10.06827577247022,
+        "total_throughput": 251718.0970411361,
+        "prefix_cache_reused_ratio": 0.8845300978925166,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8845300978925166,
+        "total_new_input": 409920,
+        "new_input_write_throughput_tokens_per_s": 29064.701441204168,
+        "mean_ttft_ms": 8.544166022394208,
+        "median_ttft_ms": 4.7994848022465675,
+        "std_ttft_ms": 10.916975256486422,
+        "p90_ttft_ms": 16.55276067352026,
+        "p95_ttft_ms": 32.40433127975842,
+        "p99_ttft_ms": 60.86692674254722,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 8.544166022394208,
+        "median_e2e_latency_ms": 4.7994848022465675,
+        "std_e2e_latency_ms": 10.916975256486422,
+        "p90_e2e_latency_ms": 16.55276067352026,
+        "p95_e2e_latency_ms": 32.40433127975842,
+        "p99_e2e_latency_ms": 60.86692674254722,
+        "concurrency": 0.08602501975923485,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 1.6431143283843994,
+        "predictor_time_cost": 0.006378225007210858,
+        "iterations": 294,
+        "avg_iter_latency_ms": 4.126294473401543,
+        "mean_exec_ms": 8.544166022394208,
+        "avg_iters_per_req": 2.0706631767244565,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 294,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 294,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_183360\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_183360\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_183360\\server.log"
+    },
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "slru",
+        "policy_config": {},
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=slru",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_slru_131072",
+        "64",
+        "142",
+        "1",
+        "131072",
+        "/workspace/results/runs/hisim_policy_grid_slru_131072.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "slru",
+        "policy_config": {},
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_slru_131072",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3116544,
+        "miss_tokens": 433472,
+        "cache_hit_rate": 0.8778957615965675,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_131072\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.10490701158142,
+        "request_throughput": 10.067418373152337,
+        "input_throughput": 251686.5936858082,
+        "output_throughput": 10.067418373152337,
+        "total_throughput": 251696.66110418137,
+        "prefix_cache_reused_ratio": 0.8778957615965675,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8778957615965675,
+        "total_new_input": 433472,
+        "new_input_write_throughput_tokens_per_s": 30731.99983835979,
+        "mean_ttft_ms": 10.669103281369777,
+        "median_ttft_ms": 5.667686058044019,
+        "std_ttft_ms": 13.200185564897142,
+        "p90_ttft_ms": 19.933444381714605,
+        "p95_ttft_ms": 39.06317269897361,
+        "p99_ttft_ms": 74.33802945708578,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 10.669103281369777,
+        "median_e2e_latency_ms": 5.667686058044019,
+        "std_e2e_latency_ms": 13.200185564897142,
+        "p90_e2e_latency_ms": 19.933444381714605,
+        "p95_e2e_latency_ms": 39.06317269897361,
+        "p99_e2e_latency_ms": 74.33802945708578,
+        "concurrency": 0.10741032639992198,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 2.0362167358398438,
+        "predictor_time_cost": 0.008812557000055676,
+        "iterations": 303,
+        "avg_iter_latency_ms": 4.999576455295676,
+        "mean_exec_ms": 10.669103281369777,
+        "avg_iters_per_req": 2.1340014252744943,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 303,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 303,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_131072\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_131072\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_131072\\server.log"
+    },
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "slru",
+        "policy_config": {},
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=slru",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_slru_183360",
+        "64",
+        "142",
+        "1",
+        "183360",
+        "/workspace/results/runs/hisim_policy_grid_slru_183360.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "slru",
+        "policy_config": {},
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_slru_183360",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3116544,
+        "miss_tokens": 433472,
+        "cache_hit_rate": 0.8778957615965675,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_183360\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.103565907073973,
+        "request_throughput": 10.068375681413775,
+        "input_throughput": 251710.5265002099,
+        "output_throughput": 10.068375681413775,
+        "total_throughput": 251720.59487589131,
+        "prefix_cache_reused_ratio": 0.8778957615965675,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8778957615965675,
+        "total_new_input": 433472,
+        "new_input_write_throughput_tokens_per_s": 30734.922136435154,
+        "mean_ttft_ms": 9.592133489903691,
+        "median_ttft_ms": 5.0140615234370856,
+        "std_ttft_ms": 12.193244541789563,
+        "p90_ttft_ms": 18.392379243468945,
+        "p95_ttft_ms": 36.796491504668175,
+        "p99_ttft_ms": 69.2651520500118,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 9.592133489903691,
+        "median_e2e_latency_ms": 5.0140615234370856,
+        "std_e2e_latency_ms": 12.193244541789563,
+        "p90_e2e_latency_ms": 18.392379243468945,
+        "p95_e2e_latency_ms": 36.796491504668175,
+        "p99_e2e_latency_ms": 69.2651520500118,
+        "concurrency": 0.09657720356262098,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 1.8877184391021729,
+        "predictor_time_cost": 0.007449247015756555,
+        "iterations": 304,
+        "avg_iter_latency_ms": 4.480072222257915,
+        "mean_exec_ms": 9.592133489903691,
+        "avg_iters_per_req": 2.1410667092034834,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 304,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 304,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_183360\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_183360\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_183360\\server.log"
+    },
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "priority",
+        "policy_config": {},
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=priority",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_priority_131072",
+        "64",
+        "142",
+        "1",
+        "131072",
+        "/workspace/results/runs/hisim_policy_grid_priority_131072.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "priority",
+        "policy_config": {},
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_priority_131072",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3140096,
+        "miss_tokens": 409920,
+        "cache_hit_rate": 0.8845300978925166,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_131072\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.103904938293455,
+        "request_throughput": 10.068133656690806,
+        "input_throughput": 251704.47585486528,
+        "output_throughput": 10.068133656690806,
+        "total_throughput": 251714.54398852197,
+        "prefix_cache_reused_ratio": 0.8845300978925166,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8845300978925166,
+        "total_new_input": 409920,
+        "new_input_write_throughput_tokens_per_s": 29064.291186976727,
+        "mean_ttft_ms": 9.470173709600209,
+        "median_ttft_ms": 5.09870011901814,
+        "std_ttft_ms": 12.690951709511765,
+        "p90_ttft_ms": 16.558535058593723,
+        "p95_ttft_ms": 36.75314700698748,
+        "p99_ttft_ms": 70.54175717925376,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 9.470173709600209,
+        "median_e2e_latency_ms": 5.09870011901814,
+        "std_e2e_latency_ms": 12.690951709511765,
+        "p90_e2e_latency_ms": 16.558535058593723,
+        "p95_e2e_latency_ms": 36.75314700698748,
+        "p99_e2e_latency_ms": 70.54175717925376,
+        "concurrency": 0.09534697466033427,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 1.82912015914917,
+        "predictor_time_cost": 0.007306802970560966,
+        "iterations": 294,
+        "avg_iter_latency_ms": 4.57354988695002,
+        "mean_exec_ms": 9.470173709600209,
+        "avg_iters_per_req": 2.0706396439715276,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 294,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 294,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_131072\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_131072\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_131072\\server.log"
+    },
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "priority",
+        "policy_config": {},
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=priority",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_priority_183360",
+        "64",
+        "142",
+        "1",
+        "183360",
+        "/workspace/results/runs/hisim_policy_grid_priority_183360.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "priority",
+        "policy_config": {},
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_priority_183360",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3140096,
+        "miss_tokens": 409920,
+        "cache_hit_rate": 0.8845300978925166,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_183360\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.104209160400389,
+        "request_throughput": 10.067916491105759,
+        "input_throughput": 251699.04669076976,
+        "output_throughput": 10.067916491105759,
+        "total_throughput": 251709.11460726085,
+        "prefix_cache_reused_ratio": 0.8845300978925166,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8845300978925166,
+        "total_new_input": 409920,
+        "new_input_write_throughput_tokens_per_s": 29063.66428193009,
+        "mean_ttft_ms": 9.207898161551787,
+        "median_ttft_ms": 5.163907600401529,
+        "std_ttft_ms": 12.099837873238863,
+        "p90_ttft_ms": 16.01448934173684,
+        "p95_ttft_ms": 35.548513294218964,
+        "p99_ttft_ms": 70.13311711883547,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 9.207898161551787,
+        "median_e2e_latency_ms": 5.163907600401529,
+        "std_e2e_latency_ms": 12.099837873238863,
+        "p90_e2e_latency_ms": 16.01448934173684,
+        "p95_e2e_latency_ms": 35.548513294218964,
+        "p99_e2e_latency_ms": 70.13311711883547,
+        "concurrency": 0.09270434974910964,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 1.7941482067108154,
+        "predictor_time_cost": 0.007160649918660056,
+        "iterations": 294,
+        "avg_iter_latency_ms": 4.446872581430034,
+        "mean_exec_ms": 9.207898161551787,
+        "avg_iters_per_req": 2.070645828711983,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 294,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 294,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_183360\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_183360\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_183360\\server.log"
+    },
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "tlru",
+        "policy_config": {
+          "threshold": 4096,
+          "next_prompt_estimate": 512
+        },
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=tlru",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_tlru_131072",
+        "64",
+        "142",
+        "1",
+        "131072",
+        "/workspace/results/runs/hisim_policy_grid_tlru_131072.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "tlru",
+        "policy_config": {
+          "threshold": 4096,
+          "next_prompt_estimate": 512
+        },
+        "capacity_tokens": 131072,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_tlru_131072",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3102272,
+        "miss_tokens": 447744,
+        "cache_hit_rate": 0.8738754980259243,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_131072\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.105130171371458,
+        "request_throughput": 10.067259094723632,
+        "input_throughput": 251682.6117071437,
+        "output_throughput": 10.067259094723632,
+        "total_throughput": 251692.67896623843,
+        "prefix_cache_reused_ratio": 0.8738754980259243,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8738754980259243,
+        "total_new_input": 447744,
+        "new_input_write_throughput_tokens_per_s": 31743.34405709815,
+        "mean_ttft_ms": 9.710468676499332,
+        "median_ttft_ms": 5.275845123290379,
+        "std_ttft_ms": 11.826208519837929,
+        "p90_ttft_ms": 17.971136642453367,
+        "p95_ttft_ms": 35.22855556106463,
+        "p99_ttft_ms": 67.01942769622805,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 9.710468676499332,
+        "median_e2e_latency_ms": 5.275845123290379,
+        "std_e2e_latency_ms": 11.826208519837929,
+        "p90_e2e_latency_ms": 17.971136642453367,
+        "p95_e2e_latency_ms": 35.22855556106463,
+        "p99_e2e_latency_ms": 67.01942769622805,
+        "concurrency": 0.09775780409751685,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 1.795846700668335,
+        "predictor_time_cost": 0.0073668049881234765,
+        "iterations": 309,
+        "avg_iter_latency_ms": 4.461959715414202,
+        "mean_exec_ms": 9.710468676499332,
+        "avg_iters_per_req": 2.176278876511083,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 309,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 309,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_131072\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_131072\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_131072\\server.log"
+    },
+    {
+      "backend": "hisim",
+      "dry_run": false,
+      "config": {
+        "policy": "tlru",
+        "policy_config": {
+          "threshold": 4096,
+          "next_prompt_estimate": 512
+        },
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "bench_timeout_s": 900,
+        "extra_server_args": []
+      },
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--shm-size=2g",
+        "-e",
+        "BENCH_TIMEOUT=900",
+        "-e",
+        "EVICTION_POLICY=tlru",
+        "--entrypoint",
+        "bash",
+        "-v",
+        "<REPO_ROOT>:/workspace",
+        "agentic-kvsim-hisim:v1.0.0",
+        "/workspace/scripts/docker_hisim_autobench.sh",
+        "agentx_hisim_40960_policy_grid.jsonl",
+        "hisim_policy_grid_tlru_183360",
+        "64",
+        "142",
+        "1",
+        "183360",
+        "/workspace/results/runs/hisim_policy_grid_tlru_183360.policy.json"
+      ],
+      "summary": {
+        "backend": "hisim",
+        "policy": "tlru",
+        "policy_config": {
+          "threshold": 4096,
+          "next_prompt_estimate": 512
+        },
+        "capacity_tokens": 183360,
+        "page_size": 64,
+        "max_running_requests": 1,
+        "image": "agentic-kvsim-hisim:v1.0.0",
+        "run_name": "hisim_policy_grid_tlru_183360",
+        "requests": 142,
+        "prompt_tokens": 3550016,
+        "hit_tokens": 3100096,
+        "miss_tokens": 449920,
+        "cache_hit_rate": 0.8732625430420595,
+        "max_concurrent_requests": 1,
+        "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_183360\\metrics.json"
+      },
+      "metrics": {
+        "num_requests": 142,
+        "completed": 142,
+        "total_input": 3550016,
+        "total_output": 142,
+        "duration": 14.103793596817015,
+        "request_throughput": 10.068213138913702,
+        "input_throughput": 251706.4629193934,
+        "output_throughput": 10.068213138913702,
+        "total_throughput": 251716.5311325323,
+        "prefix_cache_reused_ratio": 0.8732625430420595,
+        "kv_cache_storage_hit_ratio": 0.0,
+        "kv_cache_host_hit_ratio": 0.0,
+        "kv_cache_device_hit_ratio": 0.8732625430420595,
+        "total_new_input": 449920,
+        "new_input_write_throughput_tokens_per_s": 31900.63701028206,
+        "mean_ttft_ms": 10.20283662242562,
+        "median_ttft_ms": 5.720495773314793,
+        "std_ttft_ms": 12.249658642176492,
+        "p90_ttft_ms": 18.481392837521508,
+        "p95_ttft_ms": 36.062937141417436,
+        "p99_ttft_ms": 69.00274364089971,
+        "mean_queue_ms": 0.0,
+        "mean_dispatch_wait_ms": 0.000999999999727151,
+        "mean_arrival_to_prefill_ms": 0.0009929577462060243,
+        "mean_tpot_ms": 0.0,
+        "median_tpot_ms": 0.0,
+        "std_tpot_ms": 0.0,
+        "p90_tpot_ms": 0.0,
+        "p95_tpot_ms": 0.0,
+        "p99_tpot_ms": 0.0,
+        "mean_itl_ms": 0.0,
+        "median_itl_ms": 0.0,
+        "std_itl_ms": 0.0,
+        "p90_itl_ms": 0.0,
+        "p95_itl_ms": 0.0,
+        "p99_itl_ms": 0.0,
+        "max_itl_ms": 0,
+        "mean_e2e_latency_ms": 10.20283662242562,
+        "median_e2e_latency_ms": 5.720495773314793,
+        "std_e2e_latency_ms": 12.249658642176492,
+        "p90_e2e_latency_ms": 18.481392837521508,
+        "p95_e2e_latency_ms": 36.062937141417436,
+        "p99_e2e_latency_ms": 69.00274364089971,
+        "concurrency": 0.10272433373609552,
+        "max_output_tokens_per_s": 10.0,
+        "max_concurrent_requests": 1,
+        "time_cost": 1.8707435131072998,
+        "predictor_time_cost": 0.008503900971845724,
+        "iterations": 309,
+        "avg_iter_latency_ms": 4.688225891212044,
+        "mean_exec_ms": 10.20283662242562,
+        "avg_iters_per_req": 2.176268136215571,
+        "replay_exact_match_steps": 0,
+        "replay_miss_steps": 309,
+        "replay_zero_fallback_steps": 0,
+        "replay_knn_fallback_steps": 309,
+        "replay_fallback_rate": 1.0
+      },
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_183360\\metrics.json",
+      "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_183360\\benchmark.log",
+      "server_log": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_183360\\server.log"
+    }
+  ],
+  "rows": [
+    {
+      "backend": "hisim",
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_tokens": 131072,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_lru_131072",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_131072\\metrics.json"
+    },
+    {
+      "backend": "hisim",
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_tokens": 183360,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_lru_183360",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_lru_183360\\metrics.json"
+    },
+    {
+      "backend": "hisim",
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_tokens": 131072,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_slru_131072",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3116544,
+      "miss_tokens": 433472,
+      "cache_hit_rate": 0.8778957615965675,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_131072\\metrics.json"
+    },
+    {
+      "backend": "hisim",
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_tokens": 183360,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_slru_183360",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3116544,
+      "miss_tokens": 433472,
+      "cache_hit_rate": 0.8778957615965675,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_slru_183360\\metrics.json"
+    },
+    {
+      "backend": "hisim",
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_tokens": 131072,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_priority_131072",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_131072\\metrics.json"
+    },
+    {
+      "backend": "hisim",
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_tokens": 183360,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_priority_183360",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_priority_183360\\metrics.json"
+    },
+    {
+      "backend": "hisim",
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 4096,
+        "next_prompt_estimate": 512
+      },
+      "capacity_tokens": 131072,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_tlru_131072",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3102272,
+      "miss_tokens": 447744,
+      "cache_hit_rate": 0.8738754980259243,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_131072\\metrics.json"
+    },
+    {
+      "backend": "hisim",
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 4096,
+        "next_prompt_estimate": 512
+      },
+      "capacity_tokens": 183360,
+      "page_size": 64,
+      "max_running_requests": 1,
+      "image": "agentic-kvsim-hisim:v1.0.0",
+      "run_name": "hisim_policy_grid_tlru_183360",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3100096,
+      "miss_tokens": 449920,
+      "cache_hit_rate": 0.8732625430420595,
+      "max_concurrent_requests": 1,
+      "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_policy_grid_tlru_183360\\metrics.json"
+    }
+  ]
+}

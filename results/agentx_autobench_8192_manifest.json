@@ -1,0 +1,130 @@
+{
+  "schema_version": "agentic-autobench-export.v1",
+  "description": "Prefix-faithful AgentX block expansion for SGLang Simulator Autobench; first tokens are unique per block.",
+  "selection": {
+    "max_prompt_tokens": 8192,
+    "max_requests": null,
+    "selected_requests": 16
+  },
+  "mapping": {
+    "block_size": 64,
+    "vocab_size": 151936,
+    "token_base": 100,
+    "seed": "agentic-kvsim-autobench-v1",
+    "unique_blocks": 346,
+    "first_token_range": [
+      100,
+      445
+    ]
+  },
+  "timestamp": {
+    "mode": "sequential",
+    "start_ms": 0.0,
+    "gap_ms": 100.0
+  },
+  "output": {
+    "path": "results\\runs\\agentx_autobench_8192.jsonl",
+    "requests": 16,
+    "input_tokens": 67840,
+    "max_prompt_tokens": 7744,
+    "bytes": 424296
+  },
+  "requests": [
+    {
+      "session_id": "002001296e8a8c38ad9d7cc436d691afc602",
+      "turn_index": 0,
+      "timestamp": 0.0,
+      "prompt_len": 640
+    },
+    {
+      "session_id": "006c98de37d819e95b0840e25426bb7ca99d",
+      "turn_index": 0,
+      "timestamp": 100.0,
+      "prompt_len": 448
+    },
+    {
+      "session_id": "00ca01c4aaeccee751ae6285beb54dea262f",
+      "turn_index": 0,
+      "timestamp": 200.0,
+      "prompt_len": 640
+    },
+    {
+      "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb",
+      "turn_index": 0,
+      "timestamp": 300.0,
+      "prompt_len": 704
+    },
+    {
+      "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a",
+      "turn_index": 6,
+      "timestamp": 400.0,
+      "prompt_len": 3840
+    },
+    {
+      "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb",
+      "turn_index": 9,
+      "timestamp": 500.0,
+      "prompt_len": 640
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 23,
+      "timestamp": 600.0,
+      "prompt_len": 7488
+    },
+    {
+      "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a",
+      "turn_index": 12,
+      "timestamp": 700.0,
+      "prompt_len": 448
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 26,
+      "timestamp": 800.0,
+      "prompt_len": 7488
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 70,
+      "timestamp": 900.0,
+      "prompt_len": 7488
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 92,
+      "timestamp": 1000.0,
+      "prompt_len": 7488
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 93,
+      "timestamp": 1100.0,
+      "prompt_len": 7488
+    },
+    {
+      "session_id": "002001296e8a8c38ad9d7cc436d691afc602",
+      "turn_index": 60,
+      "timestamp": 1200.0,
+      "prompt_len": 448
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 94,
+      "timestamp": 1300.0,
+      "prompt_len": 7488
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 95,
+      "timestamp": 1400.0,
+      "prompt_len": 7360
+    },
+    {
+      "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+      "turn_index": 96,
+      "timestamp": 1500.0,
+      "prompt_len": 7744
+    }
+  ]
+}

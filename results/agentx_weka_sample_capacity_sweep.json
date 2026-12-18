@@ -1,0 +1,374 @@
+{
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-cache-trace.v0",
+      "source": "semianalysisai/cc-traces-weka-062126-256k",
+      "source_format": "weka-jsonl",
+      "source_license": "Apache-2.0",
+      "block_size": 64,
+      "hash_id_scope": "local",
+      "block_id_namespace": "local_hash_ids_offset_per_trace",
+      "sglang_agentic_trace_replay_ready": false,
+      "text_available": false,
+      "notes": "Hash-only AgentX rows. A text/token bridge is required before SGLang chat replay; this v0 file is for offline cache simulation.",
+      "trace_count": 6,
+      "conversation_count": 30,
+      "total_prompt_tokens": 60821888,
+      "total_output_tokens": 667657
+    },
+    "requests": 658,
+    "conversations": 30
+  },
+  "grid": {
+    "policies": [
+      "lru",
+      "slru",
+      "priority",
+      "tlru"
+    ],
+    "capacities_blocks": [
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "block_size": 64,
+    "policy_configs": {
+      "tlru": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      }
+    }
+  },
+  "rows": [
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 36973376,
+      "miss_tokens": 23848512,
+      "cache_hit_rate": 0.60789589432015,
+      "evicted_blocks": 370585,
+      "cache_blocks_after": 2048
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 49999296,
+      "miss_tokens": 10822592,
+      "cache_hit_rate": 0.8220609001811979,
+      "evicted_blocks": 165007,
+      "cache_blocks_after": 4096
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 54615936,
+      "miss_tokens": 6205952,
+      "cache_hit_rate": 0.8979651535973365,
+      "evicted_blocks": 88776,
+      "cache_blocks_after": 8192
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 56969984,
+      "miss_tokens": 3851904,
+      "cache_hit_rate": 0.9366691149081068,
+      "evicted_blocks": 43802,
+      "cache_blocks_after": 16384
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 57529600,
+      "miss_tokens": 3292288,
+      "cache_hit_rate": 0.9458700131110694,
+      "evicted_blocks": 18674,
+      "cache_blocks_after": 32768
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 5613376,
+      "miss_tokens": 55208512,
+      "cache_hit_rate": 0.09229203802420602,
+      "evicted_blocks": 860585,
+      "cache_blocks_after": 2048
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 9054336,
+      "miss_tokens": 51767552,
+      "cache_hit_rate": 0.1488664080930865,
+      "evicted_blocks": 804772,
+      "cache_blocks_after": 4096
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 13910720,
+      "miss_tokens": 46911168,
+      "cache_hit_rate": 0.2287124003779692,
+      "evicted_blocks": 724795,
+      "cache_blocks_after": 8192
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 24321984,
+      "miss_tokens": 36499904,
+      "cache_hit_rate": 0.3998886716571508,
+      "evicted_blocks": 553927,
+      "cache_blocks_after": 16384
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 40454016,
+      "miss_tokens": 20367872,
+      "cache_hit_rate": 0.66512266110516,
+      "evicted_blocks": 285480,
+      "cache_blocks_after": 32768
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 36973376,
+      "miss_tokens": 23848512,
+      "cache_hit_rate": 0.60789589432015,
+      "evicted_blocks": 370585,
+      "cache_blocks_after": 2048
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 49999296,
+      "miss_tokens": 10822592,
+      "cache_hit_rate": 0.8220609001811979,
+      "evicted_blocks": 165007,
+      "cache_blocks_after": 4096
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 54615936,
+      "miss_tokens": 6205952,
+      "cache_hit_rate": 0.8979651535973365,
+      "evicted_blocks": 88776,
+      "cache_blocks_after": 8192
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 56969984,
+      "miss_tokens": 3851904,
+      "cache_hit_rate": 0.9366691149081068,
+      "evicted_blocks": 43802,
+      "cache_blocks_after": 16384
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 57529600,
+      "miss_tokens": 3292288,
+      "cache_hit_rate": 0.9458700131110694,
+      "evicted_blocks": 18674,
+      "cache_blocks_after": 32768
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 27929664,
+      "miss_tokens": 32892224,
+      "cache_hit_rate": 0.45920416018654336,
+      "evicted_blocks": 511893,
+      "cache_blocks_after": 2048
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 4096,
+      "capacity_tokens": 262144,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 37206784,
+      "miss_tokens": 23615104,
+      "cache_hit_rate": 0.611733460164867,
+      "evicted_blocks": 364890,
+      "cache_blocks_after": 4096
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 8192,
+      "capacity_tokens": 524288,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 42544576,
+      "miss_tokens": 18277312,
+      "cache_hit_rate": 0.6994944977702764,
+      "evicted_blocks": 277391,
+      "cache_blocks_after": 8192
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 16384,
+      "capacity_tokens": 1048576,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 47475904,
+      "miss_tokens": 13345984,
+      "cache_hit_rate": 0.7805726780464296,
+      "evicted_blocks": 192147,
+      "cache_blocks_after": 16384
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 32768,
+        "next_prompt_estimate": 2048
+      },
+      "capacity_blocks": 32768,
+      "capacity_tokens": 2097152,
+      "block_size": 64,
+      "requests": 658,
+      "prompt_tokens": 60821888,
+      "hit_tokens": 56481920,
+      "miss_tokens": 4339968,
+      "cache_hit_rate": 0.9286446352997132,
+      "evicted_blocks": 35044,
+      "cache_blocks_after": 32768
+    }
+  ],
+  "run": {
+    "tool": "agentic-kvsim",
+    "tool_version": "0.1.0",
+    "generated_at_utc": "2026-12-15T09:13:16.489813+00:00",
+    "config_path": "experiments\\configs\\agentx_sample.json",
+    "config": {
+      "trace": "data/raw/agentx_weka_sample.jsonl",
+      "trace_format": "weka-jsonl",
+      "trace_limit": null,
+      "policies": [
+        "lru",
+        "slru",
+        "priority",
+        "tlru"
+      ],
+      "capacities": [
+        2048,
+        4096,
+        8192,
+        16384,
+        32768
+      ],
+      "policy_configs": {
+        "tlru": {
+          "threshold": 32768,
+          "next_prompt_estimate": 2048
+        }
+      },
+      "output": "results/agentx_weka_sample_capacity_sweep.json",
+      "collect_requests": false
+    },
+    "note": "v0 reference simulator; see docs/03-experiment-log.md for known modeling gaps and calibration status."
+  }
+}

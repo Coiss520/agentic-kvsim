@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "schema_version": "agentic-cache-trace.v0",
+    "source": "hand-written fixture",
+    "block_size": 64,
+    "notes": "cache_keys are a fixture-only extension until the text/token bridge lands"
+  },
+  "conversations": [
+    [
+      {
+        "session_id": "session-a",
+        "messages": [{"role": "user", "content": "Fix the failing test."}],
+        "prompt_tokens": 128,
+        "cache_keys": [100, 101],
+        "completion_tokens": 12,
+        "arrival_ts_ms": 0.0,
+        "tool_wait_ms": 0.0,
+        "assistant_response": "I will inspect the failing test and report the cause."
+      },
+      {
+        "session_id": "session-a",
+        "messages": [{"role": "user", "content": "The test still fails; here is the log."}],
+        "prompt_tokens": 256,
+        "cache_keys": [100, 101, 102, 103],
+        "completion_tokens": 20,
+        "arrival_ts_ms": 1500.0,
+        "tool_wait_ms": 900.0
+      }
+    ],
+    [
+      {
+        "session_id": "session-b",
+        "messages": [{"role": "user", "content": "Explain the build system."}],
+        "prompt_tokens": 192,
+        "cache_keys": [200, 201, 202],
+        "completion_tokens": 18,
+        "arrival_ts_ms": 100.0,
+        "tool_wait_ms": 0.0
+      }
+    ]
+  ]
+}

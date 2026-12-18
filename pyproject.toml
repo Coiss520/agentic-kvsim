@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-kvsim"
+version = "0.12.0"
+description = "Trace, replay, and CPU-only KV-cache simulation for agentic LLM workloads."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ModelScope AI Open 2027 participant" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+data = ["requests>=2.31"]
+bridge = ["transformers>=4.40"]
+
+[project.scripts]
+agentic-kvsim = "agentic_kvsim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentic_kvsim = ["hisim_assets/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+norecursedirs = ["pytest-cache-files-*", "data", "results"]
+addopts = "-q -p no:cacheprovider"

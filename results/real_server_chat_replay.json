@@ -1,0 +1,124 @@
+{
+  "started_at_utc": "2026-12-18T01:37:50.800098+00:00",
+  "config": {
+    "base_url": "http://127.0.0.1:30000",
+    "model": "/model",
+    "endpoint": "/v1/chat/completions",
+    "max_tokens": 8,
+    "temperature": 0.0,
+    "timeout_s": 120.0,
+    "max_concurrency": 1,
+    "respect_arrival_offsets": false,
+    "use_recorded_assistant": false,
+    "return_cached_tokens_details": true
+  },
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-cache-trace.v0",
+      "source": "hand-written fixture",
+      "block_size": 64,
+      "notes": "cache_keys are a fixture-only extension until the text/token bridge lands",
+      "conversation_count": 2,
+      "total_prompt_tokens": 576
+    },
+    "conversations": 2,
+    "turns": 3
+  },
+  "summary": {
+    "sessions": 2,
+    "requests": 3,
+    "successful": 3,
+    "failed": 0,
+    "prompt_tokens": 131,
+    "cached_tokens": 0,
+    "cache_hit_rate": 0.0,
+    "cached_tokens_missing": 0,
+    "wall_time_ms": 2925.3853999980493
+  },
+  "requests": [
+    {
+      "conversation_index": 0,
+      "session_id": "session-a",
+      "turn_index": 0,
+      "model": "/model",
+      "status": "ok",
+      "latency_ms": 1746.5609999926528,
+      "finish_reason": "length",
+      "prompt_tokens": 34,
+      "completion_tokens": 8,
+      "cached_tokens": 0,
+      "cache_hit_rate": 0.0,
+      "assistant_chars": 26,
+      "assistant_sha256": "416a395429cff3f1aed20d776c4dc67b8abd511c9603fb434691db430af2664a",
+      "raw_usage": {
+        "prompt_tokens": 34,
+        "total_tokens": 42,
+        "completion_tokens": 8,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "recorded_assistant_used": false
+    },
+    {
+      "conversation_index": 0,
+      "session_id": "session-a",
+      "turn_index": 1,
+      "model": "/model",
+      "status": "ok",
+      "latency_ms": 145.225100000971,
+      "finish_reason": "length",
+      "prompt_tokens": 62,
+      "completion_tokens": 8,
+      "cached_tokens": 0,
+      "cache_hit_rate": 0.0,
+      "assistant_chars": 25,
+      "assistant_sha256": "145e268263855737169399083526931bca9a7156319ee39c1d188f176cf9708d",
+      "raw_usage": {
+        "prompt_tokens": 62,
+        "total_tokens": 70,
+        "completion_tokens": 8,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "recorded_assistant_used": false
+    },
+    {
+      "conversation_index": 1,
+      "session_id": "session-b",
+      "turn_index": 0,
+      "model": "/model",
+      "status": "ok",
+      "latency_ms": 131.97139999829233,
+      "finish_reason": "length",
+      "prompt_tokens": 35,
+      "completion_tokens": 8,
+      "cached_tokens": 0,
+      "cache_hit_rate": 0.0,
+      "assistant_chars": 42,
+      "assistant_sha256": "9cca799aae817fcd3bd71f6f30c5de363138e4d9ddd02f26a06bf69c3115452e",
+      "raw_usage": {
+        "prompt_tokens": 35,
+        "total_tokens": 43,
+        "completion_tokens": 8,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "recorded_assistant_used": false
+    }
+  ]
+}

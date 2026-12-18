@@ -1,0 +1,12 @@
+{
+  "trace": "data/raw/agentx_weka_full.jsonl",
+  "trace_format": "weka-jsonl",
+  "trace_limit": null,
+  "policies": ["lru", "slru", "priority"],
+  "cache_mode": "radix",
+  "cache_scope": "per_model",
+  "capacities": [32768, 65536, 131072, 262144, 524288],
+  "policy_configs": {},
+  "output": "results/agentx_weka_full_radix_per_model_capacity_sweep.json",
+  "collect_requests": false
+}

@@ -1,0 +1,25 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.10.0",
+  "wheel": {
+    "filename": "agentic_kvsim-0.10.0-py3-none-any.whl",
+    "size_bytes": 52649,
+    "sha256": "e16be54969497346384cee2a4a0142cc8682127238ed34ddaa75d12d23ade741"
+  },
+  "bundled_hisim_assets": [
+    "agentic_kvsim/hisim_assets/HiSim.Dockerfile",
+    "agentic_kvsim/hisim_assets/docker_hisim_autobench.sh"
+  ],
+  "clean_venv_install": {
+    "command": "python -m pip install --no-deps <wheel>",
+    "status": "success"
+  },
+  "cli_checks": [
+    "agentic-kvsim build-hisim-image --dry-run",
+    "agentic-kvsim simulate-hisim --dry-run (2-request fixture)"
+  ],
+  "notes": [
+    "The wheel was built with --no-build-isolation and installed into a fresh venv.",
+    "The installed CLI materialized the bundled Dockerfile/runner and produced dry-run JSON results."
+  ]
+}

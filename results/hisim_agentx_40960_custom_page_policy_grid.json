@@ -1,0 +1,713 @@
+{
+  "trace": {
+    "metadata": {
+      "autobench": {
+        "source": "Prefix-faithful AgentX block expansion for SGLang Simulator Autobench; first tokens are unique per block.",
+        "selection": {
+          "max_prompt_tokens": 40960,
+          "max_requests": null,
+          "selected_requests": 142
+        },
+        "mapping": {
+          "block_size": 64,
+          "vocab_size": 151936,
+          "token_base": 100,
+          "seed": "agentic-kvsim-autobench-v1",
+          "unique_blocks": 6405,
+          "first_token_range": [
+            100,
+            6504
+          ]
+        }
+      },
+      "block_size": 64,
+      "schema_version": "agentic-cache-trace.v0",
+      "conversation_count": 142,
+      "total_prompt_tokens": 3550016
+    },
+    "requests": 142,
+    "conversations": 142
+  },
+  "grid": {
+    "policies": [
+      "lru",
+      "slru",
+      "priority",
+      "tlru"
+    ],
+    "capacities_blocks": [
+      1024,
+      2048,
+      2865
+    ],
+    "block_size": 64,
+    "cache_mode": "radix",
+    "cache_scope": "global",
+    "eviction_granularity": "page",
+    "policy_configs": {
+      "tlru": {
+        "threshold": 4096,
+        "next_prompt_estimate": 512
+      }
+    }
+  },
+  "rows": [
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 1024,
+      "capacity_tokens": 65536,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3075392,
+      "miss_tokens": 474624,
+      "cache_hit_rate": 0.8663037011664173,
+      "evicted_blocks": 6392,
+      "cache_blocks_after": 1024,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2439872,
+          "cache_hit_rate": 0.9067189915566655
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 487488,
+          "cache_hit_rate": 0.8121334897110566
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "evicted_blocks": 4357,
+      "cache_blocks_after": 2048,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2475584,
+          "cache_hit_rate": 0.9199904863836366
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 516480,
+          "cache_hit_rate": 0.8604328819703593
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "lru",
+      "policy_config": {},
+      "capacity_blocks": 2865,
+      "capacity_tokens": 183360,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "evicted_blocks": 3540,
+      "cache_blocks_after": 2865,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2475584,
+          "cache_hit_rate": 0.9199904863836366
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 516480,
+          "cache_hit_rate": 0.8604328819703593
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 1024,
+      "capacity_tokens": 65536,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 623424,
+      "miss_tokens": 2926592,
+      "cache_hit_rate": 0.1756116028772828,
+      "evicted_blocks": 44704,
+      "cache_blocks_after": 1024,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 428544,
+          "cache_hit_rate": 0.15925793792365323
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 194880,
+          "cache_hit_rate": 0.324661477769485
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        }
+      ]
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 1705920,
+      "miss_tokens": 1844096,
+      "cache_hit_rate": 0.48053867926229066,
+      "evicted_blocks": 26766,
+      "cache_blocks_after": 2048,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 1408704,
+          "cache_hit_rate": 0.5235105244381021
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 194880,
+          "cache_hit_rate": 0.324661477769485
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        }
+      ]
+    },
+    {
+      "policy": "slru",
+      "policy_config": {},
+      "capacity_blocks": 2865,
+      "capacity_tokens": 183360,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 2121984,
+      "miss_tokens": 1428032,
+      "cache_hit_rate": 0.5977392777948043,
+      "evicted_blocks": 19448,
+      "cache_blocks_after": 2865,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 1538560,
+          "cache_hit_rate": 0.5717683434415507
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 481088,
+          "cache_hit_rate": 0.8014713722145218
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        }
+      ]
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 1024,
+      "capacity_tokens": 65536,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3075392,
+      "miss_tokens": 474624,
+      "cache_hit_rate": 0.8663037011664173,
+      "evicted_blocks": 6392,
+      "cache_blocks_after": 1024,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2439872,
+          "cache_hit_rate": 0.9067189915566655
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 487488,
+          "cache_hit_rate": 0.8121334897110566
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "evicted_blocks": 4357,
+      "cache_blocks_after": 2048,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2475584,
+          "cache_hit_rate": 0.9199904863836366
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 516480,
+          "cache_hit_rate": 0.8604328819703593
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "priority",
+      "policy_config": {},
+      "capacity_blocks": 2865,
+      "capacity_tokens": 183360,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3140096,
+      "miss_tokens": 409920,
+      "cache_hit_rate": 0.8845300978925166,
+      "evicted_blocks": 3540,
+      "cache_blocks_after": 2865,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2475584,
+          "cache_hit_rate": 0.9199904863836366
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 516480,
+          "cache_hit_rate": 0.8604328819703593
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102336,
+          "cache_hit_rate": 0.7691197691197691
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 4096,
+        "next_prompt_estimate": 512
+      },
+      "capacity_blocks": 1024,
+      "capacity_tokens": 65536,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3034880,
+      "miss_tokens": 515136,
+      "cache_hit_rate": 0.8548919216138744,
+      "evicted_blocks": 7025,
+      "cache_blocks_after": 1024,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2409216,
+          "cache_hit_rate": 0.8953264359614699
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 477952,
+          "cache_hit_rate": 0.7962469346412198
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102016,
+          "cache_hit_rate": 0.7667147667147667
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 4096,
+        "next_prompt_estimate": 512
+      },
+      "capacity_blocks": 2048,
+      "capacity_tokens": 131072,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3101888,
+      "miss_tokens": 448128,
+      "cache_hit_rate": 0.87376732949936,
+      "evicted_blocks": 4954,
+      "cache_blocks_after": 2048,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2447232,
+          "cache_hit_rate": 0.9094541562611488
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 506944,
+          "cache_hit_rate": 0.8445463269005224
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102016,
+          "cache_hit_rate": 0.7667147667147667
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    },
+    {
+      "policy": "tlru",
+      "policy_config": {
+        "threshold": 4096,
+        "next_prompt_estimate": 512
+      },
+      "capacity_blocks": 2865,
+      "capacity_tokens": 183360,
+      "block_size": 64,
+      "cache_mode": "radix",
+      "cache_scope": "global",
+      "eviction_granularity": "page",
+      "requests": 142,
+      "prompt_tokens": 3550016,
+      "hit_tokens": 3102784,
+      "miss_tokens": 447232,
+      "cache_hit_rate": 0.8740197227280102,
+      "evicted_blocks": 4123,
+      "cache_blocks_after": 2865,
+      "by_model": [
+        {
+          "model": "claude-fable-5",
+          "requests": 3,
+          "prompt_tokens": 1984,
+          "hit_tokens": 0,
+          "cache_hit_rate": 0.0
+        },
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "requests": 100,
+          "prompt_tokens": 2690880,
+          "hit_tokens": 2448128,
+          "cache_hit_rate": 0.9097871328338685
+        },
+        {
+          "model": "claude-opus-4-6",
+          "requests": 19,
+          "prompt_tokens": 600256,
+          "hit_tokens": 506944,
+          "cache_hit_rate": 0.8445463269005224
+        },
+        {
+          "model": "claude-opus-4-7",
+          "requests": 5,
+          "prompt_tokens": 133056,
+          "hit_tokens": 102016,
+          "cache_hit_rate": 0.7667147667147667
+        },
+        {
+          "model": "claude-opus-4-8",
+          "requests": 15,
+          "prompt_tokens": 123840,
+          "hit_tokens": 45696,
+          "cache_hit_rate": 0.3689922480620155
+        }
+      ]
+    }
+  ]
+}

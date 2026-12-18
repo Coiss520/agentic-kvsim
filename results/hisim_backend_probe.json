@@ -1,0 +1,272 @@
+{
+  "backend": "hisim",
+  "dry_run": false,
+  "config": {
+    "policy": "lru",
+    "policy_config": {},
+    "capacity_tokens": 65536,
+    "page_size": 64,
+    "max_running_requests": 1,
+    "image": "agentic-kvsim-hisim:v1.0.0",
+    "bench_timeout_s": 900,
+    "extra_server_args": []
+  },
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--shm-size=2g",
+    "-e",
+    "BENCH_TIMEOUT=900",
+    "-e",
+    "EVICTION_POLICY=lru",
+    "--entrypoint",
+    "bash",
+    "-v",
+    "<REPO_ROOT>:/workspace",
+    "agentic-kvsim-hisim:v1.0.0",
+    "/workspace/scripts/docker_hisim_autobench.sh",
+    "hisim_backend_probe.jsonl",
+    "hisim_backend_probe_lru_65536",
+    "64",
+    "16",
+    "1",
+    "65536",
+    "/workspace/results/runs/hisim_backend_probe_lru_65536.policy.json"
+  ],
+  "summary": {
+    "backend": "hisim",
+    "policy": "lru",
+    "policy_config": {},
+    "capacity_tokens": 65536,
+    "page_size": 64,
+    "max_running_requests": 1,
+    "image": "agentic-kvsim-hisim:v1.0.0",
+    "run_name": "hisim_backend_probe_lru_65536",
+    "requests": 16,
+    "prompt_tokens": 67840,
+    "hit_tokens": 45696,
+    "miss_tokens": 22144,
+    "cache_hit_rate": 0.6735849056603773,
+    "max_concurrent_requests": 1,
+    "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_backend_probe_lru_65536\\metrics.json"
+  },
+  "metrics": {
+    "num_requests": 16,
+    "completed": 16,
+    "total_input": 67840,
+    "total_output": 16,
+    "duration": 1.5032147165069578,
+    "request_throughput": 10.643855348342674,
+    "input_throughput": 45129.94667697294,
+    "output_throughput": 10.643855348342674,
+    "total_throughput": 45140.59053232128,
+    "prefix_cache_reused_ratio": 0.6735849056603773,
+    "kv_cache_storage_hit_ratio": 0.0,
+    "kv_cache_host_hit_ratio": 0.0,
+    "kv_cache_device_hit_ratio": 0.6735849056603773,
+    "total_new_input": 22144,
+    "new_input_write_throughput_tokens_per_s": 14731.095802106262,
+    "mean_ttft_ms": 8.346068062782232,
+    "median_ttft_ms": 9.655863357543954,
+    "std_ttft_ms": 4.799188054391394,
+    "p90_ttft_ms": 14.4833758239746,
+    "p95_ttft_ms": 16.62789787673951,
+    "p99_ttft_ms": 18.448668088531527,
+    "mean_queue_ms": 0.0,
+    "mean_dispatch_wait_ms": 0.0009999999999749168,
+    "mean_arrival_to_prefill_ms": 0.0009374999999749167,
+    "mean_tpot_ms": 0.0,
+    "median_tpot_ms": 0.0,
+    "std_tpot_ms": 0.0,
+    "p90_tpot_ms": 0.0,
+    "p95_tpot_ms": 0.0,
+    "p99_tpot_ms": 0.0,
+    "mean_itl_ms": 0.0,
+    "median_itl_ms": 0.0,
+    "std_itl_ms": 0.0,
+    "p90_itl_ms": 0.0,
+    "p95_itl_ms": 0.0,
+    "p99_itl_ms": 0.0,
+    "max_itl_ms": 0,
+    "mean_e2e_latency_ms": 8.346068062782232,
+    "median_e2e_latency_ms": 9.655863357543954,
+    "std_e2e_latency_ms": 4.799188054391394,
+    "p90_e2e_latency_ms": 14.4833758239746,
+    "p95_e2e_latency_ms": 16.62789787673951,
+    "p99_e2e_latency_ms": 18.448668088531527,
+    "concurrency": 0.08883434118767665,
+    "max_output_tokens_per_s": 10.0,
+    "max_concurrent_requests": 1,
+    "time_cost": 0.20899581909179688,
+    "predictor_time_cost": 0.0004540679947240278,
+    "iterations": 20,
+    "avg_iter_latency_ms": 6.676104450225831,
+    "mean_exec_ms": 8.346068062782232,
+    "avg_iters_per_req": 1.2501404262031746,
+    "replay_exact_match_steps": 0,
+    "replay_miss_steps": 20,
+    "replay_zero_fallback_steps": 0,
+    "replay_knn_fallback_steps": 20,
+    "replay_fallback_rate": 1.0
+  },
+  "metrics_file": "<REPO_ROOT>\\results\\runs\\hisim_backend_probe_lru_65536\\metrics.json",
+  "benchmark_log": "<REPO_ROOT>\\results\\runs\\hisim_backend_probe_lru_65536\\benchmark.log",
+  "server_log": "<REPO_ROOT>\\results\\runs\\hisim_backend_probe_lru_65536\\server.log",
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-cache-trace.v0",
+      "source": "semianalysisai/cc-traces-weka-062126-256k",
+      "source_format": "weka-jsonl",
+      "source_license": "Apache-2.0",
+      "block_size": 64,
+      "hash_id_scope": "local",
+      "block_id_namespace": "local_hash_ids_offset_per_trace",
+      "sglang_agentic_trace_replay_ready": false,
+      "text_available": false,
+      "notes": "Hash-only AgentX rows. A text/token bridge is required before SGLang chat replay; this v0 file is for offline cache simulation.",
+      "source_path": "<REPO_ROOT>\\data\\raw\\agentx_weka_sample.jsonl",
+      "trace_count": 6,
+      "conversation_count": 30,
+      "total_prompt_tokens": 60821888,
+      "total_output_tokens": 667657
+    },
+    "requests": 658,
+    "conversations": 30
+  },
+  "workload": {
+    "workload_path": "<REPO_ROOT>\\results\\runs\\hisim_backend_probe.jsonl",
+    "manifest_path": "<REPO_ROOT>\\results\\runs\\hisim_backend_probe.manifest.json",
+    "manifest": {
+      "schema_version": "agentic-autobench-export.v1",
+      "description": "Prefix-faithful AgentX block expansion for SGLang Simulator Autobench; first tokens are unique per block.",
+      "selection": {
+        "max_prompt_tokens": 8192,
+        "max_requests": 16,
+        "selected_requests": 16
+      },
+      "mapping": {
+        "block_size": 64,
+        "vocab_size": 151936,
+        "token_base": 100,
+        "seed": "agentic-kvsim-autobench-v1",
+        "unique_blocks": 346,
+        "first_token_range": [
+          100,
+          445
+        ]
+      },
+      "timestamp": {
+        "mode": "sequential",
+        "start_ms": 0.0,
+        "gap_ms": 100.0
+      },
+      "output": {
+        "path": "<REPO_ROOT>\\results\\runs\\hisim_backend_probe.jsonl",
+        "requests": 16,
+        "input_tokens": 67840,
+        "max_prompt_tokens": 7744,
+        "bytes": 424296
+      },
+      "requests": [
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602",
+          "turn_index": 0,
+          "timestamp": 0.0,
+          "prompt_len": 640
+        },
+        {
+          "session_id": "006c98de37d819e95b0840e25426bb7ca99d",
+          "turn_index": 0,
+          "timestamp": 100.0,
+          "prompt_len": 448
+        },
+        {
+          "session_id": "00ca01c4aaeccee751ae6285beb54dea262f",
+          "turn_index": 0,
+          "timestamp": 200.0,
+          "prompt_len": 640
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb",
+          "turn_index": 0,
+          "timestamp": 300.0,
+          "prompt_len": 704
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a",
+          "turn_index": 6,
+          "timestamp": 400.0,
+          "prompt_len": 3840
+        },
+        {
+          "session_id": "03e110ac6921c2fe9ac7772a9654314a2beb",
+          "turn_index": 9,
+          "timestamp": 500.0,
+          "prompt_len": 640
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 23,
+          "timestamp": 600.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "0196085d85d2075a50b74cd8795ffbdcea9a",
+          "turn_index": 12,
+          "timestamp": 700.0,
+          "prompt_len": 448
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 26,
+          "timestamp": 800.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 70,
+          "timestamp": 900.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 92,
+          "timestamp": 1000.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 93,
+          "timestamp": 1100.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "002001296e8a8c38ad9d7cc436d691afc602",
+          "turn_index": 60,
+          "timestamp": 1200.0,
+          "prompt_len": 448
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 94,
+          "timestamp": 1300.0,
+          "prompt_len": 7488
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 95,
+          "timestamp": 1400.0,
+          "prompt_len": 7360
+        },
+        {
+          "session_id": "02bc0afb13f7a2d9efa86c28511261d85c0e",
+          "turn_index": 96,
+          "timestamp": 1500.0,
+          "prompt_len": 7744
+        }
+      ]
+    },
+    "requests": 16
+  }
+}
