@@ -16,6 +16,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Official track/scope verified | done; see [docs/00-official-facts.md](docs/00-official-facts.md) |
 | Event registration | **submitted 2026-12-15; track 3.2; pending review** |
 | Personal homepage | **https://github.com/Coiss520** (published and linked) |
+| Repository | local Git `main`, commit `98bd7ff` (initial public-ready v0.12.0); GitHub/ModelScope remote not created yet (user account action) |
 | Project scaffold + design docs | done |
 | AgentX/Weka loader | main + subagent sessions, local-hash namespacing, tool timing |
 | Cache model | default `radix` matching (variable-length nodes + split) with page-granular eviction; `per_model` cache scope; `node`/`block`/`global` ablations; `lru`, `slru`, `priority`, `tlru` scoring |

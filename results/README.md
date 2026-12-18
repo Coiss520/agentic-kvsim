@@ -36,6 +36,7 @@ by a tracked command, and explicitly labeled smoke/uncalibrated or final.
 | `hisim_agentx_40960_page1_lru_65536.json` | Official HiSim page_size=1 LRU check on the 142-request workload | 0.865240044, equal to page_size=64 |
 | `packaging_verification_v0.10.0.json` | Wheel build/clean-venv install and bundled-asset evidence | wheel contains both hisim_assets; installed CLI dry-runs succeeded |
 | `packaging_verification_v0.12.0.json` | v0.12.0 wheel build, clean-venv install, new bridge/CLI checks | wheel contains agentic_bridge/token_replay/hisim_assets; installed CLI help and HiSim dry-run succeeded; installed bridge smoke passed |
+| `clean_checkout_test_v0.12.0.json` | Local git clone of commit `98bd7ff` without `data/raw` | 53 tests passed from the clean checkout; verifies CI-like reproducibility without the large raw corpus |
 | `real_server_agentx_8192_lru.json` | Real SGLang v1.0.0 GPU server (Qwen2.5-0.5B, page64, 65,536-token capacity), 16-request Autobench token workload | 16/16 success; 45,696/67,840 = 0.6735849056603773; matches CPU HiSim |
 | `real_server_agentx_8192_lru_p1.json` | Same real-server token workload at page_size=1 | 0.6735849056603773 |
 | `real_server_agentx_8192_lru_p64_cap8192.json` | Same real-server token workload at page64, 8,192-token capacity | 0.6735849056603773; eviction forced (working set 22,144 tokens) |

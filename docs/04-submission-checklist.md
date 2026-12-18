@@ -5,7 +5,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 
 ## A. 最终仓库（Track 3.2）
 
-- [ ] 独立仓库，可 `pip install`
+- [ ] 独立仓库，可 `pip install`（本地 Git + v0.12.0 wheel/clean-venv 已验证；远端待建）
 - [ ] trace 集（扩展部分可再分发）与获取脚本
 - [ ] trace 格式说明（兼容 `bench_serving` 的 `agentic-trace`）
 - [ ] 回放器：闭环、session 依赖、工具等待、记录的 assistant 回复
@@ -15,7 +15,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 - [ ] 误差分析：误差来源、失败案例、已验证边界
 - [ ] README：安装、快速开始、复现命令、已知限制
 - [ ] 代码 Apache-2.0；trace 遵循 AgentX 许可证；新增数据脱敏/可再分发
-- [ ] GitHub 与魔搭社区双仓库互附链接
+- [ ] GitHub 与魔搭社区双仓库互附链接（本地 `main` 已就绪；远端创建/推送需用户本人操作）
 - [ ] 若提交到 SGLang：bench_serving/HiSim PR 链接
 
 ## B0. 本地真实 server 微验证（2026-12-18，非官方验收）

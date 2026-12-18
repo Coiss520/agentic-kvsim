@@ -32,6 +32,12 @@
   `agentic_bridge.py`、`token_replay.py` 和两个 HiSim 资产；安装后的 CLI
   帮助、`--recorded-output-len`、HiSim dry-run 和消息桥 smoke 均通过。
   证据 `results/packaging_verification_v0.12.0.json`。
+- **开源仓库初始化**：在本地创建 Git `main`，首个提交 `98bd7ff` 含 108 个
+  文件；报名材料、原始/缓存 trace、运行产物和构建目录均由 `.gitignore`
+  排除，5 个结果 JSON 中的本机绝对路径已清洗。从该提交 clone 到无
+  `data/raw` 的环境运行 53 项测试通过；证据
+  `results/clean_checkout_test_v0.12.0.json`。GitHub/魔搭远端尚未创建
+  （需用户账号操作）。
 
 ## 2026-12-17
 

@@ -518,6 +518,12 @@ per-model 的解释。
 - 打包：v0.12.0 wheel 在全新 venv 安装成功，安装后的新模块、CLI 帮助、
   `--recorded-output-len`、HiSim 资产 dry-run 和消息桥 smoke 均通过；
   证据 `results/packaging_verification_v0.12.0.json`，当前测试仍 **53 passed**。
+- 本地开源仓库：`registration/`、`data/raw/`、`data/cache/`、`results/runs/`
+  和构建缓存被 `.gitignore` 排除；首个本地提交 `98bd7ff` 包含 108 个文件，
+  绝对值结果路径已清洗为 `<REPO_ROOT>`。从该提交重新 clone 到无
+  `data/raw` 的干净目录，53 项测试全部通过，证据
+  `results/clean_checkout_test_v0.12.0.json`。GitHub/魔搭远端仍需用户本人
+  创建和推送。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
