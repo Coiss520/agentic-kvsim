@@ -605,6 +605,8 @@ per-model 的解释。
 - 打包：v0.15.0 wheel 在全新 venv 安装成功，`--session-prefix` 选项、
   sample 装载 3 conversations/11 turns、schedule 与 HiSim dry-run 均通过，
   证据 `results/packaging_verification_v0.15.0.json`。
+- 提交 `e24da22` 的本地 clone 在不含 `data/raw` 的环境中运行 61 项测试
+  全部通过，证据 `results/clean_checkout_test_v0.15.0.json`。 
 - 仍未完成：用官方固定 tokenizer 生成完整 trace 集、原始数据发布策略、
   message trace 与官方 v1.0.0 Simulator 的直接对接。
 

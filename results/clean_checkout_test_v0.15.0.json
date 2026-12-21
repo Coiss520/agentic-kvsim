@@ -1,0 +1,20 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.15.0",
+  "commit": "e24da22435f4e343614b58b39acd9752fe648d87",
+  "verified_on": "2026-12-21",
+  "clone_method": "local git clone of the committed v0.15.0 tree",
+  "clone_workdir": "results/runs/clean_clone_v0.15 (ignored by git)",
+  "data_raw_present": false,
+  "commands": [
+    "git clone . results/runs/clean_clone_v0.15",
+    "cd results/runs/clean_clone_v0.15",
+    "python -m pytest -q"
+  ],
+  "tests_collected": 61,
+  "status": "pass",
+  "notes": [
+    "The clean checkout contains data/samples/agentx_agentic_trace_sample.json and the session-prefix code but no data/raw or data/cache files.",
+    "This verifies the committed v0.15.0 tree is self-contained for the local test suite."
+  ]
+}
