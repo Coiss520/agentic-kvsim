@@ -685,6 +685,10 @@ per-model 的解释。
   tracked 路径与敏感模式；163 个 tracked files 未发现 registration/raw/
   cache/runs/private-key/个人绝对路径等问题。清理 reproduction/release
   README 中硬编码的本地 workspace 路径，改为占位符。
+- 干净 checkout 复验（提交 `a4e5932`，含 41MB 派生 release，但无 raw/
+  registration）：65 tests 通过，public-release audit 与最小 demo 通过，
+  release 文件 41,083,542 bytes、SHA-256 匹配；证据
+  `results/clean_checkout_test_v0.16.0_full_release.json`。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
