@@ -681,6 +681,9 @@ per-model 的解释。
 - 新增 8 页答辩 deck：`submissions/presentation/agentic-kvsim-track3.2-demo.pptx`
   与 PDF；含 embedded speaker notes、架构图、误差网格和限制页，已用
   LibreOffice 渲染逐页检查文字/图像无溢出。
+- 新增顶部 `HANDOFF.md`：汇总可交付成果、用户必须完成的 mentor 确认/
+  报名审核/公开仓库/官方配置复测/上游 PR，以及 competition definition
+  of done 和禁止提交项。
 - 新增 `scripts/run_demo.py` 一键最小 demo（fixture simulation、message
   sample、error-grid recheck；无需 Docker/GPU/tokenizer），实际运行输出
   pass=True/excellent=True；已写入 README/demo/reproduction。

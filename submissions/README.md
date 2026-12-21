@@ -4,6 +4,8 @@ This directory is for the **final** Track 3.2 deliverable. Nothing here is
 claimed as complete until it is reproducible and the official deadline is
 known.
 
+User-action handoff: [../HANDOFF.md](../HANDOFF.md).
+
 Working draft available now:
 
 - [project-abstract.md](project-abstract.md) — working one-page problem, approach,

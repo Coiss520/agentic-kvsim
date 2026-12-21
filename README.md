@@ -698,6 +698,7 @@ notes/           mentor questions and weekly log
 - [Trace format and conversion spec](submissions/trace-format.md)
 - [Local four-policy error grid](submissions/error-grid.md) / [CSV](submissions/error-grid.csv)
 - [Architecture and result figures](submissions/assets/README.md)
+- [Handoff and user-action guide](HANDOFF.md)
 - [Submission index](submissions/README.md)
 
 ## Official context

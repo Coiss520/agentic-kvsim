@@ -86,6 +86,8 @@
   `results/clean_checkout_test_v0.16.0_full_release.json`。
 - 生成 8 页答辩 deck（`submissions/presentation/`，PPTX + PDF，embedded
   speaker notes）；已用 LibreOffice 逐页渲染检查布局。
+- 新增 `HANDOFF.md`：整理用户侧的 mentor 确认、报名审核、公开仓库创建、
+  官方配置复测、上游 PR 动作与最终完成定义。
 - **官方 AgenticTraceDataset 加载验证**：在 SGLang v1.0.0 镜像内实际
   运行官方 loader，加载提交的 message sample 得到 3 rows / 11 turns
   （9/1/1），默认 output_len=220，附带 session/timing/output_tokens 字段
