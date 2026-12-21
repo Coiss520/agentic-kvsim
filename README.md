@@ -7,6 +7,12 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 > 中文定位：面向 Agentic 多轮负载的 trace 处理、闭环回放与离线 KV-cache
 > 仿真器。当前 **v0.16** 已打通官方 HiSim 后端、四策略 CLI、页面级驱逐、token-ID 回放、长度合成 AgentX→agentic-trace 消息桥与消息式回放；并新增基于 hash 前缀链的 flat-agent 会话切分（主层 `n`/`s` 均纳入）、稳定重放顺序、可选的 recorded 固定调度下活跃请求 prompt-block pinning、可复现的 AgentX 派生 agentic-trace 样本，以及用于官方及格/优秀判定与 CSV/JSON 输出的 error-grid 计算工具。2026-12-18 已在本地真实 GPU SGLang v1.0.0 上完成 LRU token-ID 对齐与闭环聊天微验证；2026-12-21 又用 142-request AgentX 派生工作负载完成本地四策略×三容量真实 server 网格（均值误差 0.012319pp、最差 0.081126pp）。官方固定模型/转换协议/验收网格仍未确认，不能把本地验证当作官方验收成绩。
 
+## Public links
+
+- GitHub: **https://github.com/Coiss520/agentic-kvsim**
+- ModelScope project page: **https://modelscope.cn/models/Coiss520/agentic-kvsim**
+- ModelScope dataset: **https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace**
+
 ## Status (2026-12-21)
 
 | Item | State |
@@ -14,9 +20,9 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Package version | **0.16.0** |
 | Packaging | v0.16.0 wheel built and clean-venv installed; error-grid + session filter + pinning schedule + frozen modules/assets bundled; see `results/packaging_verification_v0.16.0.json` |
 | Official track/scope verified | done; see [docs/00-official-facts.md](docs/00-official-facts.md) |
-| Event registration | **submitted 2026-12-15; track 3.2; pending review** |
+| Event registration | **submitted 2026-12-15; signup page confirmed; track 3.2; awaiting review** |
 | Personal homepage | **https://github.com/Coiss520** (published and linked) |
-| Repository | local Git `main`; initial public-ready commit `98bd7ff` plus v0.13.0–v0.16.0 work; GitHub/ModelScope remote not created yet (user account action) |
+| Repository | GitHub public: **https://github.com/Coiss520/agentic-kvsim**; ModelScope project page: **https://modelscope.cn/models/Coiss520/agentic-kvsim**; ModelScope dataset: **https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace**; GitHub CI passed on 2026-12-21 |
 | Project scaffold + design docs | done |
 | AgentX/Weka loader | main + subagent sessions; AIPerf-inspired hash-prefix chain split for flattened agents; n/s main requests; local-hash namespacing; stable tie order via `replay_sequence` |
 | Cache model | default `radix` matching (variable-length nodes + split) with page-granular eviction; `per_model` cache scope; `node`/`block`/`global` ablations; `lru`, `slru`, `priority`, `tlru` scoring |

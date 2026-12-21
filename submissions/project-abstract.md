@@ -100,8 +100,12 @@ are documented in `submissions/trace-format.md`.
   HiSim backend is the accuracy path.
 - Session recovery is a simplified AIPerf subset; full parent/SPAWN/JOIN waits
   and admission/queue/preemption are not modeled.
-- The full derived trace set and public GitHub/ModelScope repositories await
-  the official tokenizer/protocol and user account actions.
+- The full 393-trace derived trace set still awaits the official
+  tokenizer/protocol and generation/hosting work.  The public
+  [GitHub](https://github.com/Coiss520/agentic-kvsim),
+  [ModelScope project](https://modelscope.cn/models/Coiss520/agentic-kvsim),
+  and [ModelScope dataset](https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace)
+  pages now exist.
 
 ## Links
 
@@ -112,3 +116,6 @@ are documented in `submissions/trace-format.md`.
 - [Real-server grid manifest](../results/real_server_agentx_40960_grid_manifest.json)
 - [Calibration report](../docs/13-real-server-calibration.md)
 - [Repository README](../README.md)
+- [GitHub public repository](https://github.com/Coiss520/agentic-kvsim)
+- [ModelScope project page](https://modelscope.cn/models/Coiss520/agentic-kvsim)
+- [ModelScope dataset](https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace)

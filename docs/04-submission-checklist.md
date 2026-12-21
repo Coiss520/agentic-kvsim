@@ -1,11 +1,11 @@
 # 提交清单（官方要求 → 本项目对应物）
 
 以官方专题页和开题后的 Mentor 公告为准。当前项目为 **v0.16**：已有官方
-HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资产、token-ID 回放器、AgentX→agentic-trace 消息桥与消息式回放/逐轮输出长度能力，flat-agent 前缀链会话切分与主层 `n`/`s` 纳入，可选的 recorded 固定调度 active-request prompt-block pinning，按 session 选取的派生 AgentX agentic-trace 样本，以及 error-grid 合格/优秀判定工具，65 个测试；2026-12-18 已完成本地真实 GPU SGLang v1.0.0 的 LRU token-ID 与聊天回放微验证（见 [docs/13-real-server-calibration.md](13-real-server-calibration.md)），但官方固定模型/版本/转换协议和公开 GitHub/魔搭仓库仍未完成；公开六 trace 的派生 message release 已提交（74 sessions/658 turns，官方 loader 加载通过），完整 393-trace 语料仍需获取后生成/托管；本地 Qwen2.5 四策略×三容量真实 server 网格已完成（均值 0.012319pp、最差 0.081126pp），但官方隐藏模型仍需复测；下面的未勾选项以最终验收为准。
+HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资产、token-ID 回放器、AgentX→agentic-trace 消息桥与消息式回放/逐轮输出长度能力，flat-agent 前缀链会话切分与主层 `n`/`s` 纳入，可选的 recorded 固定调度 active-request prompt-block pinning，按 session 选取的派生 AgentX agentic-trace 样本，以及 error-grid 合格/优秀判定工具，65 个测试；2026-12-18 已完成本地真实 GPU SGLang v1.0.0 的 LRU token-ID 与聊天回放微验证（见 [docs/13-real-server-calibration.md](13-real-server-calibration.md)）；官方固定模型/版本/转换协议仍未确认，GitHub 与魔搭项目/数据集页面已创建；公开六 trace 的派生 message release 已提交（74 sessions/658 turns，官方 loader 加载通过），完整 393-trace 语料仍需获取后生成/托管；本地 Qwen2.5 四策略×三容量真实 server 网格已完成（均值 0.012319pp、最差 0.081126pp），但官方隐藏模型仍需复测；下面的未勾选项以最终验收为准。
 
 ## A. 最终仓库（Track 3.2）
 
-- [ ] 独立仓库，可 `pip install`（本地 Git + v0.16.0 wheel/clean-venv 已验证；远端待建）
+- [x] 独立仓库，可 `pip install`（GitHub 公开仓库已创建；v0.16.0 wheel/clean-venv 已验证）
 - [x] trace 集（扩展部分可再分发）与获取脚本（已提交 3-session 派生 sample 与公开六 trace 派生 release：74 sessions/658 turns；完整 393-trace 语料仍需获取后生成/托管；tokenizer 依赖已注明）
 - [x] trace 格式说明（`submissions/trace-format.md` 工作稿；v1.0.0 官方 `AgenticTraceDataset` 已实际加载通过；官方隐藏协议/模型仍待确认）
 - [x] 回放器：闭环、session 依赖、工具等待、记录的 assistant 回复（本地 Qwen 真实 server recorded-assistant 冒烟：2/2 成功；HF 重建的 prompt tokens 与 server observed 93/167 一致；已提供录制脚本）
@@ -15,7 +15,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 - [ ] 误差分析：误差来源、失败案例、已验证边界
 - [ ] README：安装、快速开始、复现命令、已知限制
 - [ ] 代码 Apache-2.0；trace 遵循 AgentX 许可证；新增数据脱敏/可再分发
-- [ ] GitHub 与魔搭社区双仓库互附链接（本地 `main` 已就绪；远端创建/推送需用户本人操作）
+- [ ] GitHub 与魔搭社区双仓库互附链接（仓库已创建；本次把 ModelScope 双链写入 GitHub README 的提交待 push）
 - [ ] 若提交到 SGLang：bench_serving/HiSim PR 链接（已有 `submissions/upstream-pr.md` 设计稿；尚未提交）
 
 ## B0. 本地真实 server 微验证（2026-12-18，非官方验收）

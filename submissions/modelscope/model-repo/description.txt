@@ -1,0 +1,1 @@
+面向 Agentic LLM 多轮负载的 KV-cache trace、回放与 CPU 仿真工具链。支持 AgentX/Weka trace 加载、会话切分、message trace 转换、闭环 session 回放、SGLang v1.0.0 CPU HiSim 后端和四策略误差门禁。当前仓库含 74 conversations / 658 turns 的公开派生 trace release、65 项测试、本地四策略×三容量校准（均值 0.0123pp、最差 0.0811pp）及复现与答辩材料。代码和完整证据见 GitHub：https://github.com/Coiss520/agentic-kvsim 。本仓库是工具/项目展示，不含训练模型权重；当前数值为本地校准，官方固定模型与评测协议仍待赛事确认。

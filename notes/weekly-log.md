@@ -87,6 +87,10 @@
 - 最终干净 checkout（`847efe7`，含完整 release、recorded-assistant
   fixture、答辩 PPTX/PDF、录制脚本）：65 tests、audit、demo、脚本 --help
   均通过；证据 `results/clean_checkout_test_v0.16.0_final.json`。
+- **公开仓库**：GitHub `Coiss520/agentic-kvsim` 已推送（首轮 CI 通过）；
+  ModelScope 项目页 `Coiss520/agentic-kvsim` 与数据集页
+  `Coiss520/agentic-kvsim-agentx-trace` 已创建。ModelScope 卡片与双链已
+  写入本地，待用户 push；数据集内容是否已上传需在页面确认。
 - 生成 8 页答辩 deck（`submissions/presentation/`，PPTX + PDF，embedded
   speaker notes）；已用 LibreOffice 逐页渲染检查布局。
 - 新增 `HANDOFF.md`：整理用户侧的 mentor 确认、报名审核、公开仓库创建、

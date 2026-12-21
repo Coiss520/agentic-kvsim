@@ -134,7 +134,8 @@ Say:
 - Full AIPerf worker/auxiliary semantics and parent/SPAWN/JOIN waits are not
   implemented; recorded pinning is an approximation.
 - Next: official-config rerun, upstream SGLang PR for message simulation,
-  public GitHub/ModelScope repository, final submission package.
+  final submission package.  The public GitHub and ModelScope project/dataset
+  pages now exist; see the repository root README for links.
 
 ## Likely questions and concise answers
 

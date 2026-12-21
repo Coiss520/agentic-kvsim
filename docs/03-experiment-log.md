@@ -711,6 +711,12 @@ per-model 的解释。
   fixture、答辩 PPTX/PDF 与录制脚本）：65 tests、public-release audit、
   最小 demo、录制脚本 `--help` 均通过；175 tracked files，无 raw/
   registration/runs。证据 `results/clean_checkout_test_v0.16.0_final.json`。
+- 公开交付：GitHub 仓库 <https://github.com/Coiss520/agentic-kvsim> 已推送
+  （首轮 CI 通过）；ModelScope 项目页
+  <https://modelscope.cn/models/Coiss520/agentic-kvsim> 与数据集页
+  <https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace>
+  已创建。本地补充 ModelScope 项目/数据集卡片与双链，等待用户 push；
+  数据集 release 文件与 README 是否已上传需在魔搭页面核实。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

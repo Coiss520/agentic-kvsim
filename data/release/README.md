@@ -5,6 +5,10 @@ AgentX/Weka traces in the repository's fetch sample.  It is not the raw AgentX
 download and is not the full 393-trace corpus; raw traces are still fetched
 from the upstream Apache-2.0 dataset.
 
+Public project pages: [GitHub](https://github.com/Coiss520/agentic-kvsim),
+[ModelScope project](https://modelscope.cn/models/Coiss520/agentic-kvsim), and
+[ModelScope dataset](https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace).
+
 ## File
 
 `agentx_weka_6trace_agentic_trace_qwen.json`

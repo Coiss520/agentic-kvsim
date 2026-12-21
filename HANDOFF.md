@@ -2,7 +2,8 @@
 
 As of 2026-12-21, this repository is a **locally calibrated working submission**
 for ModelScope AI Open 2027 Track 3.2.  It is not yet an official acceptance
-result, and the public repositories have not been created/pushed.
+result.  The GitHub repository and ModelScope project/dataset pages now exist;
+final cross-link updates still need to be pushed by the account owner.
 
 ## Current snapshot
 
@@ -10,9 +11,9 @@ result, and the public repositories have not been created/pushed.
 | --- | --- |
 | Package | `agentic-kvsim` **0.16.0** |
 | Tests | **65 passed** |
-| Local Git | branch `main`, working tree clean |
-| Remote | none yet; GitHub/ModelScope repositories must be created by the account owner |
-| Registration | submitted 2026-12-15, awaiting review |
+| Local Git | branch `main`; `origin` configured; final cross-link commit to be pushed |
+| Remote | [GitHub](https://github.com/Coiss520/agentic-kvsim) · [ModelScope model](https://modelscope.cn/models/Coiss520/agentic-kvsim) · [ModelScope dataset](https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace) |
+| Registration | submitted 2026-12-15; signup page confirmed; awaiting review |
 | Official SGLang target | unconfirmed (v1.0.0 image used for calibration; PR #38423 is open/unmerged) |
 | Official fixed model/tokenizer/protocol | unconfirmed |
 | Local calibration | four-policy × three-capacity grid: mean **0.012319pp**, worst **0.081126pp**, pass + excellent |
@@ -78,25 +79,30 @@ Do not hardcode assumptions before these answers arrive.
 
 ### 2. Finish registration follow-up
 
-- Check the ModelScope event page/email for review status.
-- Save the registration-success screenshot/email.
+- The signup page currently shows "您已成功提交报名"; this confirms submission,
+  not review approval.  Save the screenshot privately; do not commit it.
+- Check the ModelScope event page/email/account notifications for review status.
 - If Mentor Q&A opens, ask the questions above in writing.
 
-### 3. Create and push public repositories
+### 3. Maintain the public repositories
 
-The local repository has no remote yet.  After creating the public GitHub
-repository, use the repository URL in place of the placeholder:
+The public pages now exist:
+
+- GitHub: https://github.com/Coiss520/agentic-kvsim
+- ModelScope project: https://modelscope.cn/models/Coiss520/agentic-kvsim
+- ModelScope dataset: https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace
+
+The ModelScope cards and cross-links are prepared locally.  Push the final
+cross-link commit from the account owner's session:
 
 ```powershell
-git remote add origin <GITHUB_REPOSITORY_URL>
-git push -u origin main
-git tag v0.16.0
-git push origin v0.16.0
+git status
+git push
 ```
 
-Create the ModelScope dataset/model page and link both repositories to each
-other.  Upload the derived trace release (and, if required, a separately
-generated full 393-trace corpus).  Never push `registration/`, `data/raw/`,
+If the ModelScope dataset repository is still empty, upload the derived trace
+release and its dataset README there.  For future official-result updates, keep
+the public artifacts synchronized.  Never push `registration/`, `data/raw/`,
 `data/cache/`, or `results/runs/`.
 
 Suggested public-release checks before pushing:

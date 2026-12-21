@@ -161,9 +161,10 @@ Evidence: `results/pinning_probe.json`, `tests/test_pinning.py`.
 6. **Session/DAG completeness.**  Simplification of AIPerf flat-agent detection
    means worker-group/auxiliary classification and parent/SPAWN/JOIN waits are
    incomplete.
-7. **Distribution/account actions.**  Full derived trace set publication, public
-   GitHub/ModelScope repositories, registration review, and final mentor
-   sign-off are still outstanding.
+7. **Distribution/account actions.**  The public GitHub and ModelScope
+   project/dataset pages now exist, but full 393-trace derived-set publication,
+   registration review, final mentor sign-off, and the official-config rerun
+   remain outstanding.
 
 ## 7. Reproduction pointers
 

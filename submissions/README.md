@@ -6,6 +6,12 @@ known.
 
 User-action handoff: [../HANDOFF.md](../HANDOFF.md).
 
+Public links:
+
+- GitHub: https://github.com/Coiss520/agentic-kvsim
+- ModelScope project: https://modelscope.cn/models/Coiss520/agentic-kvsim
+- ModelScope dataset: https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace
+
 Working draft available now:
 
 - [project-abstract.md](project-abstract.md) — working one-page problem, approach,
@@ -20,6 +26,8 @@ Working draft available now:
   embedded speaker notes + PDF rendering).
 - [upstream-pr.md](upstream-pr.md) — proposed SGLang source changes; **not
   submitted**, awaiting owner authorization and mentor direction.
+- [modelscope/](modelscope/README.md) — ModelScope project/dataset page cards
+  and the public repository links.
 - [trace-format.md](trace-format.md) — formats, conversion rules, licenses,
   known limitations (v0.16.0 working draft; pending official protocol/model).
 - [error-grid.md](error-grid.md) — local four-policy × three-capacity result,
