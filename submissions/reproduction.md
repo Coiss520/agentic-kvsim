@@ -84,6 +84,21 @@ Conversation order follows input-record order rather than the order of the
 `--session-prefix` arguments; content and metadata are deterministic.  See
 `data/samples/README.md` for provenance.
 
+Verify that the actual SGLang v1.0.0 loader accepts the sample:
+
+```powershell
+docker run --rm --entrypoint python3 `
+  -v X:\harness\modelscope-ai-open-2027:/workspace -w /workspace `
+  lmsysorg/sglang:v1.0.0-cu130-runtime `
+  /workspace/scripts/validate_official_agentic_trace.py `
+  --sample data/samples/agentx_agentic_trace_sample.json `
+  --output results/agentic_trace_sample_official_load.json
+```
+
+Expected: 3 rows, 11 turns, official default `output_len=220`; our additive
+fields are ignored rather than rejected.  Evidence:
+`results/agentic_trace_sample_official_load.json`.
+
 ## 3. Reproduce the 142-request token-ID workload
 
 ```powershell

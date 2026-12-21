@@ -1,0 +1,75 @@
+{
+  "tool": "scripts/validate_official_agentic_trace.py",
+  "sglang_version": "1.0.0",
+  "official_loader": "sglang.benchmark.datasets.agentic_trace.AgenticTraceDataset",
+  "sample": {
+    "path": "data/samples/agentx_agentic_trace_sample.json",
+    "bytes": 492067,
+    "sha256": "f3161fc86050f37534d55375df9ec63680c0678ae9d7498087182bc7d15874e1",
+    "conversations": 3,
+    "turns": 11,
+    "turn_counts": [
+      9,
+      1,
+      1
+    ],
+    "message_counts": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "first_turn_prompt_tokens": [
+      63744,
+      448,
+      640
+    ]
+  },
+  "official_loader_result": {
+    "rows": 3,
+    "turn_counts": [
+      9,
+      1,
+      1
+    ],
+    "prompt_len": [
+      63744,
+      448,
+      640
+    ],
+    "output_len": [
+      220,
+      220,
+      220
+    ],
+    "default_agentic_output_len": 220,
+    "wrapped_with_messages": true,
+    "all_turns_message_lists": true
+  },
+  "checks": {
+    "row_count_matches_conversations": true,
+    "turn_counts_match": true,
+    "official_output_len_fixed_default": true
+  },
+  "observations": [
+    "The official v1.0.0 loader accepted all 3 conversations and 11 turns from our sample.",
+    "One conversation becomes one DatasetRow; its prompt is a list of per-turn message-delta lists.",
+    "The loader takes prompt_len only from the first turn's prompt_tokens; it is informational for multi-turn replay.",
+    "The loader sets output_len to the fixed/default value (220) and does not read per-turn output_tokens.",
+    "Our additive session_id/arrival_ts_ms/tool_wait_ms/output_tokens fields do not break loading, but are not exposed in DatasetRow.prompt.",
+    "AgenticTraceDataset is documented for a chat backend; the v1.0.0 Simulator adapter remains token-ID/backend-sglang oriented."
+  ]
+}

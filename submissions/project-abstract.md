@@ -71,7 +71,10 @@ are documented in `submissions/trace-format.md`.
   cached-token usage fields.
 - **Message trace sample:** a derived three-session, eleven-turn
   `agentic-trace` sample is committed under `data/samples/`, with provenance,
-  license notes, and generation command.
+  license notes, and generation command.  The actual SGLang v1.0.0
+  `AgenticTraceDataset` loads it as 3 rows / 11 turns; its default
+  `output_len=220` and ignoring of our additive per-turn fields are documented
+  in `results/agentic_trace_sample_official_load.json`.
 
 ## Known limitations
 

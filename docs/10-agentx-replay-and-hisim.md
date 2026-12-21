@@ -266,8 +266,18 @@ Source inspection of SGLang v1.0.0 clarifies an important scope boundary:
   direct input to the stock official Simulator.
 
 This is recorded as [results/hisim_v1.0.0_agentic_trace_support.json](../results/hisim_v1.0.0_agentic_trace_support.json).
-It was source inspection rather than a fresh runtime probe because the Docker
-daemon was not running at check time.  We need Mentor confirmation on whether
-the final evaluation requires direct message-based simulation (and if so,
-whether an upstream simulator extension is expected) or accepts the token-ID
-calibration path used here.
+The initial check was source inspection because the Docker daemon was not
+running at that time.
+
+On 2026-12-21 we additionally ran the actual v1.0.0
+`sglang.benchmark.datasets.agentic_trace.AgenticTraceDataset` inside the GPU
+image against our committed message sample.  It loaded **3 conversations /
+11 turns** as three rows (turn counts 9/1/1; prompt lengths 63,744/448/640)
+and assigned the fixed default output length 220; our additive
+session/timing/output_tokens fields were ignored rather than rejected.  The
+integration script is `scripts/validate_official_agentic_trace.py` and the
+result is `results/agentic_trace_sample_official_load.json`.
+
+We need Mentor confirmation on whether the final evaluation requires direct
+message-based simulation (and if so, whether an upstream simulator extension is
+expected) or accepts the token-ID calibration path used here.

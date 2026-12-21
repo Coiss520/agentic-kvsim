@@ -74,6 +74,11 @@
   `upstream-pr.md`；README 增加 Submission materials 索引。另生成
   `submissions/assets/` 架构图与本地误差网格 SVG/PNG，并嵌入 demo/results。
   上游 PR 仍为设计稿、尚未提交；还需用户账号授权与最终定稿。
+- **官方 AgenticTraceDataset 加载验证**：在 SGLang v1.0.0 镜像内实际
+  运行官方 loader，加载提交的 message sample 得到 3 rows / 11 turns
+  （9/1/1），默认 output_len=220，附带 session/timing/output_tokens 字段
+  未破坏加载；脚本 `scripts/validate_official_agentic_trace.py`，证据
+  `results/agentic_trace_sample_official_load.json`。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

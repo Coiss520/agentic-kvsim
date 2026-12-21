@@ -24,6 +24,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Replayer | closed-loop multi-turn chat client; accepts message-only agentic-trace input; optional per-turn recorded output length; live-validated against SGLang v1.0.0 with `Qwen2.5-0.5B-Instruct` (page_size 1/64) |
 | AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests, flat-agent prefix-chain sessions, and `--session-prefix` selection; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
 | Derived trace sample | `data/samples/agentx_agentic_trace_sample.json`: 3 selected public AgentX sessions, 11 turns, message-only shape, Qwen2.5 generation tokenizer; sample only, full set generation documented |
+| Official message loader check | v1.0.0 `AgenticTraceDataset` loads the committed sample as 3 rows / 11 turns; per-turn output_tokens ignored, default output length 220; extra fields do not break loading |
 | Error grid | `error-grid` CLI computes signed/absolute pp errors, pass (mean ≤2pp and max ≤5pp) and excellent (mean ≤1pp) gates; final real-server 4-policy grid still needs official run data |
 | Trace split | deterministic trace-level hash split with byte-preserving JSONL and manifest |
 | Full corpus | 393 traces downloaded, checksum verified, 314/79 split; compact in-memory load ~0.8GB |
@@ -667,7 +668,7 @@ results/         tracked aggregate smoke results
 docs/            official facts, plan, experiment log, HiSim runbook/backend
 submissions/     final submission materials and working specs
 docker/          official HiSim derived image
-scripts/         data fetch, split, and official HiSim smoke runner
+scripts/         data fetch, split, official HiSim smoke and loader validation
 notes/           mentor questions and weekly log
 ```
 

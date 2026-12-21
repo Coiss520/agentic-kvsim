@@ -13,6 +13,7 @@ confirmation.
 | Wheel | v0.16.0 built and clean-venv installed | `results/packaging_verification_v0.16.0.json` |
 | Clean checkout | 65 tests pass without `data/raw` | `results/clean_checkout_test_v0.16.0.json` |
 | Local real-server 4×3 grid | mean 0.012319pp, worst 0.081126pp, pass + excellent | [error-grid.md](error-grid.md), [error-grid.csv](error-grid.csv) |
+| Official message-loader check | v1.0.0 `AgenticTraceDataset` accepts the sample: 3 rows / 11 turns | `results/agentic_trace_sample_official_load.json` |
 | Official hidden-model grid | **not available/not claimed** | awaiting mentor/protocol/model |
 
 ## 1. Trace set and session recovery

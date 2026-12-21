@@ -45,6 +45,7 @@ by a tracked command, and explicitly labeled smoke/uncalibrated or final.
 | `clean_checkout_test_v0.14.0.json` | Local git clone of v0.14.0 commit `97841ff` without `data/raw` | 60 tests passed from the clean checkout; verifies new pinning tests/code are committed |
 | `hisim_v1.0.0_agentic_trace_support.json` | Source inspection of SGLang v1.0.0 agentic-trace and simulator-serving adapters | v1.0.0 simulator requires `--backend sglang`/Autobench token-ID path; agentic-trace requires chat backend; direct chat simulation needs an adapter extension |
 | `agentx_message_sample_manifest.json` | Manifest for the committed derived AgentX message sample | 3 selected sessions, 11 turns, 492KB, Qwen2.5 tokenizer, message-only format; 61 tests |
+| `agentic_trace_sample_official_load.json` | Actual SGLang v1.0.0 `AgenticTraceDataset` loaded the committed message sample | 3 rows / 11 turns; fixed default output length 220; add-on fields ignored |
 | `packaging_verification_v0.15.0.json` | v0.15.0 wheel, clean-venv install, bridge `--session-prefix` and sample checks | installed sample load 3 conversations/11 turns; schedule/HiSim dry-run passed |
 | `clean_checkout_test_v0.15.0.json` | Local git clone of v0.15.0 commit `e24da22` without `data/raw` | 61 tests passed from the clean checkout; verifies derived sample and session-filter code are committed |
 | `packaging_verification_v0.16.0.json` | v0.16.0 wheel, error-grid CLI/install checks | installed error-grid smoke returned pass=True/excellent=True; sample and Hisim dry-run passed |

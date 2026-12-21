@@ -651,6 +651,11 @@ per-model 的解释。
     `results/real_server_agentx_40960_grid_manifest.json`、
     `results/agentx_40960_error_grid_input.csv`，以及12个
     `results/real_server_agentx_40960_<policy>_cap<capacity>.json`。
+- 官方 `AgenticTraceDataset` 实测（SGLang v1.0.0 镜像内）：加载提交的
+  message sample 得到 3 rows / 11 turns（9/1/1；prompt_len
+  63,744/448/640），默认 output_len=220；附带 session/timing/output_tokens
+  字段被忽略而非报错。脚本 `scripts/validate_official_agentic_trace.py`，
+  证据 `results/agentic_trace_sample_official_load.json`。
 - 该网格是本地模型/上下文覆盖实验，不是官方隐藏模型/协议验收；官方
   model/tokenizer、message-based 路径和 output-token KV 仍待确认。
 - 提交材料工作稿补充：`submissions/project-abstract.md`、
