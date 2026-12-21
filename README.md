@@ -671,6 +671,14 @@ scripts/         data fetch, split, and official HiSim smoke runner
 notes/           mentor questions and weekly log
 ```
 
+## Submission materials (working drafts)
+
+- [Project abstract](submissions/project-abstract.md)
+- [Results and failure analysis](submissions/results.md)
+- [Trace format and conversion spec](submissions/trace-format.md)
+- [Local four-policy error grid](submissions/error-grid.md) / [CSV](submissions/error-grid.csv)
+- [Submission index](submissions/README.md)
+
 ## Official context
 
 - Event: <https://modelscope.cn/events/455>

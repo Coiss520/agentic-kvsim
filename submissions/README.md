@@ -6,6 +6,10 @@ known.
 
 Working draft available now:
 
+- [project-abstract.md](project-abstract.md) — working one-page problem, approach,
+  results, and limitations.
+- [results.md](results.md) — detailed working results, error analysis, failure
+  cases, and known limits.
 - [trace-format.md](trace-format.md) — formats, conversion rules, licenses,
   known limitations (v0.16.0 working draft; pending official protocol/model).
 - [error-grid.md](error-grid.md) — local four-policy × three-capacity result,
@@ -15,15 +19,17 @@ Working draft available now:
 
 Planned contents:
 
-1. `project-abstract.md` — 1-page problem/solution/result summary;
+1. `project-abstract.md` — 1-page problem/solution/result summary (working
+   draft available);
 2. `error-grid.csv` — four policies × capacities, simulated vs real server
    hit rates, signed error, absolute error, pass/fail (local 4×3 grid is now
    available; official hidden-model grid still pending);
 3. `trace-format.md` — extended trace schema, compatibility notes, text/token
-   bridge, license/redaction statement;
+   bridge, license/redaction statement (working draft available);
 4. `reproduction.md` — exact commands from a clean environment, commit,
    SGLang version, model/tokenizer, hardware;
-5. `results.md` — final metrics, error analysis, failure cases, known limits;
+5. `results.md` — final metrics, error analysis, failure cases, known limits
+   (working draft available);
 6. `demo.md` — 5-minute walkthrough script + screenshot/GIF links;
 7. `upstream-pr.md` — PR links to SGLang bench_serving / HiSim if accepted;
 8. `assets/` — figures and small, redistributable artifacts only.

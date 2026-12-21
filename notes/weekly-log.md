@@ -69,6 +69,9 @@
   `results/real_server_agentx_40960_grid_manifest.json` 等。注意：本地模型
   32,768 context 通过环境变量允许到40,960，不是官方隐藏模型验收。
 - 同步更新 docs/13、docs/03、README、submissions/README 与 checklist。
+- 提交材料工作稿：`submissions/project-abstract.md`、`results.md`、
+  `error-grid.md`、`trace-format.md`；README 增加 Submission materials 索引。
+  仍需 reproduction.md、demo.md、upstream-pr.md 与最终定稿。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 
