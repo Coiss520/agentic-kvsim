@@ -1,0 +1,47 @@
+{
+  "tool": "agentic-kvsim",
+  "version": "0.13.0",
+  "generated_on": "2026-12-21",
+  "method": "hash-prefix-chain-v1 (AIPerf-inspired simplified)",
+  "source": {
+    "path": "data/raw/agentx_weka_sample.jsonl",
+    "traces": 6,
+    "requests": 658,
+    "explicit_session_groups": 30,
+    "derived_flat_agent_sessions": 44,
+    "conversation_count": 74
+  },
+  "fixture": {
+    "path": "data/fixtures/flat_agent_weka.jsonl",
+    "traces": 3,
+    "requests": 13,
+    "explicit_session_groups": 4,
+    "derived_flat_agent_sessions": 3,
+    "conversation_count": 7
+  },
+  "cache_request_order": {
+    "legacy_turns": 658,
+    "sessionized_turns": 658,
+    "fingerprint_sequence_equal": true,
+    "mechanism": "replay_sequence preserves the pre-sessionization global order for equal arrival timestamps"
+  },
+  "message_bridge_smoke": {
+    "input_fixture": "data/fixtures/flat_agent_weka.jsonl",
+    "tokenizer": "Qwen2.5-0.5B-Instruct",
+    "default_main_only": true,
+    "conversations": 6,
+    "turns": 10,
+    "planned_prompt_tokens": 2944,
+    "planned_output_tokens": 190,
+    "max_planned_prompt_tokens": 768,
+    "note": "The optional 10% context-reset split can create more conversations than input sessions."
+  },
+  "tests": {
+    "command": "python -m pytest -q",
+    "passed": 56
+  },
+  "notes": [
+    "Worker-group/auxiliary classification and true parent/SPAWN/JOIN DAG dependencies are not implemented yet.",
+    "Whether the hidden Track 3.2 replay expects AIPerf's full flat-agent semantics remains a Mentor question."
+  ]
+}

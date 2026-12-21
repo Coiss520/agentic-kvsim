@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import json
 from array import array
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping, Sequence
+
+from .sessionize import segment_sessions
 
 DEFAULT_BLOCK_SIZE = 64
 SCHEMA_VERSION = "agentic-cache-trace.v0"
@@ -41,6 +43,7 @@ class Turn:
     api_time_ms: float | None = None
     ttft_ms: float | None = None
     assistant_response: str | None = None
+    replay_sequence: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -63,6 +66,8 @@ class Turn:
             out["ttft_ms"] = self.ttft_ms
         if self.assistant_response is not None:
             out["assistant_response"] = self.assistant_response
+        if self.replay_sequence is not None:
+            out["replay_sequence"] = self.replay_sequence
         return out
 
 
@@ -86,13 +91,14 @@ class Trace:
     def ordered_requests(self) -> list[Turn]:
         """Return requests in replay order.
 
-        For v0 this is the recorded arrival order.  Ties are broken by
-        conversation index and turn index so runs are deterministic.  A real
-        closed-loop scheduler will replace this later; cache-eviction policy
-        decisions depend on this order.
+        For v0 this is the recorded arrival order.  Raw Weka rows carry a
+        stable ``replay_sequence`` for equal-arrival ties; other traces fall
+        back to conversation index and turn index.  A real closed-loop
+        scheduler will replace this later; cache-eviction policy decisions
+        depend on this order.
         """
 
-        indexed: list[tuple[float, int, int, Turn]] = []
+        indexed: list[tuple[float, int, int, int, Turn]] = []
         for conv_index, conv in enumerate(self.conversations):
             previous = float("-inf")
             for turn in conv:
@@ -102,9 +108,23 @@ class Trace:
                         f"turn {turn.turn_index} breaks the session-order contract"
                     )
                 previous = turn.arrival_ms
-                indexed.append((turn.arrival_ms, conv_index, turn.turn_index, turn))
-        indexed.sort(key=lambda item: (item[0], item[1], item[2]))
-        return [item[3] for item in indexed]
+                if turn.replay_sequence is not None:
+                    tie_group = 0
+                    tie_value = turn.replay_sequence
+                else:
+                    tie_group = 1
+                    tie_value = conv_index
+                indexed.append(
+                    (
+                        turn.arrival_ms,
+                        tie_group,
+                        tie_value,
+                        turn.turn_index,
+                        turn,
+                    )
+                )
+        indexed.sort(key=lambda item: item[:4])
+        return [item[4] for item in indexed]
 
     @property
     def total_prompt_tokens(self) -> int:
@@ -211,6 +231,9 @@ def _turn_from_mapping(
             f"conversation {conv_index} turn {turn_index}: assistant_response "
             "must be a string"
         )
+    replay_sequence = raw.get("replay_sequence")
+    if replay_sequence is not None:
+        replay_sequence = int(replay_sequence)
 
     return Turn(
         session_id=str(raw.get("session_id", session_id)),
@@ -228,6 +251,7 @@ def _turn_from_mapping(
         api_time_ms=float(api_time_ms) if api_time_ms is not None else None,
         ttft_ms=float(ttft_ms) if ttft_ms is not None else None,
         assistant_response=assistant_response,
+        replay_sequence=replay_sequence,
     )
 
 
@@ -333,7 +357,10 @@ def load_weka_jsonl(
 
     Block hashes are local to a trace.  They are converted to globally unique
     integer keys with a per-trace offset so two unrelated sessions can never
-    share a cached prefix by accident.
+    share a cached prefix by accident.  Interleaved top-level agent requests
+    are split into hash-prefix-chain sessions when no later request reuses the
+    longer tail; equal-arrival cache ordering is preserved via
+    ``replay_sequence``.
     """
 
     path = Path(path)
@@ -347,9 +374,12 @@ def load_weka_jsonl(
         "block_id_namespace": "local_hash_ids_offset_per_trace",
         "sglang_agentic_trace_replay_ready": False,
         "text_available": False,
+        "sessionization": "hash-prefix-chain-v1",
+        "sessionization_reference": "AIPerf Weka flat-agent detection (simplified)",
         "notes": (
-            "Hash-only AgentX rows. A text/token bridge is required before "
-            "SGLang chat replay; this v0 file is for offline cache simulation."
+            "Hash-only AgentX rows. Flat agents are split into prefix-chain "
+            "sessions; a text/token bridge is still required before SGLang "
+            "chat replay. This file is for offline cache simulation."
         ),
     }
 
@@ -358,6 +388,10 @@ def load_weka_jsonl(
     namespace_base = 0
     total_prompt = 0
     total_output = 0
+    explicit_session_groups = 0
+    derived_flat_sessions = 0
+    legacy_conversation_counter = 0
+    ordering_records: list[tuple[Turn, int, int]] = []
     for _, raw_trace in _iter_weka_trace_lines(path, limit):
         read += 1
         block_size = int(raw_trace.get("block_size", DEFAULT_BLOCK_SIZE))
@@ -390,12 +424,34 @@ def load_weka_jsonl(
 
         use_compact_blocks = compact and namespace_base + max_raw_id <= 0xFFFFFFFF
 
+        main_id = trace_id
+        ordered_session_ids: list[str] = []
+        if main_id in sessions:
+            ordered_session_ids.append(main_id)
+        ordered_session_ids.extend(
+            session_id for session_id in sessions if session_id != main_id
+        )
+
+        # Reconstruct the order that the pre-sessionization loader would have
+        # used for equal arrival timestamps: explicit session order first, then
+        # that session's sorted turn index.  The resulting replay_sequence keeps
+        # cache hit-rate evidence stable after flat-agent session splitting.
+        legacy_meta_by_order: dict[int, tuple[int, int]] = {}
+        for base_session_id in ordered_session_ids:
+            group_entries = sorted(
+                sessions[base_session_id], key=lambda item: (item[0], item[1])
+            )
+            legacy_conv_index = legacy_conversation_counter
+            legacy_conversation_counter += 1
+            for local_turn_index, entry in enumerate(group_entries):
+                legacy_meta_by_order[entry[1]] = (legacy_conv_index, local_turn_index)
+
         def normalize_requests(
             entries: list[tuple[float, int, Mapping[str, Any]]], sid: str
         ) -> tuple[Turn, ...]:
             entries = sorted(entries, key=lambda item: (item[0], item[1]))
             turns: list[Turn] = []
-            for turn_index, (arrival_ms, _order, request) in enumerate(entries):
+            for turn_index, (arrival_ms, order, request) in enumerate(entries):
                 if use_compact_blocks:
                     blocks: Sequence[int] = array(
                         "I",
@@ -410,41 +466,44 @@ def load_weka_jsonl(
                         f"{len(blocks)} returned blocks"
                     )
                 think = request.get("think_time")
-                turns.append(
-                    Turn(
-                        session_id=sid,
-                        turn_index=turn_index,
-                        input_blocks=blocks,
-                        prompt_tokens=prompt_tokens,
-                        arrival_ms=arrival_ms,
-                        output_tokens=int(request.get("out", 0) or 0),
-                        tool_wait_ms=float(think) * 1000.0 if think is not None else 0.0,
-                        priority=int(request.get("priority", 0) or 0),
-                        model=request.get("model"),
-                        api_time_ms=(
-                            float(request["api_time"]) * 1000.0
-                            if request.get("api_time") is not None
-                            else None
-                        ),
-                        ttft_ms=(
-                            float(request["ttft"]) * 1000.0
-                            if request.get("ttft") is not None
-                            else None
-                        ),
-                    )
+                turn = Turn(
+                    session_id=sid,
+                    turn_index=turn_index,
+                    input_blocks=blocks,
+                    prompt_tokens=prompt_tokens,
+                    arrival_ms=arrival_ms,
+                    output_tokens=int(request.get("out", 0) or 0),
+                    tool_wait_ms=float(think) * 1000.0 if think is not None else 0.0,
+                    priority=int(request.get("priority", 0) or 0),
+                    model=request.get("model"),
+                    api_time_ms=(
+                        float(request["api_time"]) * 1000.0
+                        if request.get("api_time") is not None
+                        else None
+                    ),
+                    ttft_ms=(
+                        float(request["ttft"]) * 1000.0
+                        if request.get("ttft") is not None
+                        else None
+                    ),
                 )
+                legacy_conv_index, legacy_turn_index = legacy_meta_by_order[order]
+                ordering_records.append((turn, legacy_conv_index, legacy_turn_index))
+                turns.append(turn)
             return tuple(turns)
 
-        main_id = trace_id
-        if main_id in sessions:
-            conv = normalize_requests(sessions[main_id], main_id)
-            conversations.append(conv)
-            total_prompt += sum(t.prompt_tokens for t in conv)
-            total_output += sum(t.output_tokens for t in conv)
-        for session_id in sessions:
-            if session_id == main_id:
-                continue
-            conv = normalize_requests(sessions[session_id], session_id)
+        sessionized: list[tuple[str, list[tuple[float, int, Mapping[str, Any]]]]] = []
+        for base_session_id in ordered_session_ids:
+            sessionized.extend(
+                segment_sessions(
+                    sessions[base_session_id], base_session_id=base_session_id
+                )
+            )
+        explicit_session_groups += len(ordered_session_ids)
+        derived_flat_sessions += len(sessionized) - len(ordered_session_ids)
+
+        for session_id, entries in sessionized:
+            conv = normalize_requests(entries, session_id)
             conversations.append(conv)
             total_prompt += sum(t.prompt_tokens for t in conv)
             total_output += sum(t.output_tokens for t in conv)
@@ -454,11 +513,32 @@ def load_weka_jsonl(
     if not conversations:
         raise ValueError(f"{path}: no usable Weka traces found")
 
+    ordering_records.sort(
+        key=lambda record: (
+            record[0].arrival_ms,
+            record[1],
+            record[2],
+        )
+    )
+    sequence_by_turn_id = {
+        id(turn): sequence
+        for sequence, (turn, _legacy_conv, _legacy_turn) in enumerate(ordering_records)
+    }
+    conversations = [
+        tuple(
+            replace(turn, replay_sequence=sequence_by_turn_id[id(turn)])
+            for turn in conversation
+        )
+        for conversation in conversations
+    ]
+
     metadata.update(
         {
             "source_path": str(path),
             "trace_count": read,
             "conversation_count": len(conversations),
+            "explicit_session_groups": explicit_session_groups,
+            "derived_flat_agent_sessions": derived_flat_sessions,
             "total_prompt_tokens": total_prompt,
             "total_output_tokens": total_output,
         }

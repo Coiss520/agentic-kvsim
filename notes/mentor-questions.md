@@ -3,6 +3,25 @@
 按优先级排序。前 5 个会直接改变仿真器语义，必须在 W3 前确认；其余可在
 W4–W5 确认。不要在没有答复时自行硬编码。
 
+## 2026-12-21 更新：flat-agent 会话切分
+
+公开 [AIPerf Weka trace 指南](https://github.com/ai-dynamo/aiperf/blob/main/docs/tutorials/weka-trace.md)
+的 “Flattened-Agent Detection” 说明：许多 AgentX 捕获把并行 agent 作为
+平铺的顶层请求交错记录，没有 `type: "subagent"`。我们已实现 hash-prefix
+chain / join-seam / spawn 的简化子集（`<trace>::fa:NNN`），并将主层 `n`
+与 `s` 请求都视为 turn；6-trace sample 从 30 个显式 session 组切分出 74 个
+会话。
+
+请确认：
+
+1. 隐藏 trace 是否包含这类 flat agents，是否要使用 AIPerf 的会话切分口径？
+2. 是否要复现 AIPerf 的 worker-group、auxiliary/reduction 分类，以及真实
+   parent/SPAWN/JOIN DAG 依赖（影响闭环等待与并发）？
+3. 如果不使用 AIPerf，而使用 `bench_serving` agentic-trace 消息，flat agents
+   是否仍应各自成为独立 conversation？
+
+我们当前只做了简化会话切分，保留原请求顺序；未实现完整 AIPerf 语义。
+
 ## 2026-12-17 更新：新的最高优先级问题
 
 我们已从公开代码确认了两条重要线索：

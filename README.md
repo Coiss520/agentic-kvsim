@@ -5,23 +5,23 @@ workloads. Built as an independent submission for **ModelScope AI Open 2027,
 Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 
 > 中文定位：面向 Agentic 多轮负载的 trace 处理、闭环回放与离线 KV-cache
-> 仿真器。当前 **v0.12** 已打通官方 HiSim 后端、四策略 CLI、页面级驱逐、token-ID 回放，并新增 SGLang `bench_serving` 风格的 AgentX→agentic-trace 消息桥与消息式 trace 回放。2026-12-18 已在本地真实 GPU SGLang v1.0.0 上完成 LRU token-ID 对齐与闭环聊天微验证。官方固定模型/转换协议/验收网格仍未确认，不能把本地微验证当作官方验收成绩。
+> 仿真器。当前 **v0.13** 已打通官方 HiSim 后端、四策略 CLI、页面级驱逐、token-ID 回放、长度合成 AgentX→agentic-trace 消息桥与消息式回放；并新增基于 hash 前缀链的 flat-agent 会话切分（主层 `n`/`s` 均纳入），同时保留同到达时间下的稳定重放顺序。2026-12-18 已在本地真实 GPU SGLang v1.0.0 上完成 LRU token-ID 对齐与闭环聊天微验证。官方固定模型/转换协议/验收网格仍未确认，不能把本地微验证当作官方验收成绩。
 
-## Status (2026-12-18)
+## Status (2026-12-21)
 
 | Item | State |
 | --- | --- |
-| Package version | **0.12.0** |
-| Packaging | v0.12.0 wheel built and clean-venv installed; HiSim Docker assets bundled; see `results/packaging_verification_v0.12.0.json` |
+| Package version | **0.13.0** |
+| Packaging | v0.13.0 wheel built and clean-venv installed; sessionize/agentic_bridge/token_replay and HiSim assets bundled; see `results/packaging_verification_v0.13.0.json` |
 | Official track/scope verified | done; see [docs/00-official-facts.md](docs/00-official-facts.md) |
 | Event registration | **submitted 2026-12-15; track 3.2; pending review** |
 | Personal homepage | **https://github.com/Coiss520** (published and linked) |
-| Repository | local Git `main`, commit `98bd7ff` (initial public-ready v0.12.0); GitHub/ModelScope remote not created yet (user account action) |
+| Repository | local Git `main`; initial public-ready commit `98bd7ff` plus v0.13.0 work; GitHub/ModelScope remote not created yet (user account action) |
 | Project scaffold + design docs | done |
-| AgentX/Weka loader | main + subagent sessions, local-hash namespacing, tool timing |
+| AgentX/Weka loader | main + subagent sessions; AIPerf-inspired hash-prefix chain split for flattened agents; n/s main requests; local-hash namespacing; stable tie order via `replay_sequence` |
 | Cache model | default `radix` matching (variable-length nodes + split) with page-granular eviction; `per_model` cache scope; `node`/`block`/`global` ablations; `lru`, `slru`, `priority`, `tlru` scoring |
 | Replayer | closed-loop multi-turn chat client; accepts message-only agentic-trace input; optional per-turn recorded output length; live-validated against SGLang v1.0.0 with `Qwen2.5-0.5B-Instruct` (page_size 1/64) |
-| AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
+| AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests and flat-agent prefix-chain sessions; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
 | Trace split | deterministic trace-level hash split with byte-preserving JSONL and manifest |
 | Full corpus | 393 traces downloaded, checksum verified, 314/79 split; compact in-memory load ~0.8GB |
 | Full-corpus simulation | v0.9 page-granular radix per-model LRU over 5 capacities; custom SLRU/TLRU are withheld pending policy calibration |
@@ -30,8 +30,8 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | HiSim alignment pilot | 16 AgentX requests, LRU, page_size 1/64, 0.0000pp error at default and 8192-token capacity (serialized) |
 | Real-server micro-validation | 2026-12-18: SGLang v1.0.0 GPU image + local Qwen2.5-0.5B; 16-request token-ID LRU 0.0000pp at page_size=1/64, including 8,192-token and 65,536-token real-server controls; live chat replay returned cached tokens. See [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md) |
 | Policy calibration | official 4×3 grid complete on v1.0.0; page-granular custom LRU/TLRU/priority close, custom SLRU still off; official version pin still required |
-| Tests | 53 passing |
-| AgentX sample run | 6 traces, 658 requests, 60.8M prompt tokens (smoke only) |
+| Tests | 56 passing |
+| AgentX sample run | 6 traces, 658 requests, 30 explicit session groups -> 74 sessionized conversations, 60.8M prompt tokens (smoke only) |
 | Real SGLang alignment | local micro-validation passed; official fixed model, hidden protocol, and full policy grid still pending |
 | Local compute | WSL2 Ubuntu + RTX 5060 8GB (sm_120); official HiSim CPU image and SGLang v1.0.0 GPU image working; 8GB is still insufficient for full AgentX 256K |
 | Official acceptance target | mean absolute hit-rate error ≤2pp, max combo ≤5pp; stretch ≤1pp |
@@ -60,9 +60,12 @@ The rejected alternatives and the single-track decision are in
 
 - Loads the official-style AgentX/Weka JSONL:
   - one trace per line;
-  - main-agent requests and nested subagent groups;
+  - main-agent `n`/`s` requests and nested subagent groups;
+  - detects flattened/interleaved agents from hash-prefix chains and splits
+    them into sessions (AIPerf-inspired simplified rules); spawned sessions are
+    named `<base>::fa:NNN`;
   - `in`, `out`, `t`, `api_time`, `ttft`, `think_time`, model, 64-token
-    `hash_ids`;
+    `hash_ids`; equal-arrival ordering is preserved with `replay_sequence`;
   - converts requests to session-ordered turns.
 - Treats `hash_id_scope: local` correctly: each trace gets its own block-id
   namespace. Ignoring this inflated block reuse in our 6-trace sample from
@@ -239,8 +242,10 @@ The conversion follows the length-synthetic design in [public SGLang PR
 is generated at deterministic token lengths so the replayed prompt history
 tracks each recorded prompt length; every conversation gets a unique prefix;
 `new_tokens = max(in_k - (in_{k-1} + out_{k-1}), 32)`; a prompt drop past 10%
-starts a new conversation segment; main-agent requests are used unless
-`--include-subagents` is supplied. We additionally retain `arrival_ts_ms`,
+starts a new conversation segment; both main-agent `n` and `s` requests are
+included unless `--include-subagents` is supplied for child groups. Flattened
+agents are first split by hash-prefix chains (session ids `<base>::fa:NNN`) and
+each chain is converted independently. We additionally retain `arrival_ts_ms`,
 `tool_wait_ms`, `session_id`, and `model` fields. The generated JSON is
 compatible with the base `AgenticTraceDataset` (which ignores extra fields).
 
@@ -312,24 +317,34 @@ The top-level object remains compatible with the current SGLang
 ```
 
 `messages` / `prompt_tokens` are the SGLang-facing fields. `cache_keys`,
-`arrival_ts_ms`, `tool_wait_ms`, `session_id`, and per-turn `priority` are the
-additive fields required by Track 3.2. **The current upstream loader ignores
-these extra fields.** Message-only traces (no `cache_keys`) are accepted by
-live replay; offline cache simulation still requires `cache_keys`. The v0.12
-length-synthetic bridge can convert hash-only AgentX rows to messages, but it
-does not preserve hash-block prefixes. A hash-faithful on-wire bridge remains
-open; [public SGLang PR #47050](https://github.com/sgl-project/sglang/pull/47050)
-(`timed-trace`) is a candidate token-exact reference. SGLang's current AgentX
-benchmark routes through InferenceX's hash-based harness (merged PRs #49443,
-#49534); this is evidence for the hash-faithful direction, but is not a
-substitute for Track 3.2 Mentor confirmation.
+`arrival_ts_ms`, `tool_wait_ms`, `session_id`, per-turn `priority`, and optional
+`replay_sequence` are the additive fields required or useful for Track 3.2.
+**The current upstream loader ignores these extra fields.** Message-only traces
+(no `cache_keys`) are accepted by live replay; offline cache simulation still
+requires `cache_keys`. The v0.13 length-synthetic bridge can convert hash-only
+AgentX rows to messages, but it does not preserve hash-block prefixes. A
+hash-faithful on-wire bridge remains open; [public SGLang PR
+#47050](https://github.com/sgl-project/sglang/pull/47050) (`timed-trace`) is a
+candidate token-exact reference. SGLang's current AgentX benchmark routes
+through InferenceX's hash-based harness (merged PRs #49443, #49534); this is
+evidence for the hash-faithful direction, but is not a substitute for Track 3.2
+Mentor confirmation.
+
+`replay_sequence` breaks ties between requests with the same arrival timestamp.
+The raw Weka loader assigns it from the pre-sessionization global session/turn
+order, so splitting flattened agents does not silently change cache-simulation
+hit rates. It is optional for other traces, which fall back to conversation and
+turn index.
 
 An optional `assistant_response` string can be attached to a turn for
 deterministic replay via `--recorded-assistant`.
 
 For hash-only AgentX rows, `cache_keys` are produced by
 `load_weka_jsonl()` with a per-trace offset. This makes unrelated local hash
-ids collide-free. The trade-off is that the integer values are no longer the
+ids collide-free. Interleaved flattened agents are split into
+`<base>::fa:NNN` sessions from hash-prefix evidence (a documented AIPerf-inspired
+subset), while the legacy request ordering is retained through
+`replay_sequence`. The trade-off is that the integer values are no longer the
 original local ids; a faithful on-wire replay must carry the original mapping
 and tokenizer bridge.
 
@@ -564,6 +579,7 @@ src/agentic_kvsim/
   replay.py      closed-loop live replayer and usage extraction
   token_replay.py Autobench token-ID replay against SGLang /generate
   agentic_bridge.py optional AgentX -> SGLang agentic-trace message bridge
+  sessionize.py  hash-prefix chain session recovery for flat AgentX agents
   split.py       deterministic trace-level JSONL split + manifest
   autobench.py   prefix-faithful block→token Autobench export
   policies.py    lru/slru/priority/tlru scoring

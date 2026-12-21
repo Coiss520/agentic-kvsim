@@ -136,6 +136,45 @@ def test_message_bridge_splits_context_resets_into_new_conversations() -> None:
     ] == [[40960, 41984], [3840, 5120]]
 
 
+def test_message_bridge_splits_flat_agents_and_keeps_main_n_turns() -> None:
+    tokenizer = FakeTokenizer()
+    record = {
+        "id": "flat-bridge",
+        "requests": [
+            {
+                "t": 0.0, "type": "s", "in": 64, "out": 4,
+                "api_time": 1.0, "model": "demo", "hash_ids": [0],
+            },
+            {
+                "t": 0.25, "type": "n", "in": 64, "out": 4,
+                "api_time": 1.0, "model": "demo", "hash_ids": [10, 11],
+            },
+            {
+                "t": 2.0, "type": "s", "in": 128, "out": 4,
+                "api_time": 1.0, "model": "demo", "hash_ids": [0, 1],
+            },
+            {
+                "t": 2.25, "type": "n", "in": 128, "out": 4,
+                "api_time": 1.0, "model": "demo", "hash_ids": [10, 11, 12],
+            },
+            {
+                "t": 4.0, "type": "n", "in": 192, "out": 4,
+                "api_time": 1.0, "model": "demo", "hash_ids": [0, 1, 2],
+            },
+        ],
+    }
+    document, stats = build_agentic_trace([record], tokenizer)
+    assert stats.num_conversations == 2
+    assert stats.num_turns == 5
+    assert stats.total_prompt_tokens == 576
+    assert stats.total_output_tokens == 20
+    assert [len(conversation) for conversation in document["conversations"]] == [3, 2]
+    assert [
+        conversation[0]["session_id"] for conversation in document["conversations"]
+    ] == ["flat-bridge", "flat-bridge::fa:000"]
+    assert document["metadata"]["main_agent_request_types"] == ["n", "s"]
+
+
 def test_generated_message_trace_is_loadable_by_the_live_replayer() -> None:
     tokenizer = FakeTokenizer()
     document, _ = build_agentic_trace([main_record()], tokenizer)

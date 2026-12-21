@@ -27,13 +27,18 @@ per-request evidence.
 
 ### Trace
 
-- Every turn must contain at least one entry in `messages`. The current
-  AgentX/Weka JSONL is hash-only and is rejected until a text/token bridge
-  exists.
+- Every turn must contain at least one entry in `messages`. The raw
+  AgentX/Weka JSONL is hash-only; convert it with `export-agentic-trace` or
+  provide an extended/message-only trace first. Message-only traces without
+  `cache_keys` are accepted by this live replayer.
 - `messages` contains only that turn's new non-assistant messages, matching the
   SGLang agentic-trace convention.
 - Optional per-turn `assistant_response` enables recorded-assistant replay.
 - `tool_wait_ms` is the wait before that turn, after the previous response.
+- The raw Weka loader now splits flattened parallel agents into hash-prefix
+  chain sessions (`<base>::fa:NNN`).  It does not yet enforce AIPerf's
+  parent/SPAWN/JOIN DAG waits; these sessions are treated as independent
+  sessions.
 
 ### Server
 

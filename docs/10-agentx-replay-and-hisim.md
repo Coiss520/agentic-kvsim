@@ -171,7 +171,8 @@ nonetheless specific enough to implement an optional
 
 - new `src/agentic_kvsim/agentic_bridge.py` and CLI
   `agentic-kvsim export-agentic-trace`;
-- main-agent requests are type `"s"` and subagent groups are opt-in;
+- main-agent requests include both `"n"` and `"s"`; subagent groups are
+  opt-in; flattened agents are split by hash-prefix chains;
 - per-turn `new_tokens = max(in_k - (in_{k-1} + out_{k-1}), 32)`;
 - a prompt drop past 10% starts a new conversation segment;
 - each turn is one synthetic user message with deterministic tokenizer-length
@@ -196,3 +197,33 @@ is chat-template/tokenizer overhead and filler round-trip slack), and the second
 turn reported 64 cached tokens out of 260 prompt tokens.  Evidence:
 `results/real_server_message_bridge_smoke.json`.  This validates the bridge and
 message-only replay mechanics, not the official hidden AgentX metric.
+
+## 7. Flat-agent session recovery (2026-12-21)
+
+The public [AIPerf Weka trace
+guide](https://github.com/ai-dynamo/aiperf/blob/main/docs/tutorials/weka-trace.md)
+documents that many captures interleave parallel agents as flat top-level
+requests with no `type: "subagent"` marker.  Treating that stream as one
+conversation fakes huge prompt jumps and destroys session semantics.  Its
+“Flattened-Agent Detection” rules use hash-list LCP chains:
+
+- **Chain**: a request fully extends a tail, starts after that tail's interval
+  ends, and uses the same model;
+- **Join seam**: a request keeps only a prefix of a tail and is the same agent's
+  continuation iff the longer state is never touched again;
+- otherwise the request is a **Spawn** (`<trace>::fa:NNN` or AIPerf's richer
+  worker-group/auxiliary classifications).
+
+v0.13 adds `sessionize.py`, implementing the chain/join-seam/spawn subset of
+these rules for both main-layer and nested subagent streams.  The 6-trace
+sample (658 requests) had 30 explicit session groups; detection derives 44
+additional flat-agent sessions, for 74 sessions.  The raw loader assigns a
+stable `replay_sequence` from the pre-split global session/turn order; an exact
+658-turn fingerprint comparison against the old explicit-session loader showed
+the cache request order unchanged.  The message bridge also includes both `n`
+and `s` main requests (the sample has 16 top-level `n` requests).
+
+Limitations: our implementation does not reproduce AIPerf's worker-group or
+auxiliary-sidecar classification, its parent/join DAG edges, or its full model
+inheritance rules.  Whether the Track 3.2 hidden replay expects those semantics
+still requires Mentor confirmation.

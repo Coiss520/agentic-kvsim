@@ -6,7 +6,10 @@ multi-turn message deltas.  This module implements the length-synthetic bridge
 used by SGLang's public AgentX recipe (PR #38812, Apache-2.0): every main-agent
 turn contributes deterministic filler whose token length makes the accumulated
 history track the recorded prompt lengths, and each trajectory gets a unique
-first-turn prefix.  We additionally carry the task's timing/session metadata.
+first-turn prefix.  Main-layer ``n`` and ``s`` requests are both included, and
+interleaved flat agents are split into prefix-chain conversations with the
+same hash evidence used by the cache-side loader.  We additionally carry the
+task's timing/session metadata.
 
 This is an *optional* message-based compatibility path.  The cache-level
 simulator still uses the original block ids via :mod:`agentic_kvsim.trace` and
@@ -23,7 +26,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Iterator, List, Mapping, Optional, Sequence
 
-MAIN_AGENT_REQUEST_TYPE = "s"
+from .sessionize import segment_sessions
+
+MAIN_AGENT_REQUEST_TYPES = frozenset({"n", "s"})
 SUBAGENT_GROUP_TYPE = "subagent"
 
 DEFAULT_MIN_DELTA_TOKENS = 32
@@ -87,25 +92,34 @@ def iter_weka_records(
 
 def _main_and_subagent_streams(
     record: Mapping[str, Any], *, record_index: int, include_subagents: bool
-) -> List[tuple[str, list[Mapping[str, Any]]]]:
+) -> List[tuple[str, list[tuple[float, int, Mapping[str, Any]]]]]:
     trace_id = str(record.get("id") or f"trace-{record_index:04d}")
-    main: list[Mapping[str, Any]] = []
-    subagents: list[tuple[str, list[Mapping[str, Any]]]] = []
+    main: list[tuple[float, int, Mapping[str, Any]]] = []
+    subagents: list[tuple[str, list[tuple[float, int, Mapping[str, Any]]]]] = []
+    order = 0
     for entry_index, entry in enumerate(record.get("requests") or []):
         if not isinstance(entry, Mapping):
             continue
-        if entry.get("type") == MAIN_AGENT_REQUEST_TYPE:
-            main.append(entry)
+        if entry.get("type") in MAIN_AGENT_REQUEST_TYPES:
+            if "in" in entry and "out" in entry:
+                main.append(
+                    (float(entry.get("t", 0.0)) * 1000.0, order, entry)
+                )
+                order += 1
         elif include_subagents and entry.get("type") == SUBAGENT_GROUP_TYPE:
             agent_id = entry.get("agent_id") or f"subagent-{entry_index}"
-            inner = [
-                item
-                for item in (entry.get("requests") or [])
-                if isinstance(item, Mapping) and "in" in item and "out" in item
-            ]
-            if inner:
-                subagents.append((f"{trace_id}::{agent_id}", inner))
-    streams: list[tuple[str, list[Mapping[str, Any]]]] = []
+            inner_entries: list[tuple[float, int, Mapping[str, Any]]] = []
+            for item in entry.get("requests") or []:
+                if isinstance(item, Mapping) and "in" in item and "out" in item:
+                    inner_entries.append(
+                        (float(item.get("t", 0.0)) * 1000.0, order, item)
+                    )
+                    order += 1
+            if inner_entries:
+                subagents.append(
+                    (f"{trace_id}::{agent_id}", inner_entries)
+                )
+    streams: list[tuple[str, list[tuple[float, int, Mapping[str, Any]]]]] = []
     if main:
         streams.append((trace_id, main))
     streams.extend(subagents)
@@ -248,15 +262,26 @@ def build_agentic_trace(
             include_subagents=include_subagents,
         )
         segments: list[tuple[str, list[tuple[PlannedTurn, Mapping[str, Any]]]]] = []
-        for session_id, requests in streams:
-            for segment in _plan_stream(
-                requests,
-                output_len=output_len,
-                max_turns=max_turns,
-                min_delta_tokens=min_delta_tokens,
-                context_reset_ratio=context_reset_ratio,
-            ):
-                segments.append((session_id, segment))
+        for base_session_id, entries in streams:
+            if entries and all(entry[2].get("hash_ids") for entry in entries):
+                chains = segment_sessions(
+                    entries, base_session_id=base_session_id
+                )
+            else:
+                # Preserve the original length-only use case for synthetic rows
+                # that do not carry AgentX hash evidence.
+                ordered = sorted(entries, key=lambda entry: (entry[0], entry[1]))
+                chains = [(base_session_id, ordered)]
+            for session_id, chain_entries in chains:
+                requests = [entry[2] for entry in chain_entries]
+                for segment in _plan_stream(
+                    requests,
+                    output_len=output_len,
+                    max_turns=max_turns,
+                    min_delta_tokens=min_delta_tokens,
+                    context_reset_ratio=context_reset_ratio,
+                ):
+                    segments.append((session_id, segment))
 
         for stream_index, (session_id, segment) in enumerate(segments):
             if (
@@ -313,6 +338,8 @@ def build_agentic_trace(
             "output_len": output_len,
             "max_turns": max_turns,
             "include_subagents": include_subagents,
+            "sessionization": "hash-prefix-chain-v1 (AIPerf-inspired simplified)",
+            "main_agent_request_types": sorted(MAIN_AGENT_REQUEST_TYPES),
             "min_delta_tokens": min_delta_tokens,
             "context_reset_ratio": context_reset_ratio,
             "seed": seed,

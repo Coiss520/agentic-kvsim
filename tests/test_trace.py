@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from agentic_kvsim.trace import Turn, Trace, load_trace, load_weka_jsonl
+from agentic_kvsim.trace import Turn, Trace, load_trace, load_weka_jsonl, trace_from_dict
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,6 +41,66 @@ def test_local_hash_ids_are_namespaced_across_traces() -> None:
     c_blocks = blocks_by_session["demo-c"]
     assert a_blocks.isdisjoint(b_blocks)
     assert b_blocks.isdisjoint(c_blocks)
+
+
+def test_weka_flat_agent_hash_chains_are_split_and_named() -> None:
+    trace = load_weka_jsonl(ROOT / "data/fixtures/flat_agent_weka.jsonl")
+    assert trace.metadata["trace_count"] == 3
+    assert trace.metadata["explicit_session_groups"] == 4
+    assert trace.metadata["derived_flat_agent_sessions"] == 3
+    assert trace.metadata["conversation_count"] == 7
+
+    by_session = {conv[0].session_id: conv for conv in trace.conversations}
+    assert set(by_session) == {
+        "flat-main",
+        "flat-main::fa:000",
+        "flat-main::fa:001",
+        "flat-join",
+        "flat-sub",
+        "flat-sub::a1",
+        "flat-sub::a1::fa:000",
+    }
+    assert [
+        [len(turn.input_blocks) for turn in by_session[session_id]]
+        for session_id in (
+            "flat-main",
+            "flat-main::fa:000",
+            "flat-main::fa:001",
+            "flat-join",
+            "flat-sub",
+            "flat-sub::a1",
+            "flat-sub::a1::fa:000",
+        )
+    ] == [
+        [2, 4, 5],
+        [10, 12],
+        [2],
+        [4, 2, 3],
+        [2],
+        [2, 4],
+        [10],
+    ]
+
+    ordered = trace.ordered_requests()
+    assert [turn.arrival_ms for turn in ordered] == [
+        0.0, 0.0, 0.0, 250.0, 500.0, 1000.0,
+        2000.0, 2000.0, 2000.0, 2250.0, 4000.0, 10000.0, 12000.0,
+    ]
+    assert [turn.input_blocks[0] for turn in ordered] == [
+        0, 122, 127, 10, 327, 427, 0, 122, 327, 10, 122, 0, 0,
+    ]
+    assert [turn.replay_sequence for turn in ordered] == list(range(13))
+
+
+def test_weka_replay_sequence_survives_extended_json_round_trip() -> None:
+    original = load_weka_jsonl(ROOT / "data/fixtures/flat_agent_weka.jsonl")
+    restored = trace_from_dict(original.to_json_dict())
+    assert [
+        turn.input_blocks[0] for turn in restored.ordered_requests()
+    ] == [0, 122, 127, 10, 327, 427, 0, 122, 327, 10, 122, 0, 0]
+    assert [turn.replay_sequence for turn in restored.ordered_requests()] == list(
+        range(13)
+    )
 
 
 def test_weka_blocks_use_compact_array_storage() -> None:

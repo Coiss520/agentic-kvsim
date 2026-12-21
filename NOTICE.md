@@ -21,6 +21,10 @@ This project is being built for **ModelScope AI Open 2027, Track 3.2**
   SGLang PR #38812 (`sglang/test/agentic_trace_utils.py`, Apache-2.0), with
   additional timing/session metadata for this project. The PR was closed and
   unmerged when referenced; no SGLang source file is vendored here.
+- **AIPerf Weka trace guide** (NVIDIA, Apache-2.0): the flat-agent session
+  recovery in `sessionize.py` follows the conceptual hash-prefix chain,
+  join-seam, and spawn rules documented in the public guide. It is an
+  independent simplified implementation; no AIPerf source file is vendored.
 
 ## Scope note
 

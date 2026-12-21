@@ -1,5 +1,22 @@
 # Weekly log
 
+## 2026-12-21
+
+- **flat-agent 会话切分**：阅读公开 AIPerf Weka 指南，确认 AgentX 主层会
+  交错多个未显式标注的 agent。新增 `sessionize.py`，实现 hash-prefix
+  chain / join-seam / spawn 的简化子集，并接入 Weka loader 和消息桥；
+  主层 `n` 与 `s` 请求都纳入消息桥。6-trace sample 从 30 个显式 session
+  组切分到 74 个会话（派生 44 个 flat-agent session）。
+- 新增 `replay_sequence`，保留会话切分前的同到达时间全局排序；与旧加载器
+  逐项比较 658 个请求指纹序列一致。新增 flat-agent fixture、loader/消息桥/
+  序列化回归测试；当前 **56 passed**，版本 **0.13.0**。CLI 用真实 Qwen
+  tokenizer 转换 fixture 得到 6 conversations / 10 turns。
+- **v0.13.0 打包验证**：wheel 在全新 venv 安装成功，含 `sessionize.py`
+  等新模块与 HiSim 资产；安装后的 sessionization smoke、CLI 与 Hisim
+  dry-run 通过，证据 `results/packaging_verification_v0.13.0.json`。
+- 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
+  官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
+
 ## 2026-12-18
 
 - **真实 SGLang server 微验证**：使用 `lmsysorg/sglang:v1.0.0-cu130-runtime`

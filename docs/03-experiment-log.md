@@ -1,13 +1,13 @@
-# 实验记录（v0.12.0）
+# 实验记录（v0.13.0）
 
-记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18（Asia/Shanghai）；当前 v0.12.0
+记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18；flat-agent 会话切分更新于 2026-12-21（Asia/Shanghai）；当前 v0.13.0
 
 ## 环境
 
 - Windows + CPython 3.13.9
-- 代码：`agentic-kvsim 0.12.0`（当前工作区）
+- 代码：`agentic-kvsim 0.13.0`（当前工作区）
 - v0 运行时只依赖 Python 标准库
-- 测试依赖：`pytest`（53 项）
+- 测试依赖：`pytest`（56 项）
 - 真实 SGLang server：**已完成本地微验证（2026-12-18）**：SGLang v1.0.0
   GPU 镜像 + Qwen2.5-0.5B，LRU token-ID 与聊天回放；官方固定模型、
   长上下文和四策略真实 server 网格仍未对齐，见
@@ -507,7 +507,7 @@ per-model 的解释。
     等字段；
   - 新增消息式 trace 的 live replay 支持（无需 cache_keys）；
   - replay 支持 `--recorded-output-len` 逐轮设置 `max_tokens`；
-  - 新增 fake tokenizer 测试，当前 **53 passed**。
+  - 新增 fake tokenizer 测试，当时 **53 passed**。
 - 真实 server 小烟雾：一个由合成 Weka 记录生成的 2 turn 消息式 trace 在
   `Qwen2.5-0.5B-Instruct` + SGLang v1.0.0 上 2/2 成功，实际请求输出长度
   4/6，服务端 prompt lengths 93/167（规划 64/128），第二轮 cached 64/260；
@@ -517,13 +517,40 @@ per-model 的解释。
   Track 3.2 采用哪种协议仍需 Mentor 确认。
 - 打包：v0.12.0 wheel 在全新 venv 安装成功，安装后的新模块、CLI 帮助、
   `--recorded-output-len`、HiSim 资产 dry-run 和消息桥 smoke 均通过；
-  证据 `results/packaging_verification_v0.12.0.json`，当前测试仍 **53 passed**。
+  证据 `results/packaging_verification_v0.12.0.json`，当时测试 **53 passed**。
 - 本地开源仓库：`registration/`、`data/raw/`、`data/cache/`、`results/runs/`
   和构建缓存被 `.gitignore` 排除；首个本地提交 `98bd7ff` 包含 108 个文件，
   绝对值结果路径已清洗为 `<REPO_ROOT>`。从该提交重新 clone 到无
   `data/raw` 的干净目录，53 项测试全部通过，证据
   `results/clean_checkout_test_v0.12.0.json`。GitHub/魔搭远端仍需用户本人
   创建和推送。
+
+### v0.13：flat-agent 会话切分与主层 n/s（2026-12-21）
+
+- 根据公开 [AIPerf Weka trace 指南](https://github.com/ai-dynamo/aiperf/blob/main/docs/tutorials/weka-trace.md)
+  中 “Flattened-Agent Detection” 规则，确认 AgentX 主层请求可能交错多个
+  未显式标注的 agent；直接按单一 main session 回放会伪造巨大 prompt 跳变。
+- 新增 `sessionize.py`，实现该算法的简化子集：
+  - hash 列表完整延续、在 tail interval 结束后且同 model → 同链下一轮；
+  - 只保留 tail 前缀时，若更长状态之后不再被触碰 → join seam 同链；否则
+    记为 spawn 独立链；
+  - 无前缀证据（或 timing/prefix 不满足）→ 新链；spawn 链命名
+    `<base>::fa:NNN`。
+  - worker-group、auxiliary/sidecar 分类和完整 DAG 父子依赖尚未实现。
+- Weka loader 与 AgentX 消息桥都已接入；消息桥把主层 `n`（non-streaming）
+  和 `s`（streaming）请求都作为 turn（样本主层确实含 16 个 `n` 请求）。
+- 6-trace sample：658 请求，显式 session 组 30 个，切分派生 44 个 flat-agent
+  session，总 conversation 74 个；与旧显式 session 加载器的 658-turn 指纹序列
+  逐项比较一致（通过 `replay_sequence` 保留同到达时间排序）。
+- 新增 flat-agent fixture（交错主链、join seam、subagent 内部交错链）及
+  消息桥/序列化/顺序回归测试；当前 **56 passed**，版本 **0.13.0**。
+- 打包：v0.13.0 wheel 在全新 venv 安装成功，确认含 `sessionize.py`、
+  `agentic_bridge.py`、`token_replay.py` 与 HiSim 资产；安装后的
+  sessionization smoke、CLI 帮助和 HiSim dry-run 均通过，证据
+  `results/packaging_verification_v0.13.0.json`。
+- 仍待 Mentor 确认：官方隐藏 trace 是否含 flat agents、是否要复现 AIPerf
+  的完整 worker/auxiliary/DAG 语义。若真实 server 的调度依赖这些关系，
+  当前简化会话只足以作为近似。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
@@ -532,13 +559,14 @@ per-model 的解释。
 | 真实 server 对照 | 已完成本地微验证（LRU，Qwen2.5-0.5B，16 请求，page_size=1/64，容量 65,536/8,192，0.0000pp）；官方固定模型、长上下文和四策略真实 server 未做 | 只能证明缓存记账与分页，尚不能证明官方 ≤2pp |
 | 四策略语义校准 | 官方后端已实现；page 默认下 LRU/TLRU/priority 接近，SLRU 仍差数十 pp | 必须锁定 SGLang commit/tag；四策略预测使用官方后端 |
 | 回放器真实 server 验证 | 已对真实 SGLang v1.0.0 运行 3 请求闭环 fixture，并用消息式 AgentX 桥生成 trace 做 2-turn smoke（输出 4/6，第二轮 cached 64/260） | 官方 AgentX 桥协议（length-synthetic vs timed-trace）和长上下文仍待确认 |
+| flat-agent 会话切分 | v0.13 实现 hash-prefix-chain 简化子集；6-trace 样本由 30 个显式组扩为 74 个会话 | 未实现 AIPerf worker-group/auxiliary 与完整 parent/DAG 语义，若官方隐藏依赖这些关系仍会有偏差 |
 | 闭环回放 | 按记录到达时间 open-loop | 并发/排队/完成顺序会改变缓存 |
 | active request pinning | 无 | 容量紧张时仿真可能过早驱逐 |
 | 输出 token 入缓存 | 不插入 | 占据缓存容量并影响后续前缀 |
 | 多模型 | 已实现 per_model（默认）/ global ablation | 官方是否先按固定模型过滤、以及每模型容量口径仍需确认 |
 | partial page | 固定 64-token 块 | 非 64 对齐 prompt 的尾块会有偏差 |
 | radix 节点语义 | 变长节点/split；v0.9 默认按页驱逐，node mode 保留为 ablation | 剩余 hit_count、lock/pinning、page_size=1/64 细节仍需真实 server 对齐 |
-| 文本/token 桥接 | v0.12 已实现长度合成消息桥（SGLang PR #38812 设计）；hash-faithful 的 timed-trace 路径尚未定 | 消息式回放可用，但丢失 hash 跨轨迹前缀；官方隐藏协议未确认 |
+| 文本/token 桥接 | v0.13 已实现长度合成消息桥（含主层 n/s 与 flat-agent 会话切分）；hash-faithful 的 timed-trace 路径尚未定 | 消息式回放可用，但丢失 hash 跨轨迹前缀；官方隐藏协议未确认 |
 | 全量加载 | 已用 array('I') 紧凑化；全量 RSS 0.81GB | 仍是全量内存模型，不是严格流式 |
 | 全量数据运行 | 已跑 393 traces × 3 policies × 5 capacities（node 历史）及 v0.9 page LRU 5 容量 | 尚未跑 TLRU 全量；模型未与 server 对齐 |
 | 性能 | 全量 15 配置约 177s（含加载） | 规模可接受；尚未做更细优化 |

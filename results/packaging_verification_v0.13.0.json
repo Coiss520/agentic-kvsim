@@ -1,0 +1,60 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.13.0",
+  "verified_on": "2026-12-21",
+  "python": "3.13.9",
+  "build": {
+    "command": "python -m pip wheel . --no-deps --no-build-isolation -w results/runs/pkg_v0.13/dists",
+    "wheel": "agentic_kvsim-0.13.0-py3-none-any.whl",
+    "bytes": 67461,
+    "sha256": "f1ff737e33659239ef2be6e526bfd29090f2b9514e7914ff921fcb20b09f46dd",
+    "members": 23
+  },
+  "wheel_checks": {
+    "agentic_kvsim/sessionize.py": true,
+    "agentic_kvsim/agentic_bridge.py": true,
+    "agentic_kvsim/token_replay.py": true,
+    "agentic_kvsim/hisim_assets/HiSim.Dockerfile": true,
+    "agentic_kvsim/hisim_assets/docker_hisim_autobench.sh": true,
+    "clean_venv_install": "python -m pip install --no-deps <wheel> succeeded",
+    "installed_version": "0.13.0",
+    "entry_point": "agentic-kvsim"
+  },
+  "checks": [
+    {
+      "command": "agentic-kvsim --help",
+      "status": 0,
+      "observed": "help lists export-agentic-trace and the existing simulation/replay commands"
+    },
+    {
+      "command": "agentic-kvsim export-agentic-trace --help",
+      "status": 0,
+      "observed": "new bridge command exposes --tokenizer and conversion options"
+    },
+    {
+      "command": "agentic-kvsim replay --help",
+      "status": 0,
+      "observed": "--recorded-output-len is present"
+    },
+    {
+      "command": "agentic-kvsim build-hisim-image --dry-run --output results/runs/pkg_v0.13/build_image_dry.json",
+      "status": 0,
+      "observed": "image=agentic-kvsim-hisim:v1.0.0; HiSim workdir resolved; dry_run=True"
+    },
+    {
+      "command": "clean-venv python: load_weka_jsonl on data/fixtures/flat_agent_weka.jsonl",
+      "status": 0,
+      "observed": "conversations=7, derived_flat_agent_sessions=3, first arrivals [0.0, 0.0, 0.0]"
+    }
+  ],
+  "host_suite": {
+    "command": "python -m pytest -q",
+    "status": 0,
+    "passed": 56
+  },
+  "notes": [
+    "The clean venv intentionally did not install the optional transformers extra; the bridge CLI help works and the installed cache/sessionization path was exercised.",
+    "The optional [bridge] extra remains transformers>=4.40 in pyproject.toml.",
+    "Temporary packaging workdir results/runs/pkg_v0.13 is ignored by git."
+  ]
+}
