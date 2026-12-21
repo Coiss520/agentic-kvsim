@@ -14,6 +14,8 @@ Working draft available now:
   simulator, local real-server grid, and error-grid commands (working draft).
 - [demo.md](demo.md) — five-minute walkthrough, likely questions, and honest
   limits.
+- [presentation/](presentation/README.md) — 8-slide defense deck (PPTX with
+  embedded speaker notes + PDF rendering).
 - [upstream-pr.md](upstream-pr.md) — proposed SGLang source changes; **not
   submitted**, awaiting owner authorization and mentor direction.
 - [trace-format.md](trace-format.md) — formats, conversion rules, licenses,

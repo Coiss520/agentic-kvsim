@@ -693,6 +693,7 @@ notes/           mentor questions and weekly log
 - [Results and failure analysis](submissions/results.md)
 - [Reproduction guide](submissions/reproduction.md)
 - [Demo and defense script](submissions/demo.md)
+- [Defense deck (PPTX)](submissions/presentation/agentic-kvsim-track3.2-demo.pptx) / [PDF](submissions/presentation/agentic-kvsim-track3.2-demo.pdf)
 - [Upstream SGLang proposal](submissions/upstream-pr.md) (not submitted)
 - [Trace format and conversion spec](submissions/trace-format.md)
 - [Local four-policy error grid](submissions/error-grid.md) / [CSV](submissions/error-grid.csv)

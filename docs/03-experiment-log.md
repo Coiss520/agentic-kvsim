@@ -678,6 +678,9 @@ per-model 的解释。
   `submissions/upstream-pr.md`，并在主 README 增加 Submission materials
   索引；另新增 `submissions/assets/` 的架构图与本地误差网格 SVG/PNG。
   上游 PR 尚未提交，仍需用户账号授权与最终定稿。
+- 新增 8 页答辩 deck：`submissions/presentation/agentic-kvsim-track3.2-demo.pptx`
+  与 PDF；含 embedded speaker notes、架构图、误差网格和限制页，已用
+  LibreOffice 渲染逐页检查文字/图像无溢出。
 - 新增 `scripts/run_demo.py` 一键最小 demo（fixture simulation、message
   sample、error-grid recheck；无需 Docker/GPU/tokenizer），实际运行输出
   pass=True/excellent=True；已写入 README/demo/reproduction。

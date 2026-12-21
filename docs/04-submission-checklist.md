@@ -53,7 +53,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 
 ## D. 展示
 
-- [x] 5 分钟演示脚本/录屏（脚本已有 `submissions/demo.md`，录屏待补）
+- [x] 5 分钟演示脚本/录屏（脚本 `submissions/demo.md` + 8页 PPTX/PDF deck；录屏待补）
 - [x] 一张架构图（`submissions/assets/architecture.svg` + `.png`）
 - [x] 一页“问题-方法-结果-限制”总结（`submissions/project-abstract.md` 工作稿）
 - [ ] 一个可解释的误差案例（为何某策略在某容量下差 X pp）
