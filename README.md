@@ -5,7 +5,7 @@ workloads. Built as an independent submission for **ModelScope AI Open 2027,
 Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 
 > 中文定位：面向 Agentic 多轮负载的 trace 处理、闭环回放与离线 KV-cache
-> 仿真器。当前 **v0.16** 已打通官方 HiSim 后端、四策略 CLI、页面级驱逐、token-ID 回放、长度合成 AgentX→agentic-trace 消息桥与消息式回放；并新增基于 hash 前缀链的 flat-agent 会话切分（主层 `n`/`s` 均纳入）、稳定重放顺序、可选的 recorded 固定调度下活跃请求 prompt-block pinning、可复现的 AgentX 派生 agentic-trace 样本，以及用于官方及格/优秀判定与 CSV/JSON 输出的 error-grid 计算工具。2026-12-18 已在本地真实 GPU SGLang v1.0.0 上完成 LRU token-ID 对齐与闭环聊天微验证。官方固定模型/转换协议/验收网格仍未确认，不能把本地微验证当作官方验收成绩。
+> 仿真器。当前 **v0.16** 已打通官方 HiSim 后端、四策略 CLI、页面级驱逐、token-ID 回放、长度合成 AgentX→agentic-trace 消息桥与消息式回放；并新增基于 hash 前缀链的 flat-agent 会话切分（主层 `n`/`s` 均纳入）、稳定重放顺序、可选的 recorded 固定调度下活跃请求 prompt-block pinning、可复现的 AgentX 派生 agentic-trace 样本，以及用于官方及格/优秀判定与 CSV/JSON 输出的 error-grid 计算工具。2026-12-18 已在本地真实 GPU SGLang v1.0.0 上完成 LRU token-ID 对齐与闭环聊天微验证；2026-12-21 又用 142-request AgentX 派生工作负载完成本地四策略×三容量真实 server 网格（均值误差 0.012319pp、最差 0.081126pp）。官方固定模型/转换协议/验收网格仍未确认，不能把本地验证当作官方验收成绩。
 
 ## Status (2026-12-21)
 
@@ -31,6 +31,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Official HiSim | SGLang v1.0.0-xeon CPU image smoke passed; Autobench cache metrics available; v1.0.0 simulator serving adapter requires token-ID `--backend sglang`, while `agentic_trace` requires a chat backend; see [docs/11-hisim-runbook.md](docs/11-hisim-runbook.md) and docs/10 §9 |
 | Official HiSim backend | `simulate-hisim` / `sweep-hisim` drive the official engine; container assets bundled; `build-hisim-image`; end-to-end LRU validation passed |
 | HiSim alignment pilot | 16 AgentX requests, LRU, page_size 1/64, 0.0000pp error at default and 8192-token capacity (serialized) |
+| Local four-policy grid | 142-request AgentX-derived Autobench workload, page_size64, capacities 65,536/131,072/183,360; local Qwen2.5 real server vs official CPU HiSim: mean 0.012319pp, worst 0.081126pp, pass + excellent; **local calibration, not official hidden model** |
 | Real-server micro-validation | 2026-12-18: SGLang v1.0.0 GPU image + local Qwen2.5-0.5B; 16-request token-ID LRU 0.0000pp at page_size=1/64, including 8,192-token and 65,536-token real-server controls; live chat replay returned cached tokens. See [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md) |
 | Policy calibration | official 4×3 grid complete on v1.0.0; page-granular custom LRU/TLRU/priority close, custom SLRU still off; official version pin still required |
 | Tests | 65 passing |
@@ -424,6 +425,13 @@ With `--require-policies` and `--require-capacities-tokens`, missing combination
 make `pass=false`; `--require-complete` fails the command instead of writing a
 partial grid.
 
+A local four-policy × three-capacity calibration grid (Qwen2.5-0.5B real GPU
+server vs official CPU HiSim, 142-request AgentX-derived workload) is reported
+in [submissions/error-grid.md](submissions/error-grid.md): mean absolute error
+**0.012319pp**, worst combination **0.081126pp**, both pass and excellent
+gates satisfied.  It is a local calibration result, not an official
+hidden-model acceptance result.
+
 ## Results preview
 
 On 6 complete AgentX traces (658 requests, 60,821,888 prompt tokens), with a
@@ -547,6 +555,21 @@ while completing all three requests. These figures are local micro-validation,
 not official acceptance: the model is not the official fixed model, the
 workload is synthetic, and only LRU was tested. Server command, image/model
 hashes, chat results, and limitations are in
+[docs/13-real-server-calibration.md](docs/13-real-server-calibration.md).
+
+### Local four-policy real-server grid (2026-12-21)
+
+On the same 142-request AgentX-derived Autobench workload (`max_prompt<=40960`,
+`page_size=64`, output length 1), the official v1.0.0 CPU HiSim and a local
+real GPU SGLang v1.0.0 server (Qwen2.5-0.5B, context 40960 override,
+`max_running_requests=1`) were run for four policies × capacities
+65,536/131,072/183,360 tokens. Ten of twelve combinations match exactly; the
+only differences are SLRU (0.066704pp) and TLRU (0.081126pp) at 183,360
+tokens. Mean absolute error is **0.012319pp**, worst **0.081126pp**, which
+passes the ≤2pp/≤5pp gate and meets the ≤1pp excellent threshold. This is a
+local calibration, not the official hidden-model grid; see
+[the result page](submissions/error-grid.md),
+[error-grid.csv](submissions/error-grid.csv), and
 [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md).
 
 ### Calibration warnings (v0.9)

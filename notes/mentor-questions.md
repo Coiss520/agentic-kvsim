@@ -3,6 +3,21 @@
 按优先级排序。前 5 个会直接改变仿真器语义，必须在 W3 前确认；其余可在
 W4–W5 确认。不要在没有答复时自行硬编码。
 
+## 2026-12-21 补充：本地真实 server 4×3 网格已完成
+
+本机（RTX 5060 8GB）用 Qwen2.5-0.5B + SGLang v1.0.0 真实 GPU server，与
+官方 v1.0.0 CPU HiSim 在同一个 142-request AgentX 派生 Autobench workload
+（max_prompt≤40960、page_size64、输出长度1、容量 65,536/131,072/183,360、
+四策略）上比较：12 个组合中 10 个完全一致；183,360 容量下 SLRU 差
+0.066704pp、TLRU 差 0.081126pp；平均绝对误差 0.012319pp、最差
+0.081126pp（达到 pass/excellent gate）。
+
+本地模型 config 上限为 32,768，实验通过
+`SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1` 允许 context 40960；这不是
+官方隐藏模型验收。请确认：官方固定 model/tokenizer、context、page_size、
+容量网格和 SGLang commit；以及是否接受/需要我们在这个本地网格基础上按
+官方配置复测。
+
 ## 2026-12-21 补充：官方 v1.0.0 Simulator 与 agentic-trace 的适配边界
 
 源码检查（SGLang v1.0.0）显示：

@@ -1,0 +1,232 @@
+{
+  "n_combos": 12,
+  "mean_abs_error_pp": 0.012319193303166517,
+  "max_abs_error_pp": 0.0811263949232921,
+  "mean_signed_error_pp": -0.012319193303166517,
+  "worst_combo": {
+    "policy": "tlru",
+    "capacity_tokens": 183360,
+    "capacity_blocks": 2865,
+    "page_size": 64,
+    "abs_error_pp": 0.0811263949232921
+  },
+  "thresholds": {
+    "pass_mean_abs_error_pp": 2.0,
+    "pass_max_abs_error_pp": 5.0,
+    "excellent_mean_abs_error_pp": 1.0
+  },
+  "threshold_pass": true,
+  "threshold_excellent": true,
+  "required_policies": [
+    "lru",
+    "priority",
+    "slru",
+    "tlru"
+  ],
+  "required_capacities_tokens": [
+    65536,
+    131072,
+    183360
+  ],
+  "grid_complete": true,
+  "missing_combinations": [],
+  "pass": true,
+  "excellent": true,
+  "rows": [
+    {
+      "policy": "lru",
+      "capacity_tokens": 65536,
+      "capacity_blocks": 1024,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8652400439885342,
+      "real_hit_rate": 0.8652400439885342,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid.json",
+      "real_source": "results/real_server_agentx_40960_lru_cap65536.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "slru",
+      "capacity_tokens": 65536,
+      "capacity_blocks": 1024,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8663397573419387,
+      "real_hit_rate": 0.8663397573419387,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid.json",
+      "real_source": "results/real_server_agentx_40960_slru_cap65536.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "tlru",
+      "capacity_tokens": 65536,
+      "capacity_blocks": 1024,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8563161405469721,
+      "real_hit_rate": 0.8563161405469721,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid.json",
+      "real_source": "results/real_server_agentx_40960_tlru_cap65536.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "priority",
+      "capacity_tokens": 65536,
+      "capacity_blocks": 1024,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8652400439885342,
+      "real_hit_rate": 0.8652400439885342,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid.json",
+      "real_source": "results/real_server_agentx_40960_priority_cap65536.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "lru",
+      "capacity_tokens": 131072,
+      "capacity_blocks": 2048,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8845300978925166,
+      "real_hit_rate": 0.8845300978925166,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_lru_cap131072.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "slru",
+      "capacity_tokens": 131072,
+      "capacity_blocks": 2048,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8778957615965675,
+      "real_hit_rate": 0.8778957615965675,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_slru_cap131072.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "tlru",
+      "capacity_tokens": 131072,
+      "capacity_blocks": 2048,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8738754980259243,
+      "real_hit_rate": 0.8738754980259243,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_tlru_cap131072.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "priority",
+      "capacity_tokens": 131072,
+      "capacity_blocks": 2048,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8845300978925166,
+      "real_hit_rate": 0.8845300978925166,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_priority_cap131072.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "lru",
+      "capacity_tokens": 183360,
+      "capacity_blocks": 2865,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8845300978925166,
+      "real_hit_rate": 0.8845300978925166,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_lru_cap183360.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "slru",
+      "capacity_tokens": 183360,
+      "capacity_blocks": 2865,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8778957615965675,
+      "real_hit_rate": 0.8785628008437145,
+      "signed_error_pp": -0.0667039247147061,
+      "abs_error_pp": 0.0667039247147061,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_slru_cap183360.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "tlru",
+      "capacity_tokens": 183360,
+      "capacity_blocks": 2865,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8732625430420595,
+      "real_hit_rate": 0.8740738069912924,
+      "signed_error_pp": -0.0811263949232921,
+      "abs_error_pp": 0.0811263949232921,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_tlru_cap183360.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    },
+    {
+      "policy": "priority",
+      "capacity_tokens": 183360,
+      "capacity_blocks": 2865,
+      "page_size": 64,
+      "simulated_hit_rate": 0.8845300978925166,
+      "real_hit_rate": 0.8845300978925166,
+      "signed_error_pp": 0.0,
+      "abs_error_pp": 0.0,
+      "simulation_source": "results/hisim_agentx_40960_policy_grid_131072_183360.json",
+      "real_source": "results/real_server_agentx_40960_priority_cap183360.json",
+      "note": "local grid: Qwen2.5-0.5B-Instruct real server, context40960 override, max_tokens=1, max_running=1; official SGLang v1.0.0 CPU HiSim; 142-request public AgentX-derived Autobench workload; not hidden model"
+    }
+  ],
+  "by_policy": {
+    "lru": {
+      "n_combos": 3,
+      "mean_abs_error_pp": 0.0,
+      "max_abs_error_pp": 0.0
+    },
+    "priority": {
+      "n_combos": 3,
+      "mean_abs_error_pp": 0.0,
+      "max_abs_error_pp": 0.0
+    },
+    "slru": {
+      "n_combos": 3,
+      "mean_abs_error_pp": 0.022234641571568698,
+      "max_abs_error_pp": 0.0667039247147061
+    },
+    "tlru": {
+      "n_combos": 3,
+      "mean_abs_error_pp": 0.027042131641097367,
+      "max_abs_error_pp": 0.0811263949232921
+    }
+  },
+  "by_capacity": {
+    "131072": {
+      "n_combos": 4,
+      "mean_abs_error_pp": 0.0,
+      "max_abs_error_pp": 0.0
+    },
+    "183360": {
+      "n_combos": 4,
+      "mean_abs_error_pp": 0.03695757990949955,
+      "max_abs_error_pp": 0.0811263949232921
+    },
+    "65536": {
+      "n_combos": 4,
+      "mean_abs_error_pp": 0.0,
+      "max_abs_error_pp": 0.0
+    }
+  }
+}

@@ -8,14 +8,17 @@ Working draft available now:
 
 - [trace-format.md](trace-format.md) — formats, conversion rules, licenses,
   known limitations (v0.16.0 working draft; pending official protocol/model).
-- `error-grid` CLI and `error-grid.md`-style results can be generated with
-  `python -m agentic_kvsim.cli error-grid` once real-server grid data exists.
+- [error-grid.md](error-grid.md) — local four-policy × three-capacity result,
+  setup, caveats, and evidence (`error-grid.csv` and `error-grid-summary.json`
+  are the machine-readable forms; this is **local calibration**, not the
+  official hidden-model grid).
 
 Planned contents:
 
 1. `project-abstract.md` — 1-page problem/solution/result summary;
 2. `error-grid.csv` — four policies × capacities, simulated vs real server
-   hit rates, signed error, absolute error, pass/fail;
+   hit rates, signed error, absolute error, pass/fail (local 4×3 grid is now
+   available; official hidden-model grid still pending);
 3. `trace-format.md` — extended trace schema, compatibility notes, text/token
    bridge, license/redaction statement;
 4. `reproduction.md` — exact commands from a clean environment, commit,

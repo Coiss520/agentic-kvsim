@@ -49,8 +49,8 @@ Autobench smoke 已通过（详见 [docs/11-hisim-runbook.md](11-hisim-runbook.m
 | L1 | 起服务，确认 usage/cached_tokens 字段 | 8GB 或远程 | 1 个请求记录 | 已完成（2026-12-18，真实 SGLang v1.0.0） |
 | L2 | 同一会话第二轮，验证前缀命中 | 8GB 或远程 | 2 请求记录 + 对比 | 已完成（page_size=1 命中 65/131；page_size=64 短 prompt 为 0） |
 | L3 | LRU 小容量驱逐，对比 `cached_tokens` | 8GB 或远程 | 误差表 | 已完成（page_size=64、容量 8,192；与 HiSim 0.0000pp） |
-| L4 | 四策略 × 2–3 容量微网格 | 8GB 或远程 | 微网格误差表 | 未做 |
-| L5 | AgentX 短上下文子集 | 更大显存或裁剪后明确标注 | 误差表 | 未做 |
+| L4 | 四策略 × 2–3 容量微网格 | 8GB 或远程 | 微网格误差表 | 已完成本地网格（2026-12-21，Qwen2.5，142 请求，4 策略×3 容量；均值 0.012319pp、最差 0.081126pp） |
+| L5 | AgentX 短上下文子集 | 更大显存或裁剪后明确标注 | 误差表 | 部分完成（本地 Qwen2.5，142-request AgentX 派生 token-ID 子集，max_prompt≤40960；非官方固定模型/消息文本） |
 | L6 | 官方固定模型/容量上的长上下文 | 官方/学校/云 GPU | 最终误差表 | 未做 |
 
 L1–L4 用于证明“缓存算法和指标口径”，L5–L6 才用于证明“AgentX 全量
@@ -73,7 +73,9 @@ L1–L4 用于证明“缓存算法和指标口径”，L5–L6 才用于证明�
   page_size=1/64、真实 server 65,536-token 两档（官方默认容量
   183,360/183,385）以及两侧 page_size=64、8,192-token 驱逐档，
   LRU 与官方 HiSim 均 0.0000pp；聊天回放返回 `cached_tokens`。
-  L4 四策略真实 server 网格仍未做。**
+  2026-12-21 又完成本地 L4 四策略×三容量网格（142 请求、max_prompt≤40960，
+  Qwen2.5；结果与官方 CPU HiSim 的均值误差 0.012319pp、最差 0.081126pp）；
+  L5 仅本地 token-ID 短上下文子集部分完成，L6 官方固定模型仍需远程/官方环境。**
 - Ubuntu 24.04 + CUDA 12.8 生态 + Python 3.11/3.12 + SGLang 固定版本；
 - 只跑 tiny model、短上下文、小容量；关闭浏览器/QQ 等占用显存的进程；
 - RTX 50 系列是 sm_120，首次安装优先验证 JIT 与 attention backend，

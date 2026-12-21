@@ -92,7 +92,8 @@ Custom block-level LRU hit rate and official HiSim
 1 and 64, and for the 8192-token capacity run.  The custom capacity was
 2865 blocks (183,360 tokens, default-capacity comparison) or 128 blocks
 (8192-token comparison).  This is a high-capacity and a moderate low-capacity
-LRU pilot, not yet the full four-policy grid.
+LRU pilot; the separate 142-request local four-policy × three-capacity grid is
+recorded in docs/13 and `submissions/error-grid.md`.
 
 Operational finding: do **not** pass `--max-concurrency 1` to the client.  The
 simulator waits for its expected total request count while the concurrency

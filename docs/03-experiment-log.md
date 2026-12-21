@@ -8,9 +8,10 @@
 - 代码：`agentic-kvsim 0.16.0`（当前工作区）
 - v0 运行时只依赖 Python 标准库
 - 测试依赖：`pytest`（65 项）
-- 真实 SGLang server：**已完成本地微验证（2026-12-18）**：SGLang v1.0.0
-  GPU 镜像 + Qwen2.5-0.5B，LRU token-ID 与聊天回放；官方固定模型、
-  长上下文和四策略真实 server 网格仍未对齐，见
+- 真实 SGLang server：**已完成本地微验证（2026-12-18）**（LRU token-ID 与
+  聊天回放）以及 **本地 4×3 四策略网格（2026-12-21）**（Qwen2.5-0.5B，
+  142-request AgentX 派生 workload，均值 0.012319pp、最差 0.081126pp）；
+  官方固定模型、长上下文和官方隐藏协议仍未对齐，见
   [docs/13-real-server-calibration.md](13-real-server-calibration.md)
 - 本地 GPU：RTX 5060 8GB（sm_120，CUDA 12.8 toolkit）；仅适合短上下文
   微校准，见 `docs/06-hardware-and-calibration.md`
@@ -634,14 +635,30 @@ per-model 的解释。
   `results/packaging_verification_v0.16.0.json`。
 - 提交 `8edd29a` 的本地 clone 在不含 `data/raw` 的环境中运行 65 项测试
   全部通过，证据 `results/clean_checkout_test_v0.16.0.json`。
-- 尚未生成真实 server 的最终四策略×容量误差表：当前仍缺官方模型/协议和
-  四策略真实 server 运行数据；工具不把不完整 grid 判为通过。
+- 2026-12-21 真实 server 四策略×三容量本地网格（142-request AgentX 派生
+  workload，`max_prompt<=40960`，page_size64，输出长度1，容量
+  65,536/131,072/183,360）：
+  - official CPU HiSim 与真实 GPU SGLang v1.0.0 使用相同 token-ID workload、
+    容量、页大小、输出长度和策略配置；本地真实 server 使用 Qwen2.5-0.5B，
+    因模型 config 上限32,768，用 `SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1`
+    允许 context40960；
+  - 12 个组合中 10 个完全一致；183,360 容量下 SLRU 差 0.066704pp、TLRU
+    差 0.081126pp，其余（含所有 LRU/priority 组合）0；
+  - 均值绝对误差 **0.012319pp**，最差组合 **0.081126pp**；通过 gate
+    （≤2pp/≤5pp）并达到 excellent（均值≤1pp）；
+  - 证据 `submissions/error-grid.md`、`submissions/error-grid.csv`、
+    `submissions/error-grid-summary.json`、
+    `results/real_server_agentx_40960_grid_manifest.json`、
+    `results/agentx_40960_error_grid_input.csv`，以及12个
+    `results/real_server_agentx_40960_<policy>_cap<capacity>.json`。
+- 该网格是本地模型/上下文覆盖实验，不是官方隐藏模型/协议验收；官方
+  model/tokenizer、message-based 路径和 output-token KV 仍待确认。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
 | 缺口 | 当前 v0 | 对误差的潜在影响 |
 | --- | --- | --- |
-| 真实 server 对照 | 已完成本地微验证（LRU，Qwen2.5-0.5B，16 请求，page_size=1/64，容量 65,536/8,192，0.0000pp）；官方固定模型、长上下文和四策略真实 server 未做 | 只能证明缓存记账与分页，尚不能证明官方 ≤2pp |
+| 真实 server 对照 | 已完成本地微验证（LRU，Qwen2.5-0.5B，16 请求）及本地 4×3 四策略网格（142 请求、page_size64、容量 65,536/131,072/183,360；均值 0.012319pp、最差 0.081126pp）；官方固定模型和隐藏协议未做 | 本地结果满足 gate，但需在官方固定模型/协议上复测，不能当作官方验收成绩 |
 | 四策略语义校准 | 官方后端已实现；page 默认下 LRU/TLRU/priority 接近，SLRU 仍差数十 pp | 必须锁定 SGLang commit/tag；四策略预测使用官方后端 |
 | 回放器真实 server 验证 | 已对真实 SGLang v1.0.0 运行 3 请求闭环 fixture，并用消息式 AgentX 桥生成 trace 做 2-turn smoke（输出 4/6，第二轮 cached 64/260） | 官方 AgentX 桥协议（length-synthetic vs timed-trace）和长上下文仍待确认 |
 | flat-agent 会话切分 | v0.13 实现 hash-prefix-chain 简化子集；6-trace 样本由 30 个显式组扩为 74 个会话 | 未实现 AIPerf worker-group/auxiliary 与完整 parent/DAG 语义，若官方隐藏依赖这些关系仍会有偏差 |

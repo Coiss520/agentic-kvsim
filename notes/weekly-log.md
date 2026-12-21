@@ -60,6 +60,15 @@
   `results/packaging_verification_v0.16.0.json`。
 - 本地提交 `8edd29a` 的 clone 在无 `data/raw` 环境中 65 项测试通过，
   证据 `results/clean_checkout_test_v0.16.0.json`。
+- **真实 server 本地 4×3 网格**：在 RTX 5060 + Qwen2.5-0.5B + SGLang
+  v1.0.0 上用 142-request AgentX 派生 Autobench workload（max_prompt≤40960，
+  page_size64，输出长度1，容量65,536/131,072/183,360）重放四策略。官方
+  CPU HiSim 与真实 server 的12个组合中10个完全一致；183,360容量下 SLRU
+  差0.066704pp、TLRU差0.081126pp；均值0.012319pp、最差0.081126pp，达到
+  pass/excellent gate。证据 `submissions/error-grid.md`、
+  `results/real_server_agentx_40960_grid_manifest.json` 等。注意：本地模型
+  32,768 context 通过环境变量允许到40,960，不是官方隐藏模型验收。
+- 同步更新 docs/13、docs/03、README、submissions/README 与 checklist。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 
