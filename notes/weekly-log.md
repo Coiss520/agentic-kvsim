@@ -35,6 +35,16 @@
   工程选择，但直接把 message agentic-trace 交给 stock v1.0.0 Simulator
   仍需上游扩展；证据 `results/hisim_v1.0.0_agentic_trace_support.json`、
   docs/10 §9、notes/mentor-questions。
+- **v0.15 派生 AgentX 样本**：消息桥新增可重复的 `--session-prefix`；从
+  公开六 trace 样本选取 3 个 session（11 turns）生成
+  `data/samples/agentx_agentic_trace_sample.json`（492,067 bytes，Qwen2.5
+  tokenizer），记录 provenance/license/生成命令；无原始 hash 行。新增
+  sample 装载测试，当前 **61 passed**，版本 **0.15.0**；仅样本，完整集
+  仍需官方 tokenizer 和分发渠道。
+- **v0.15.0 打包验证**：wheel 在全新 venv 安装成功，安装后的
+  `--session-prefix`、sample 装载（3 conversations/11 turns）、schedule
+  与 Hisim dry-run 通过，证据
+  `results/packaging_verification_v0.15.0.json`。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

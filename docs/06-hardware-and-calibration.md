@@ -45,7 +45,7 @@ Autobench smoke 已通过（详见 [docs/11-hisim-runbook.md](11-hisim-runbook.m
 
 | 级别 | 目标 | 环境 | 产物 | 当前状态 |
 | --- | --- | --- | --- | --- |
-| L0 | 离线缓存语义单测 | CPU | 60 项测试 | 已完成 |
+| L0 | 离线缓存语义单测 | CPU | 61 项测试 | 已完成 |
 | L1 | 起服务，确认 usage/cached_tokens 字段 | 8GB 或远程 | 1 个请求记录 | 已完成（2026-12-18，真实 SGLang v1.0.0） |
 | L2 | 同一会话第二轮，验证前缀命中 | 8GB 或远程 | 2 请求记录 + 对比 | 已完成（page_size=1 命中 65/131；page_size=64 短 prompt 为 0） |
 | L3 | LRU 小容量驱逐，对比 `cached_tokens` | 8GB 或远程 | 误差表 | 已完成（page_size=64、容量 8,192；与 HiSim 0.0000pp） |

@@ -1,0 +1,41 @@
+{
+  "tool": "agentic-kvsim",
+  "version": "0.15.0",
+  "generated_on": "2026-12-21",
+  "sample": {
+    "path": "data/samples/agentx_agentic_trace_sample.json",
+    "bytes": 492067,
+    "sha256": "f3161fc86050f37534d55375df9ec63680c0678ae9d7498087182bc7d15874e1",
+    "source_dataset": "semianalysisai/cc-traces-weka-062126-256k",
+    "source_license": "Apache-2.0",
+    "generation_tokenizer": "Qwen2.5-0.5B-Instruct (local; not redistributed)",
+    "conversations": 3,
+    "turns": 11,
+    "total_prompt_tokens": 655040,
+    "total_output_tokens": 6667,
+    "max_prompt_tokens": 84800,
+    "selected_session_prefixes": [
+      "002001296e8a8c38ad9d7cc436d691afc602::fa:000",
+      "03e110ac6921c2fe9ac7772a9654314a2beb::fa:001",
+      "0196085d85d2075a50b74cd8795ffbdcea9a::fa:003"
+    ]
+  },
+  "format_checks": {
+    "message_only": true,
+    "loads_with_load_trace_require_cache_keys_false": true,
+    "has_session_id": true,
+    "has_arrival_ts_ms": true,
+    "has_tool_wait_ms": true,
+    "has_per_turn_output_tokens": true
+  },
+  "tests": {
+    "command": "python -m pytest -q",
+    "passed": 61
+  },
+  "limitations": [
+    "Only three selected sessions from the six-trace public sample; this is not the full trace set.",
+    "Filler text is tokenizer-dependent (Qwen2.5 here); official model/tokenizer is still unconfirmed.",
+    "No raw hash rows or cache_keys; this sample is for bench_serving message replay, not the hash-level simulator.",
+    "Stock v1.0.0 AgenticTraceDataset ignores our additive per-turn fields and uses server-generated replies with fixed/default output length."
+  ]
+}

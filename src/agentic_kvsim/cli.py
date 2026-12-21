@@ -288,6 +288,12 @@ def build_parser() -> argparse.ArgumentParser:
     bridge.add_argument("--output", required=True)
     bridge.add_argument("--tokenizer", required=True)
     bridge.add_argument("--source", default=AGENTIC_DEFAULT_SOURCE)
+    bridge.add_argument(
+        "--session-prefix",
+        action="append",
+        default=None,
+        help="only convert sessions whose id starts with this prefix; repeatable",
+    )
     bridge.add_argument("--max-conversations", type=int, default=None)
     bridge.add_argument("--max-turns", type=int, default=None)
     bridge.add_argument("--output-len", type=int, default=None)
@@ -465,6 +471,7 @@ def main(argv: list[str] | None = None) -> int:
                 context_reset_ratio=args.context_reset_ratio,
                 seed=args.seed,
                 source=args.source,
+                session_prefixes=args.session_prefix,
             )
         except (ImportError, ValueError, OSError) as exc:
             parser.error(str(exc))

@@ -49,6 +49,15 @@ Do not commit raw traces: the file is large and the repository license is not
 the dataset license. The dataset remains Apache-2.0 and must be fetched from
 its source.
 
+## Derived message sample (committed)
+
+`samples/agentx_agentic_trace_sample.json` is a 3-session, 11-turn derived
+`agentic-trace` sample generated from selected sessions of the public sample
+with the local `Qwen2.5-0.5B-Instruct` tokenizer. It contains synthetic
+length-matched filler text and derived timing/session metadata, not raw hash
+rows. See [samples/README.md](samples/README.md) for provenance, generation
+command, license notes, and limitations; the sample is not the full trace set.
+
 ## Fixtures (committed)
 
 | File | Purpose |

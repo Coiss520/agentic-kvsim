@@ -1,0 +1,55 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.15.0",
+  "verified_on": "2026-12-21",
+  "python": "3.13.9",
+  "build": {
+    "command": "python -m pip wheel . --no-deps --no-build-isolation -w results/runs/pkg_v0.15/dists",
+    "wheel": "agentic_kvsim-0.15.0-py3-none-any.whl",
+    "bytes": 69436,
+    "sha256": "19dda97095556493b473d8daf578291b74c4d0a2b79a7eafcd6a90c4f200b850",
+    "members": 23
+  },
+  "wheel_checks": {
+    "agentic_kvsim/agentic_bridge.py": true,
+    "agentic_kvsim/sessionize.py": true,
+    "agentic_kvsim/simulator.py": true,
+    "agentic_kvsim/hisim_assets/HiSim.Dockerfile": true,
+    "agentic_kvsim/hisim_assets/docker_hisim_autobench.sh": true,
+    "clean_venv_install": "python -m pip install --no-deps <wheel> succeeded",
+    "installed_version": "0.15.0",
+    "entry_point": "agentic-kvsim"
+  },
+  "checks": [
+    {
+      "command": "agentic-kvsim export-agentic-trace --help",
+      "status": 0,
+      "observed": "--session-prefix option is present"
+    },
+    {
+      "command": "agentic-kvsim simulate --help",
+      "status": 0,
+      "observed": "--schedule {serialized,recorded} is present"
+    },
+    {
+      "command": "agentic-kvsim build-hisim-image --dry-run --output results/runs/pkg_v0.15/build_image_dry.json",
+      "status": 0,
+      "observed": "image=agentic-kvsim-hisim:v1.0.0; workdir resolved; dry_run=True"
+    },
+    {
+      "command": "clean-venv python: load committed data/samples/agentx_agentic_trace_sample.json",
+      "status": 0,
+      "observed": "conversations=3, turns=11, recorded session_prefixes=3"
+    }
+  ],
+  "host_suite": {
+    "command": "python -m pytest -q",
+    "status": 0,
+    "passed": 61
+  },
+  "notes": [
+    "The clean venv did not install optional transformers; the message sample requires no tokenizer at load time.",
+    "The sample itself is a repository data asset, not packaged inside the wheel.",
+    "Temporary packaging workdir results/runs/pkg_v0.15 is ignored by git."
+  ]
+}

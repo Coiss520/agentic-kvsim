@@ -1,13 +1,13 @@
-# 实验记录（v0.14.0）
+# 实验记录（v0.15.0）
 
-记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18；flat-agent 会话切分与 recorded pinning 更新于 2026-12-21（Asia/Shanghai）；当前 v0.14.0
+记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18；flat-agent 会话切分、recorded pinning 与派生 trace 样本更新于 2026-12-21（Asia/Shanghai）；当前 v0.15.0
 
 ## 环境
 
 - Windows + CPython 3.13.9
-- 代码：`agentic-kvsim 0.14.0`（当前工作区）
+- 代码：`agentic-kvsim 0.15.0`（当前工作区）
 - v0 运行时只依赖 Python 标准库
-- 测试依赖：`pytest`（60 项）
+- 测试依赖：`pytest`（61 项）
 - 真实 SGLang server：**已完成本地微验证（2026-12-18）**：SGLang v1.0.0
   GPU 镜像 + Qwen2.5-0.5B，LRU token-ID 与聊天回放；官方固定模型、
   长上下文和四策略真实 server 网格仍未对齐，见
@@ -587,6 +587,27 @@ per-model 的解释。
   `results/hisim_v1.0.0_agentic_trace_support.json`（注意是源码检查，
   检查时 Docker daemon 未运行）。
 
+### v0.15：按 session 选取并生成派生 agentic-trace 样本（2026-12-21）
+
+- `export-agentic-trace` 增加可重复的 `--session-prefix`，按会话切分后的
+  session id 过滤，便于从公开 AgentX 样本构造派生小集。
+- 生成并提交 `data/samples/agentx_agentic_trace_sample.json`：
+  - 从 6-trace 公开样本选取 3 个 main/flat session，11 turns；
+  - 492,067 bytes，SHA-256
+    `f3161fc86050f37534d55375df9ec63680c0678ae9d7498087182bc7d15874e1`；
+  - 使用本地 `Qwen2.5-0.5B-Instruct` tokenizer；只包含合成长度匹配 filler 和
+    派生 metadata，不含原始 hash 行；样本不是完整 trace 集；
+  - 3 个 session 的 prompt tokens 合计 655,040，输出 tokens 6,667，
+    最大 prompt 84,800；
+  - stock v1.0.0 `AgenticTraceDataset` 会忽略我们新增的 per-turn 字段并使用
+    服务端回复和固定输出长度，详见数据 README/sample README。
+- 新增 sample 装载 + session filter 测试，当前 **61 passed**，版本 **0.15.0**。
+- 打包：v0.15.0 wheel 在全新 venv 安装成功，`--session-prefix` 选项、
+  sample 装载 3 conversations/11 turns、schedule 与 HiSim dry-run 均通过，
+  证据 `results/packaging_verification_v0.15.0.json`。
+- 仍未完成：用官方固定 tokenizer 生成完整 trace 集、原始数据发布策略、
+  message trace 与官方 v1.0.0 Simulator 的直接对接。
+
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
 | 缺口 | 当前 v0 | 对误差的潜在影响 |
@@ -602,6 +623,7 @@ per-model 的解释。
 | partial page | 固定 64-token 块 | 非 64 对齐 prompt 的尾块会有偏差 |
 | radix 节点语义 | 变长节点/split；v0.9 默认按页驱逐，node mode 保留为 ablation | 剩余 hit_count、lock/pinning、page_size=1/64 细节仍需真实 server 对齐 |
 | 文本/token 桥接 | v0.13 已实现长度合成消息桥（含主层 n/s 与 flat-agent 会话切分）；hash-faithful 的 timed-trace 路径尚未定 | 消息式回放可用，但丢失 hash 跨轨迹前缀；官方隐藏协议未确认 |
+| trace 集交付 | v0.15 提交了 3 个真实 AgentX 会话的派生 message sample（Qwen tokenizer）；原始数据仍由获取脚本提供 | 仍是样本；完整 trace 集需要官方固定 tokenizer/model 和分发渠道，且官方 hidden protocol 未确认 |
 | 全量加载 | 已用 array('I') 紧凑化；全量 RSS 0.81GB | 仍是全量内存模型，不是严格流式 |
 | 全量数据运行 | 已跑 393 traces × 3 policies × 5 capacities（node 历史）及 v0.9 page LRU 5 容量 | 尚未跑 TLRU 全量；模型未与 server 对齐 |
 | 性能 | 全量 15 配置约 177s（含加载） | 规模可接受；尚未做更细优化 |

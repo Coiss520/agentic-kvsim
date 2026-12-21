@@ -5,24 +5,25 @@ workloads. Built as an independent submission for **ModelScope AI Open 2027,
 Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 
 > 中文定位：面向 Agentic 多轮负载的 trace 处理、闭环回放与离线 KV-cache
-> 仿真器。当前 **v0.14** 已打通官方 HiSim 后端、四策略 CLI、页面级驱逐、token-ID 回放、长度合成 AgentX→agentic-trace 消息桥与消息式回放；并新增基于 hash 前缀链的 flat-agent 会话切分（主层 `n`/`s` 均纳入）、稳定重放顺序，以及可选的 recorded 固定调度下活跃请求 prompt-block pinning。2026-12-18 已在本地真实 GPU SGLang v1.0.0 上完成 LRU token-ID 对齐与闭环聊天微验证。官方固定模型/转换协议/验收网格仍未确认，不能把本地微验证当作官方验收成绩。
+> 仿真器。当前 **v0.15** 已打通官方 HiSim 后端、四策略 CLI、页面级驱逐、token-ID 回放、长度合成 AgentX→agentic-trace 消息桥与消息式回放；并新增基于 hash 前缀链的 flat-agent 会话切分（主层 `n`/`s` 均纳入）、稳定重放顺序、可选的 recorded 固定调度下活跃请求 prompt-block pinning，以及可复现的 AgentX 派生 agentic-trace 样本（按 session 前缀选取真实公开会话）。2026-12-18 已在本地真实 GPU SGLang v1.0.0 上完成 LRU token-ID 对齐与闭环聊天微验证。官方固定模型/转换协议/验收网格仍未确认，不能把本地微验证当作官方验收成绩。
 
 ## Status (2026-12-21)
 
 | Item | State |
 | --- | --- |
-| Package version | **0.14.0** |
-| Packaging | v0.14.0 wheel built and clean-venv installed; pinning schedule + frozen v0.13.0 modules/assets bundled; see `results/packaging_verification_v0.14.0.json` |
+| Package version | **0.15.0** |
+| Packaging | v0.15.0 wheel built and clean-venv installed; session filter + pinning schedule + frozen modules/assets bundled; see `results/packaging_verification_v0.15.0.json` |
 | Official track/scope verified | done; see [docs/00-official-facts.md](docs/00-official-facts.md) |
 | Event registration | **submitted 2026-12-15; track 3.2; pending review** |
 | Personal homepage | **https://github.com/Coiss520** (published and linked) |
-| Repository | local Git `main`; initial public-ready commit `98bd7ff` plus v0.13.0/v0.14.0 work; GitHub/ModelScope remote not created yet (user account action) |
+| Repository | local Git `main`; initial public-ready commit `98bd7ff` plus v0.13.0/v0.14.0/v0.15.0 work; GitHub/ModelScope remote not created yet (user account action) |
 | Project scaffold + design docs | done |
 | AgentX/Weka loader | main + subagent sessions; AIPerf-inspired hash-prefix chain split for flattened agents; n/s main requests; local-hash namespacing; stable tie order via `replay_sequence` |
 | Cache model | default `radix` matching (variable-length nodes + split) with page-granular eviction; `per_model` cache scope; `node`/`block`/`global` ablations; `lru`, `slru`, `priority`, `tlru` scoring |
 | Active request pinning | optional `--schedule recorded`: prompt blocks pinned from arrival to `arrival + api_time`; default `serialized`; admission/queueing/preemption and output-token KV are not yet modeled, so over-pinned capacities fail cleanly |
 | Replayer | closed-loop multi-turn chat client; accepts message-only agentic-trace input; optional per-turn recorded output length; live-validated against SGLang v1.0.0 with `Qwen2.5-0.5B-Instruct` (page_size 1/64) |
-| AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests and flat-agent prefix-chain sessions; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
+| AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests, flat-agent prefix-chain sessions, and `--session-prefix` selection; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
+| Derived trace sample | `data/samples/agentx_agentic_trace_sample.json`: 3 selected public AgentX sessions, 11 turns, message-only shape, Qwen2.5 generation tokenizer; sample only, full set generation documented |
 | Trace split | deterministic trace-level hash split with byte-preserving JSONL and manifest |
 | Full corpus | 393 traces downloaded, checksum verified, 314/79 split; compact in-memory load ~0.8GB |
 | Full-corpus simulation | v0.9 page-granular radix per-model LRU over 5 capacities; custom SLRU/TLRU are withheld pending policy calibration |
@@ -31,7 +32,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | HiSim alignment pilot | 16 AgentX requests, LRU, page_size 1/64, 0.0000pp error at default and 8192-token capacity (serialized) |
 | Real-server micro-validation | 2026-12-18: SGLang v1.0.0 GPU image + local Qwen2.5-0.5B; 16-request token-ID LRU 0.0000pp at page_size=1/64, including 8,192-token and 65,536-token real-server controls; live chat replay returned cached tokens. See [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md) |
 | Policy calibration | official 4×3 grid complete on v1.0.0; page-granular custom LRU/TLRU/priority close, custom SLRU still off; official version pin still required |
-| Tests | 60 passing |
+| Tests | 61 passing |
 | AgentX sample run | 6 traces, 658 requests, 30 explicit session groups -> 74 sessionized conversations, 60.8M prompt tokens (smoke only) |
 | Real SGLang alignment | local micro-validation passed; official fixed model, hidden protocol, and full policy grid still pending |
 | Local compute | WSL2 Ubuntu + RTX 5060 8GB (sm_120); official HiSim CPU image and SGLang v1.0.0 GPU image working; 8GB is still insufficient for full AgentX 256K |
@@ -243,6 +244,11 @@ python -m agentic_kvsim.cli export-agentic-trace `
   --output results/runs/agentx_agentic_trace.json `
   --max-conversations 2 --max-turns 4
 ```
+
+`--session-prefix <id>` (repeatable) restricts conversion to detected sessions
+whose id starts with a prefix; this is how the three-session example under
+`data/samples/` was selected. See
+[data/samples/README.md](data/samples/README.md) for provenance/limits.
 
 The conversion follows the length-synthetic design in [public SGLang PR
 #38812](https://github.com/sgl-project/sglang/pull/38812) (Apache-2.0): filler text
@@ -603,6 +609,7 @@ experiments/
   configs/
 data/
   fixtures/      small synthetic inputs
+  samples/       derived AgentX agentic-trace samples + provenance
 results/         tracked aggregate smoke results
 docs/            official facts, plan, experiment log, HiSim runbook/backend
 docker/          official HiSim derived image

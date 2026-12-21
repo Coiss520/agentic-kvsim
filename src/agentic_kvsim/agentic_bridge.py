@@ -240,6 +240,7 @@ def build_agentic_trace(
     context_reset_ratio: float = DEFAULT_CONTEXT_RESET_RATIO,
     seed: int = DEFAULT_SEED,
     source: str = DEFAULT_SOURCE,
+    session_prefixes: Sequence[str] | None = None,
 ) -> tuple[dict[str, Any], TraceStats]:
     """Build an SGLang-compatible agentic-trace document plus aggregate stats."""
 
@@ -273,6 +274,10 @@ def build_agentic_trace(
                 ordered = sorted(entries, key=lambda entry: (entry[0], entry[1]))
                 chains = [(base_session_id, ordered)]
             for session_id, chain_entries in chains:
+                if session_prefixes and not any(
+                    session_id.startswith(prefix) for prefix in session_prefixes
+                ):
+                    continue
                 requests = [entry[2] for entry in chain_entries]
                 for segment in _plan_stream(
                     requests,
@@ -343,6 +348,7 @@ def build_agentic_trace(
             "min_delta_tokens": min_delta_tokens,
             "context_reset_ratio": context_reset_ratio,
             "seed": seed,
+            "session_prefixes": list(session_prefixes or []),
             "statistics": stats.__dict__,
         },
         "conversations": conversations,

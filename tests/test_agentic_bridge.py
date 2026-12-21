@@ -174,6 +174,34 @@ def test_message_bridge_splits_flat_agents_and_keeps_main_n_turns() -> None:
     ] == ["flat-bridge", "flat-bridge::fa:000"]
     assert document["metadata"]["main_agent_request_types"] == ["n", "s"]
 
+    filtered, filtered_stats = build_agentic_trace(
+        [record],
+        tokenizer,
+        session_prefixes=("flat-bridge::fa:000",),
+    )
+    assert filtered_stats.num_conversations == 1
+    assert filtered_stats.num_turns == 2
+    assert filtered["conversations"][0][0]["session_id"] == "flat-bridge::fa:000"
+    assert filtered["metadata"]["session_prefixes"] == ["flat-bridge::fa:000"]
+
+
+def test_committed_agentx_message_sample_is_loadable() -> None:
+    path = ROOT / "data" / "samples" / "agentx_agentic_trace_sample.json"
+    trace = load_trace(path, require_cache_keys=False)
+    assert len(trace.conversations) == 3
+    assert len(list(trace.iter_turns())) == 11
+    assert {conv[0].session_id for conv in trace.conversations} == {
+        "002001296e8a8c38ad9d7cc436d691afc602::fa:000",
+        "03e110ac6921c2fe9ac7772a9654314a2beb::fa:001",
+        "0196085d85d2075a50b74cd8795ffbdcea9a::fa:003",
+    }
+    assert trace.metadata["session_prefixes"] == [
+        "002001296e8a8c38ad9d7cc436d691afc602::fa:000",
+        "03e110ac6921c2fe9ac7772a9654314a2beb::fa:001",
+        "0196085d85d2075a50b74cd8795ffbdcea9a::fa:003",
+    ]
+    assert all(turn.messages for turn in trace.iter_turns())
+
 
 def test_generated_message_trace_is_loadable_by_the_live_replayer() -> None:
     tokenizer = FakeTokenizer()
