@@ -575,6 +575,8 @@ per-model 的解释。
 - 打包：v0.14.0 wheel 在全新 venv 安装成功，安装后的
   `simulate/sweep --schedule`、pinning smoke 与 HiSim dry-run 均通过，
   证据 `results/packaging_verification_v0.14.0.json`。
+- 提交 `97841ff` 的本地 clone 在不含 `data/raw` 的环境中运行 60 项测试
+  全部通过，证据 `results/clean_checkout_test_v0.14.0.json`。
 - 仍未建模：容量不足时的排队/抢占、动态闭环重排、output-token KV、完整
   请求锁语义和 AIPerf parent/join DAG。recorded 是近似而非官方调度器。
 

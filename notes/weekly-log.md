@@ -26,6 +26,8 @@
 - **v0.14.0 打包验证**：wheel 在全新 venv 安装成功，安装后 schedule
   smoke 64→128 tokens、CLI 与 Hisim dry-run 通过，证据
   `results/packaging_verification_v0.14.0.json`。
+- 本地提交 `97841ff` 的 clone 在无 `data/raw` 环境中 60 项测试通过，
+  证据 `results/clean_checkout_test_v0.14.0.json`。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

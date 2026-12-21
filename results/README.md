@@ -42,6 +42,7 @@ by a tracked command, and explicitly labeled smoke/uncalibrated or final.
 | `clean_checkout_test_v0.13.0.json` | Local git clone of v0.13.0 commit `d865a2d` without `data/raw` | 56 tests passed from the clean checkout; verifies new fixture/module are committed |
 | `pinning_probe.json` | v0.14 recorded-schedule active-request pinning probe | micro trace changes hit 64→128 tokens; real sample at 2048 blocks raises with all leaves pinned, at 8192 blocks matches serialized hit rate; 60 tests |
 | `packaging_verification_v0.14.0.json` | v0.14.0 wheel, clean-venv install, schedule/pinning CLI checks | installed pinning smoke 64→128 hit tokens; simulate/sweep --schedule and Hisim dry-run passed |
+| `clean_checkout_test_v0.14.0.json` | Local git clone of v0.14.0 commit `97841ff` without `data/raw` | 60 tests passed from the clean checkout; verifies new pinning tests/code are committed |
 | `real_server_agentx_8192_lru.json` | Real SGLang v1.0.0 GPU server (Qwen2.5-0.5B, page64, 65,536-token capacity), 16-request Autobench token workload | 16/16 success; 45,696/67,840 = 0.6735849056603773; matches CPU HiSim |
 | `real_server_agentx_8192_lru_p1.json` | Same real-server token workload at page_size=1 | 0.6735849056603773 |
 | `real_server_agentx_8192_lru_p64_cap8192.json` | Same real-server token workload at page64, 8,192-token capacity | 0.6735849056603773; eviction forced (working set 22,144 tokens) |
