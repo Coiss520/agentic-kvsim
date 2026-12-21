@@ -95,6 +95,10 @@
   不伪造权重；数据集页只有默认 README，需上传 zip/JSONL 类数据文件和
   dataset README。已生成 `agentx_weka_6trace_agentic_trace_qwen.zip`
   （27,068,221 bytes；内含 41MB canonical JSON，解压 SHA 校验通过）。
+- **数据集上传**：用户已上传 zip 与 README；README 为 4.77KB，疑似误传
+  模型项目卡而非数据集卡，页面提示缺失 YAML license/task。已给专门的
+  dataset card 增加 YAML front matter，需在魔搭页替换；模型页仍因缺权重
+  保持“预发布”。
 - 生成 8 页答辩 deck（`submissions/presentation/`，PPTX + PDF，embedded
   speaker notes）；已用 LibreOffice 逐页渲染检查布局。
 - 新增 `HANDOFF.md`：整理用户侧的 mentor 确认、报名审核、公开仓库创建、

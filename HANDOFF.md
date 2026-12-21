@@ -14,7 +14,7 @@ final cross-link updates still need to be pushed by the account owner.
 | Local Git | branch `main`; `origin` configured; final cross-link commit to be pushed |
 | Remote | [GitHub](https://github.com/Coiss520/agentic-kvsim) · [ModelScope model](https://modelscope.cn/models/Coiss520/agentic-kvsim) · [ModelScope dataset](https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace) |
 | Registration | submitted 2026-12-15; signup page confirmed; awaiting review |
-| ModelScope status | project and dataset pages created; model page is "预发布" because it has no model weights; dataset page needs the zipped release + README upload |
+| ModelScope status | project/dataset pages created; project README uploaded; model page is "预发布" because it has no model weights; dataset zip uploaded, but its README currently appears to be the project card (4.77KB) instead of the dataset card — replace to clear the YAML metadata warning |
 | Official SGLang target | unconfirmed (v1.0.0 image used for calibration; PR #38423 is open/unmerged) |
 | Official fixed model/tokenizer/protocol | unconfirmed |
 | Local calibration | four-policy × three-capacity grid: mean **0.012319pp**, worst **0.081126pp**, pass + excellent |
@@ -101,11 +101,14 @@ git status
 git push
 ```
 
-The dataset page currently contains only its default README.  Upload
+The dataset page now contains the zipped release.  Replace its README with
+`submissions/modelscope/dataset-repo/README.md`; the currently uploaded README
+is 4.77KB, which matches the project card rather than the dataset card.  The
+dataset card starts with YAML front matter (`license`, `tasks`) and is 3.5KB.
+The upload package is
 `results/runs/modelscope_upload/agentx_weka_6trace_agentic_trace_qwen.zip`
-(27,068,221 bytes; contains the canonical 41MB JSON) and
-`submissions/modelscope/dataset-repo/README.md` at the dataset repository root.
-ModelScope's dataset validation expects data files such as `.jsonl`/`.zip`;
+(27,068,221 bytes; contains the canonical 41MB JSON).  ModelScope's dataset
+validation expects data files such as `.jsonl`/`.zip`;
 use the zip package rather than the raw `.json`.
 
 The model page remains "预发布" because a model repository normally requires

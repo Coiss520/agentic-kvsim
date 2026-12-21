@@ -722,6 +722,11 @@ per-model 的解释。
   `results/runs/modelscope_upload/agentx_weka_6trace_agentic_trace_qwen.zip`
   （27,068,221 bytes，内含 canonical JSON）和数据集 README。已准备 zip
   并校验解压后 JSON SHA-256 与 release 一致。
+- 用户已将数据集 zip（27.07MB）上传；数据集页的 README 为 4.77KB，大小与
+  模型项目卡一致，怀疑误传了 `model-repo/README.md`，导致“README yaml 缺失
+  license/task”提示。已给正确的 `dataset-repo/README.md` 增加 YAML
+  front matter（license + tasks），需在数据集页替换。模型页仍为“预发布”
+  （缺模型权重/结构），不是 README 问题。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

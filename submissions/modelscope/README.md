@@ -26,6 +26,10 @@ file extensions such as `.jsonl`/`.zip`.  Raw AgentX/Weka data, registration
 materials, local model caches, and run outputs are not part of either public
 repository.
 
+Do not upload the project card (`model-repo/README.md`) as the dataset README.
+Use `dataset-repo/README.md`, which starts with YAML front matter declaring
+`license` and `tasks` for the ModelScope dataset metadata validator.
+
 The model page is currently marked "预发布" by ModelScope because a model
 repository normally requires model weights/structure files; this project is a
 tool repository and does not publish weights.  Do not upload placeholder

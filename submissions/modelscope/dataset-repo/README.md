@@ -1,3 +1,9 @@
+---
+license: Apache License 2.0
+tasks:
+  - text-generation
+---
+
 # AgentX/Weka six-trace derived agentic message trace
 
 Derived message-format agentic trace set for **ModelScope AI Open 2027,
