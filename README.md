@@ -675,6 +675,7 @@ notes/           mentor questions and weekly log
 
 - [Project abstract](submissions/project-abstract.md)
 - [Results and failure analysis](submissions/results.md)
+- [Reproduction guide](submissions/reproduction.md)
 - [Trace format and conversion spec](submissions/trace-format.md)
 - [Local four-policy error grid](submissions/error-grid.md) / [CSV](submissions/error-grid.csv)
 - [Submission index](submissions/README.md)

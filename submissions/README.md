@@ -10,6 +10,8 @@ Working draft available now:
   results, and limitations.
 - [results.md](results.md) — detailed working results, error analysis, failure
   cases, and known limits.
+- [reproduction.md](reproduction.md) — exact environment, data, official
+  simulator, local real-server grid, and error-grid commands (working draft).
 - [trace-format.md](trace-format.md) — formats, conversion rules, licenses,
   known limitations (v0.16.0 working draft; pending official protocol/model).
 - [error-grid.md](error-grid.md) — local four-policy × three-capacity result,
@@ -27,7 +29,7 @@ Planned contents:
 3. `trace-format.md` — extended trace schema, compatibility notes, text/token
    bridge, license/redaction statement (working draft available);
 4. `reproduction.md` — exact commands from a clean environment, commit,
-   SGLang version, model/tokenizer, hardware;
+   SGLang version, model/tokenizer, hardware (working draft available);
 5. `results.md` — final metrics, error analysis, failure cases, known limits
    (working draft available);
 6. `demo.md` — 5-minute walkthrough script + screenshot/GIF links;
