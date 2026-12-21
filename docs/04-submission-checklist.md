@@ -1,16 +1,16 @@
 # 提交清单（官方要求 → 本项目对应物）
 
-以官方专题页和开题后的 Mentor 公告为准。当前项目为 **v0.15**：已有官方
-HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资产、token-ID 回放器、AgentX→agentic-trace 消息桥与消息式回放/逐轮输出长度能力，flat-agent 前缀链会话切分与主层 `n`/`s` 纳入，可选的 recorded 固定调度 active-request prompt-block pinning，以及按 session 选取的派生 AgentX agentic-trace 样本，61 个测试；2026-12-18 已完成本地真实 GPU SGLang v1.0.0 的 LRU token-ID 与聊天回放微验证（见 [docs/13-real-server-calibration.md](13-real-server-calibration.md)），但官方固定模型/版本/转换协议、完整正式 trace 集、公开 GitHub/魔搭仓库和最终四策略误差表仍未完成；下面的未勾选项以最终验收为准。
+以官方专题页和开题后的 Mentor 公告为准。当前项目为 **v0.16**：已有官方
+HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资产、token-ID 回放器、AgentX→agentic-trace 消息桥与消息式回放/逐轮输出长度能力，flat-agent 前缀链会话切分与主层 `n`/`s` 纳入，可选的 recorded 固定调度 active-request prompt-block pinning，按 session 选取的派生 AgentX agentic-trace 样本，以及 error-grid 合格/优秀判定工具，65 个测试；2026-12-18 已完成本地真实 GPU SGLang v1.0.0 的 LRU token-ID 与聊天回放微验证（见 [docs/13-real-server-calibration.md](13-real-server-calibration.md)），但官方固定模型/版本/转换协议、完整正式 trace 集、公开 GitHub/魔搭仓库和最终四策略误差表仍未完成；下面的未勾选项以最终验收为准。
 
 ## A. 最终仓库（Track 3.2）
 
-- [ ] 独立仓库，可 `pip install`（本地 Git + v0.15.0 wheel/clean-venv 已验证；远端待建）
+- [ ] 独立仓库，可 `pip install`（本地 Git + v0.16.0 wheel/clean-venv 已验证；远端待建）
 - [ ] trace 集（扩展部分可再分发）与获取脚本（已提交 3-session 派生 sample；完整集待官方 tokenizer/发布渠道）
 - [ ] trace 格式说明（已新增 `submissions/trace-format.md` 工作稿；待官方协议/模型确认后定稿）
 - [ ] 回放器：闭环、session 依赖、工具等待、记录的 assistant 回复
 - [ ] 离线 CPU 仿真器：`lru`、`slru`、`tlru`、`priority`
-- [ ] 四个策略 × 若干容量的误差表（平均绝对误差、单组合误差）
+- [ ] 四个策略 × 若干容量的误差表（error-grid 工具与判定已就绪；仍待四策略真实 server 数据）
 - [ ] 单元测试 + 集成测试 + CI
 - [ ] 误差分析：误差来源、失败案例、已验证边界
 - [ ] README：安装、快速开始、复现命令、已知限制

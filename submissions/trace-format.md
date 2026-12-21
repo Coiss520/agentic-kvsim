@@ -1,4 +1,4 @@
-# Trace format and conversion spec (working draft, v0.15.0)
+# Trace format and conversion spec (working draft, v0.16.0)
 
 Status: **working draft**, 2026-12-21.  This document defines the trace shapes
 implemented by this repository.  The official hidden protocol, fixed

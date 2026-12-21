@@ -23,6 +23,13 @@ from .autobench import (
     DEFAULT_VOCAB_SIZE,
 )
 from .cache import CacheConfig
+from .error_grid import (
+    ErrorGridError,
+    compute_error_grid,
+    read_error_grid_csv,
+    write_error_grid_csv,
+    write_error_grid_json,
+)
 from .hisim import (
     HisimBackendError,
     HisimRunConfig,
@@ -319,6 +326,26 @@ def build_parser() -> argparse.ArgumentParser:
     split.add_argument("--holdout-fraction", type=float, default=0.2)
     split.add_argument("--seed", default="0")
 
+    error_grid = sub.add_parser(
+        "error-grid",
+        help="compute simulation-vs-real hit-rate errors and pass gates",
+    )
+    error_grid.add_argument(
+        "--input",
+        required=True,
+        help=(
+            "CSV with policy, capacity_tokens, simulated_hit_rate, "
+            "real_hit_rate and optional capacity_blocks/page_size/sources/note"
+        ),
+    )
+    error_grid.add_argument("--output-csv", default=None)
+    error_grid.add_argument("--output-json", default=None)
+    error_grid.add_argument("--require-policies", nargs="+", default=None)
+    error_grid.add_argument(
+        "--require-capacities-tokens", nargs="+", type=int, default=None
+    )
+    error_grid.add_argument("--require-complete", action="store_true")
+
     conv = sub.add_parser("convert", help="load a trace and write the extended JSON form")
     conv.add_argument("--input", required=True)
     conv.add_argument("--output", required=True)
@@ -485,6 +512,42 @@ def main(argv: list[str] | None = None) -> int:
             f"prompt_tokens={stats.total_prompt_tokens} "
             f"output_tokens={stats.total_output_tokens} "
             f"max_prompt_tokens={stats.max_prompt_tokens}"
+        )
+        return 0
+
+    if args.command == "error-grid":
+        if args.require_complete and (
+            args.require_policies is None
+            or args.require_capacities_tokens is None
+        ):
+            parser.error(
+                "--require-complete needs both --require-policies and "
+                "--require-capacities-tokens"
+            )
+        try:
+            rows = read_error_grid_csv(args.input)
+            summary = compute_error_grid(
+                rows,
+                required_policies=args.require_policies,
+                required_capacities_tokens=args.require_capacities_tokens,
+            )
+            if args.require_complete and summary["grid_complete"] is False:
+                missing = summary["missing_combinations"]
+                raise ErrorGridError(
+                    f"error grid is incomplete; missing {len(missing)} "
+                    f"policy/capacity combinations"
+                )
+        except ErrorGridError as exc:
+            parser.error(str(exc))
+        if args.output_csv:
+            write_error_grid_csv(summary["rows"], args.output_csv)
+        if args.output_json:
+            write_error_grid_json(summary, args.output_json)
+        print(
+            f"n_combos={summary['n_combos']} "
+            f"mean_abs_error_pp={summary['mean_abs_error_pp']:.6f} "
+            f"max_abs_error_pp={summary['max_abs_error_pp']:.6f} "
+            f"pass={summary['pass']} excellent={summary['excellent']}"
         )
         return 0
 

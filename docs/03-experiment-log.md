@@ -1,13 +1,13 @@
-# 实验记录（v0.15.0）
+# 实验记录（v0.16.0）
 
-记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18；flat-agent 会话切分、recorded pinning 与派生 trace 样本更新于 2026-12-21（Asia/Shanghai）；当前 v0.15.0
+记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18；flat-agent 会话切分、recorded pinning、派生 trace 样本与 error-grid 工具更新于 2026-12-21（Asia/Shanghai）；当前 v0.16.0
 
 ## 环境
 
 - Windows + CPython 3.13.9
-- 代码：`agentic-kvsim 0.15.0`（当前工作区）
+- 代码：`agentic-kvsim 0.16.0`（当前工作区）
 - v0 运行时只依赖 Python 标准库
-- 测试依赖：`pytest`（61 项）
+- 测试依赖：`pytest`（65 项）
 - 真实 SGLang server：**已完成本地微验证（2026-12-18）**：SGLang v1.0.0
   GPU 镜像 + Qwen2.5-0.5B，LRU token-ID 与聊天回放；官方固定模型、
   长上下文和四策略真实 server 网格仍未对齐，见
@@ -613,6 +613,27 @@ per-model 的解释。
   全部通过，证据 `results/clean_checkout_test_v0.15.0.json`。 
 - 仍未完成：用官方固定 tokenizer 生成完整 trace 集、原始数据发布策略、
   message trace 与官方 v1.0.0 Simulator 的直接对接。
+
+### v0.16：官方误差线与合格/优秀判定工具（2026-12-21）
+
+- 新增 `error_grid.py` 和 CLI `error-grid`：
+  - 输入 CSV 字段：`policy`, `capacity_tokens`, `simulated_hit_rate`,
+    `real_hit_rate`；可选容量块、页大小、来源和备注；
+  - 命中率以 [0,1] 分数计，误差以百分点 pp 输出：
+    `signed_error_pp=(sim-real)*100`；
+  - 计算逐组合绝对误差、均值、最大组合、按策略/容量聚合；
+  - `pass`：平均绝对误差 ≤2pp 且最大组合 ≤5pp；
+    `excellent`：pass 且平均绝对误差 ≤1pp；
+  - 通过 `--require-policies`/`--require-capacities-tokens` 检查完整性；
+    `--require-complete` 在缺失组合时报错；
+  - 输出 CSV（逐行误差）与 JSON（总体/分组汇总）。
+- 新增 4 个测试覆盖阈值、缺失、重复/非法输入及 CLI/CSV 往返；当前
+  **65 passed**，版本 **0.16.0**。
+- 打包：v0.16.0 wheel 在全新 venv 安装成功，安装后的 `error-grid` 测试
+  输出 pass=True/excellent=True，sample 装载与 HiSim dry-run 通过，证据
+  `results/packaging_verification_v0.16.0.json`。
+- 尚未生成真实 server 的最终四策略×容量误差表：当前仍缺官方模型/协议和
+  四策略真实 server 运行数据；工具不把不完整 grid 判为通过。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

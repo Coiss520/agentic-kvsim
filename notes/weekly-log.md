@@ -50,6 +50,14 @@
   `results/packaging_verification_v0.15.0.json`。
 - 本地提交 `e24da22` 的 clone 在无 `data/raw` 环境中 61 项测试通过，
   证据 `results/clean_checkout_test_v0.15.0.json`。
+- **v0.16 error-grid 工具**：新增 `error-grid` CLI，读取
+  policy/capacity/simulated_hit_rate/real_hit_rate CSV，输出逐组合 pp 误差、
+  平均/最大误差、按策略/容量聚合以及 pass（均值≤2pp、最大≤5pp）/
+  excellent（均值≤1pp）判定；支持 required-completeness 检查。新增 4 测试，
+  当前 **65 passed**，版本 **0.16.0**。真实四策略 server 网格仍需官方数据。
+- **v0.16.0 打包验证**：wheel 在全新 venv 安装成功，安装后的 error-grid
+  smoke、sample 装载与 Hisim dry-run 通过，证据
+  `results/packaging_verification_v0.16.0.json`。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

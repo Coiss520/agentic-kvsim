@@ -6,6 +6,13 @@ SGLang server.
 """
 
 from .cache import CacheConfig, PrefixCache
+from .error_grid import (
+    ErrorGridError,
+    compute_error_grid,
+    read_error_grid_csv,
+    write_error_grid_csv,
+    write_error_grid_json,
+)
 from .radix_cache import RadixPrefixCache
 from .replay import ReplayConfig, replay_trace
 from .split import split_weka_jsonl
@@ -34,7 +41,7 @@ from .token_replay import TokenReplayConfig, replay_autobench
 from .trace import Turn, Trace, load_trace, load_weka_jsonl
 from .agentic_bridge import build_agentic_trace, iter_weka_records, load_tokenizer
 
-__version__ = "0.15.0"
+__version__ = "0.16.0"
 
 __all__ = [
     "CacheConfig",
@@ -53,6 +60,11 @@ __all__ = [
     "build_agentic_trace",
     "iter_weka_records",
     "load_tokenizer",
+    "ErrorGridError",
+    "compute_error_grid",
+    "read_error_grid_csv",
+    "write_error_grid_csv",
+    "write_error_grid_json",
     "split_weka_jsonl",
     "AutobenchRequest",
     "build_block_token_map",

@@ -1,0 +1,55 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.16.0",
+  "verified_on": "2026-12-21",
+  "python": "3.13.9",
+  "build": {
+    "command": "python -m pip wheel . --no-deps --no-build-isolation -w results/runs/pkg_v0.16/dists",
+    "wheel": "agentic_kvsim-0.16.0-py3-none-any.whl",
+    "bytes": 73372,
+    "sha256": "639496f3fa7d3cb1c0dea8eae0ad357c1d7255f2a90785e2d666f05af09616f5",
+    "members": 24
+  },
+  "wheel_checks": {
+    "agentic_kvsim/error_grid.py": true,
+    "agentic_kvsim/agentic_bridge.py": true,
+    "agentic_kvsim/sessionize.py": true,
+    "agentic_kvsim/hisim_assets/HiSim.Dockerfile": true,
+    "agentic_kvsim/hisim_assets/docker_hisim_autobench.sh": true,
+    "clean_venv_install": "python -m pip install --no-deps <wheel> succeeded",
+    "installed_version": "0.16.0",
+    "entry_point": "agentic-kvsim"
+  },
+  "checks": [
+    {
+      "command": "agentic-kvsim error-grid --help",
+      "status": 0,
+      "observed": "--require-complete option is present"
+    },
+    {
+      "command": "agentic-kvsim error-grid --input <4-policy CSV> --output-csv ... --output-json ... --require-policies lru slru tlru priority --require-capacities-tokens 1024",
+      "status": 0,
+      "observed": "n_combos=4 mean_abs_error_pp=0.750000 max_abs_error_pp=1.000000 pass=True excellent=True"
+    },
+    {
+      "command": "agentic-kvsim build-hisim-image --dry-run --output results/runs/pkg_v0.16/build_image_dry.json",
+      "status": 0,
+      "observed": "image=agentic-kvsim-hisim:v1.0.0; workdir resolved; dry_run=True"
+    },
+    {
+      "command": "clean-venv python: load data/samples/agentx_agentic_trace_sample.json",
+      "status": 0,
+      "observed": "conversations=3, turns=11"
+    }
+  ],
+  "host_suite": {
+    "command": "python -m pytest -q",
+    "status": 0,
+    "passed": 65
+  },
+  "notes": [
+    "Error-grid test values are synthetic; they validate the calculator and gates, not official acceptance data.",
+    "The clean venv did not install optional transformers.",
+    "Temporary packaging workdir results/runs/pkg_v0.16 is ignored by git."
+  ]
+}

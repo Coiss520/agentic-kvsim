@@ -7,7 +7,9 @@ known.
 Working draft available now:
 
 - [trace-format.md](trace-format.md) — formats, conversion rules, licenses,
-  known limitations (v0.15.0 working draft; pending official protocol/model).
+  known limitations (v0.16.0 working draft; pending official protocol/model).
+- `error-grid` CLI and `error-grid.md`-style results can be generated with
+  `python -m agentic_kvsim.cli error-grid` once real-server grid data exists.
 
 Planned contents:
 
