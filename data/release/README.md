@@ -38,7 +38,8 @@ from the upstream Apache-2.0 dataset.
   model/tokenizer is still unconfirmed; regenerate with the official tokenizer
   before treating token counts as official calibration data.
 
-Regenerate with:
+Regenerate with (run from your repository root; `<REPO_ROOT>` below is your
+checkout path):
 
 ```powershell
 python -m agentic_kvsim.cli export-agentic-trace `
@@ -55,7 +56,7 @@ recorded target lengths.  Validate the official loader with:
 
 ```powershell
 docker run --rm --entrypoint python3 `
-  -v X:\harness\modelscope-ai-open-2027:/workspace -w /workspace `
+  -v <REPO_ROOT>:/workspace -w /workspace `
   lmsysorg/sglang:v1.0.0-cu130-runtime `
   /workspace/scripts/validate_official_agentic_trace.py `
   --sample data/release/agentx_weka_6trace_agentic_trace_qwen.json `

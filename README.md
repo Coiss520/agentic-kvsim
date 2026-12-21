@@ -137,6 +137,13 @@ python scripts/run_demo.py
 message sample load, and the local 12-combination error-grid gate; it needs no
 Docker, GPU, raw data, or tokenizer.
 
+Check that no private/raw/registration paths or obvious secrets are tracked in
+the public repository (also run by CI):
+
+```powershell
+python scripts/audit_public_release.py
+```
+
 Add `bridge` (`.[dev,data,bridge]`) to use `export-agentic-trace` with a
 HuggingFace tokenizer.
 
@@ -676,7 +683,7 @@ results/         tracked aggregate smoke results
 docs/            official facts, plan, experiment log, HiSim runbook/backend
 submissions/     final submission materials and working specs
 docker/          official HiSim derived image
-scripts/         data fetch, split, minimal demo, HiSim smoke/loader validation
+scripts/         data fetch, split, minimal demo, HiSim/loader validation, release audit
 notes/           mentor questions and weekly log
 ```
 

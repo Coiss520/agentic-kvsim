@@ -681,6 +681,10 @@ per-model 的解释。
 - 新增 `scripts/run_demo.py` 一键最小 demo（fixture simulation、message
   sample、error-grid recheck；无需 Docker/GPU/tokenizer），实际运行输出
   pass=True/excellent=True；已写入 README/demo/reproduction。
+- 公共发布审计：新增 `scripts/audit_public_release.py` 并接入 CI，检查
+  tracked 路径与敏感模式；163 个 tracked files 未发现 registration/raw/
+  cache/runs/private-key/个人绝对路径等问题。清理 reproduction/release
+  README 中硬编码的本地 workspace 路径，改为占位符。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

@@ -78,6 +78,9 @@
   requests/hit_tokens=128）、message sample（3 conv/11 turns）、error-grid
   recheck（pass/excellent）；无需 Docker/GPU/tokenizer。README/demo/
   reproduction 与 checklist 已更新；GitHub Actions 测试工作流新增最小 demo 步骤。
+- 公共发布审计：新增 `scripts/audit_public_release.py` 并接入 CI；当前
+  tracked 文件审计通过（无 registration/raw/cache/runs/个人绝对路径/
+  secret pattern）；修复 reproduction 与 release README 的本地路径硬编码。
 - **官方 AgenticTraceDataset 加载验证**：在 SGLang v1.0.0 镜像内实际
   运行官方 loader，加载提交的 message sample 得到 3 rows / 11 turns
   （9/1/1），默认 output_len=220，附带 session/timing/output_tokens 字段

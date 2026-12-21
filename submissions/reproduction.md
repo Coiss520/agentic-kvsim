@@ -21,10 +21,15 @@ The local model is only a test fixture.  The official fixed model/tokenizer,
 SGLang commit, and acceptance grid must be supplied/confirmed by the
 organizers.
 
+In the commands below, `<REPO_ROOT>` is the path to your checkout of this
+repository and `<LOCAL_MODEL_DIR>` is your local `Qwen2.5-0.5B-Instruct`
+snapshot.  Replace the placeholders with your actual paths; no personal path
+is required in the repository.
+
 ## 1. Install and run tests
 
 ```powershell
-Set-Location X:\harness\modelscope-ai-open-2027
+Set-Location <REPO_ROOT>
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
@@ -98,7 +103,7 @@ Verify that the actual SGLang v1.0.0 loader accepts the sample:
 
 ```powershell
 docker run --rm --entrypoint python3 `
-  -v X:\harness\modelscope-ai-open-2027:/workspace -w /workspace `
+  -v <REPO_ROOT>:/workspace -w /workspace `
   lmsysorg/sglang:v1.0.0-cu130-runtime `
   /workspace/scripts/validate_official_agentic_trace.py `
   --sample data/samples/agentx_agentic_trace_sample.json `
@@ -115,7 +120,7 @@ The full public-six-trace derived release is committed at
 
 ```powershell
 docker run --rm --entrypoint python3 `
-  -v X:\harness\modelscope-ai-open-2027:/workspace -w /workspace `
+  -v <REPO_ROOT>:/workspace -w /workspace `
   lmsysorg/sglang:v1.0.0-cu130-runtime `
   /workspace/scripts/validate_official_agentic_trace.py `
   --sample data/release/agentx_weka_6trace_agentic_trace_qwen.json `
@@ -182,7 +187,7 @@ Example for LRU at capacity 65,536:
 ```powershell
 docker run -d --name agentic-kvsim-grid --gpus all --shm-size 4g `
   -p 30000:30000 -e SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 `
-  -v X:\harness\modelscope-ai-open-2027\data\cache\models\Qwen2.5-0.5B-Instruct:/model `
+  -v <LOCAL_MODEL_DIR>:/model `
   lmsysorg/sglang:v1.0.0-cu130-runtime `
   python3 -m sglang.launch_server --model-path /model --host 0.0.0.0 --port 30000 `
   --context-length 40960 --max-total-tokens 65536 --page-size 64 `
