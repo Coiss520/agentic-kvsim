@@ -579,6 +579,13 @@ per-model 的解释。
   全部通过，证据 `results/clean_checkout_test_v0.14.0.json`。
 - 仍未建模：容量不足时的排队/抢占、动态闭环重排、output-token KV、完整
   请求锁语义和 AIPerf parent/join DAG。recorded 是近似而非官方调度器。
+- 2026-12-21 官方 HiSim 适配边界补充（源码检查 v1.0.0）：simulator 的
+  `bench_serving.py` 强制 `--backend sglang` 并使用 Autobench token-ID
+  路径；`agentic_trace.py` 的 message 数据需要 chat backend。因此直接用
+  stock v1.0.0 Simulator 仿真 message 型 agentic-trace 仍需要上游扩展；
+  我们当前官方后端继续使用 Autobench conversion。证据
+  `results/hisim_v1.0.0_agentic_trace_support.json`（注意是源码检查，
+  检查时 Docker daemon 未运行）。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

@@ -242,3 +242,32 @@ closed-loop scheduler: admission/queueing/preemption, output-token KV, and the
 official SGLang process configuration are still missing.  The official HiSim
 backend remains the preferred path for four-policy accuracy until the exact
 operating point and admission policy are confirmed.
+
+## 9. Stock v1.0.0 Simulator vs agentic-trace (2026-12-21)
+
+Source inspection of SGLang v1.0.0 clarifies an important scope boundary:
+
+- [`python/sglang/benchmark/datasets/agentic_trace.py`](https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/datasets/agentic_trace.py)
+  loads message deltas, uses the server's real assistant reply for the next
+  turn, ignores per-turn `prompt_tokens`, has a fixed/default output length, and
+  says to use with `--backend sglang-oai-chat`.
+- [`benchmark/simulator/bench_serving.py`](https://github.com/sgl-project/sglang/blob/v1.0.0/benchmark/simulator/bench_serving.py)
+  requires `--backend sglang`, registers `autobench`, and wraps
+  `sglang.benchmark.serving`.  The simulator README's documented datasets are
+  Autobench, random, and ShareGPT; it needs a tokenizer/model directory.
+- Therefore the stock v1.0.0 CPU Simulator serving adapter is a token-ID path,
+  while message-based AgenticTraceDataset requires a chat backend.  Directly
+  simulating a bench_serving `agentic-trace` file with this adapter is not the
+  documented path; it requires either an upstream HiSim extension or a
+  message-to-token-ID bridge with the same tokenizer and assistant history.
+- Our official backend deliberately uses the supported Autobench token-ID path
+  and is the four-policy accuracy path.  Our optional length-synthetic message
+  bridge is for bench_serving compatibility and live replay; it is not yet a
+  direct input to the stock official Simulator.
+
+This is recorded as [results/hisim_v1.0.0_agentic_trace_support.json](../results/hisim_v1.0.0_agentic_trace_support.json).
+It was source inspection rather than a fresh runtime probe because the Docker
+daemon was not running at check time.  We need Mentor confirmation on whether
+the final evaluation requires direct message-based simulation (and if so,
+whether an upstream simulator extension is expected) or accepts the token-ID
+calibration path used here.

@@ -162,3 +162,15 @@ official simulator to measure both, but we still need the mentor to identify
 which one the hidden acceptance uses.  See
 [docs/10-agentx-replay-and-hisim.md](10-agentx-replay-and-hisim.md) and
 `notes/mentor-questions.md`.
+
+### v1.0.0 simulator adapter scope (2026-12-21)
+
+The v1.0.0 `benchmark/simulator/bench_serving.py` adapter requires
+`--backend sglang` and registers the token-ID Autobench dataset.  The
+`AgenticTraceDataset` (`python/sglang/benchmark/datasets/agentic_trace.py`)
+expects message deltas and documents `--backend sglang-oai-chat`.  Our runbook
+therefore uses Autobench token-ID workloads for the official engine; direct
+chat agentic-trace simulation needs an upstream HiSim extension or an equivalent
+tokenizer/history bridge, which remains an open task.  Source inspection details
+are in [docs/10-agentx-replay-and-hisim.md](10-agentx-replay-and-hisim.md)
+(section 9).

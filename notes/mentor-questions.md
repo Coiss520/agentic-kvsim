@@ -3,6 +3,23 @@
 按优先级排序。前 5 个会直接改变仿真器语义，必须在 W3 前确认；其余可在
 W4–W5 确认。不要在没有答复时自行硬编码。
 
+## 2026-12-21 补充：官方 v1.0.0 Simulator 与 agentic-trace 的适配边界
+
+源码检查（SGLang v1.0.0）显示：
+
+- `benchmark/simulator/bench_serving.py` 强制 `--backend sglang`，注册/示例使用
+  token-ID 的 `autobench` 数据集；
+- `python/sglang/benchmark/datasets/agentic_trace.py` 接受 message deltas，
+  docstring 明确 `--backend sglang-oai-chat`，并把服务端真实 assistant 回复
+  加入下一轮历史；
+- 因此 v1.0.0 的 stock Simulator serving adapter 的明确文档路径是 token-ID
+  路径；直接把 message 型 agentic-trace 放进这个 adapter 不是现有文档路径。
+
+请确认：官方验收是要求把 HiSim 扩展到能直接仿真 agentic-trace messages，
+还是接受我们当前把 trace 转换为 token-ID Autobench 后交给 HiSim 的方式？
+如果必须支持消息，是否希望我们向 SGLang Simulator 提 PR/扩展，且固定
+model/tokenizer 是什么？
+
 ## 2026-12-21 更新：flat-agent 会话切分
 
 公开 [AIPerf Weka trace 指南](https://github.com/ai-dynamo/aiperf/blob/main/docs/tutorials/weka-trace.md)

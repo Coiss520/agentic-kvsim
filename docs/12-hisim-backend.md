@@ -18,6 +18,13 @@ still differs from the custom reimplementation by tens of percentage points
 5. parses the official `metrics.json` into the same summary fields used by
    the custom simulator.
 
+The v1.0.0 simulator serving adapter is token-ID oriented: it requires
+`--backend sglang` and documents Autobench.  The message-based
+`AgenticTraceDataset` expects a chat backend.  Our backend therefore accepts
+hash/token-level traces; direct agentic-trace chat simulation remains an
+upstream extension/known gap (see docs/10 section 9 and
+`results/hisim_v1.0.0_agentic_trace_support.json`).
+
 ## Prerequisites
 
 - Docker Desktop or Docker Engine;

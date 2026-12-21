@@ -1,0 +1,38 @@
+{
+  "verified_on": "2026-12-21",
+  "method": "source inspection of SGLang v1.0.0 (Docker daemon was not running for a fresh runtime probe)",
+  "sglang_tag": "v1.0.0",
+  "references": {
+    "agentic_trace_dataset": "https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/benchmark/datasets/agentic_trace.py",
+    "simulator_bench_serving": "https://github.com/sgl-project/sglang/blob/v1.0.0/benchmark/simulator/bench_serving.py",
+    "simulator_readme": "https://github.com/sgl-project/sglang/blob/v1.0.0/tools/sglang-simulator/README.md"
+  },
+  "findings": {
+    "agentic_trace_dataset": {
+      "shape": "metadata + conversations; each turn has messages with only new non-assistant messages",
+      "requires_chat_backend": "docstring says use with --backend sglang-oai-chat",
+      "assistant_history": "bench_serving feeds the server's real assistant reply into the next turn",
+      "prompt_tokens": "per-conversation prompt_tokens is informational",
+      "output_length": "fixed --sharegpt-output-len, otherwise default 220; per-turn output_tokens is not consumed by this v1.0.0 loader"
+    },
+    "simulator_bench_serving": {
+      "required_backend": "sglang (raises if backend != sglang)",
+      "registered_dataset": "autobench",
+      "example_dataset": "autobench",
+      "injects_simulation_metadata": true,
+      "uses": "sglang.benchmark.serving"
+    },
+    "simulator_model_requirements": {
+      "model_directory": true,
+      "tokenizer_directory": true,
+      "example_model_assets": "tools/sglang-simulator/test/assets/qwen3-8b",
+      "example_tokenizer_assets": "tools/sglang-simulator/examples/assets/tokenizer"
+    }
+  },
+  "conclusion": "The stock v1.0.0 Simulator serving adapter is documented around the token-ID sglang backend and Autobench. The AgenticTraceDataset is a chat/message dataset whose docstring requires sglang-oai-chat. Direct agentic-trace chat simulation is therefore not part of the documented v1.0.0 Simulator adapter path; extending that adapter (or converting messages to token-ID workloads) is required.",
+  "implications_for_this_project": [
+    "Our current official backend (export-autobench + simulate-hisim) follows the supported v1.0.0 Simulator adapter and is the accuracy path for four policies.",
+    "Our message-only agentic-trace bridge/replayer is format-compatible for bench_serving but cannot yet be fed directly into the stock v1.0.0 Simulator adapter.",
+    "Supporting direct message-based agentic-trace simulation would require an upstream HiSim extension or a tokenizer-aware local bridge; the tokenizer/model and hidden protocol still need Mentor confirmation."
+  ]
+}

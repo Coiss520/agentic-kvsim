@@ -26,7 +26,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Trace split | deterministic trace-level hash split with byte-preserving JSONL and manifest |
 | Full corpus | 393 traces downloaded, checksum verified, 314/79 split; compact in-memory load ~0.8GB |
 | Full-corpus simulation | v0.9 page-granular radix per-model LRU over 5 capacities; custom SLRU/TLRU are withheld pending policy calibration |
-| Official HiSim | SGLang v1.0.0-xeon CPU image smoke passed; Autobench cache metrics available; see [docs/11-hisim-runbook.md](docs/11-hisim-runbook.md) |
+| Official HiSim | SGLang v1.0.0-xeon CPU image smoke passed; Autobench cache metrics available; v1.0.0 simulator serving adapter requires token-ID `--backend sglang`, while `agentic_trace` requires a chat backend; see [docs/11-hisim-runbook.md](docs/11-hisim-runbook.md) and docs/10 §9 |
 | Official HiSim backend | `simulate-hisim` / `sweep-hisim` drive the official engine; container assets bundled; `build-hisim-image`; end-to-end LRU validation passed |
 | HiSim alignment pilot | 16 AgentX requests, LRU, page_size 1/64, 0.0000pp error at default and 8192-token capacity (serialized) |
 | Real-server micro-validation | 2026-12-18: SGLang v1.0.0 GPU image + local Qwen2.5-0.5B; 16-request token-ID LRU 0.0000pp at page_size=1/64, including 8,192-token and 65,536-token real-server controls; live chat replay returned cached tokens. See [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md) |

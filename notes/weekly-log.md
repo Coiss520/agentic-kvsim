@@ -28,6 +28,13 @@
   `results/packaging_verification_v0.14.0.json`。
 - 本地提交 `97841ff` 的 clone 在无 `data/raw` 环境中 60 项测试通过，
   证据 `results/clean_checkout_test_v0.14.0.json`。
+- **官方 HiSim 适配边界核对**：检视 SGLang v1.0.0 源码，确认
+  `benchmark/simulator/bench_serving.py` 强制 `--backend sglang` 并使用
+  Autobench token-ID 路径；`agentic_trace.py` 的 message 数据需要
+  `--backend sglang-oai-chat`。因此当前官方后端采用 Autobench 是有依据的
+  工程选择，但直接把 message agentic-trace 交给 stock v1.0.0 Simulator
+  仍需上游扩展；证据 `results/hisim_v1.0.0_agentic_trace_support.json`、
+  docs/10 §9、notes/mentor-questions。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 
