@@ -632,6 +632,8 @@ per-model 的解释。
 - 打包：v0.16.0 wheel 在全新 venv 安装成功，安装后的 `error-grid` 测试
   输出 pass=True/excellent=True，sample 装载与 HiSim dry-run 通过，证据
   `results/packaging_verification_v0.16.0.json`。
+- 提交 `8edd29a` 的本地 clone 在不含 `data/raw` 的环境中运行 65 项测试
+  全部通过，证据 `results/clean_checkout_test_v0.16.0.json`。
 - 尚未生成真实 server 的最终四策略×容量误差表：当前仍缺官方模型/协议和
   四策略真实 server 运行数据；工具不把不完整 grid 判为通过。
 

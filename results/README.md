@@ -48,6 +48,7 @@ by a tracked command, and explicitly labeled smoke/uncalibrated or final.
 | `packaging_verification_v0.15.0.json` | v0.15.0 wheel, clean-venv install, bridge `--session-prefix` and sample checks | installed sample load 3 conversations/11 turns; schedule/HiSim dry-run passed |
 | `clean_checkout_test_v0.15.0.json` | Local git clone of v0.15.0 commit `e24da22` without `data/raw` | 61 tests passed from the clean checkout; verifies derived sample and session-filter code are committed |
 | `packaging_verification_v0.16.0.json` | v0.16.0 wheel, error-grid CLI/install checks | installed error-grid smoke returned pass=True/excellent=True; sample and Hisim dry-run passed |
+| `clean_checkout_test_v0.16.0.json` | Local git clone of v0.16.0 commit `8edd29a` without `data/raw` | 65 tests passed from the clean checkout; verifies error-grid module/tests are committed |
 | `real_server_agentx_8192_lru.json` | Real SGLang v1.0.0 GPU server (Qwen2.5-0.5B, page64, 65,536-token capacity), 16-request Autobench token workload | 16/16 success; 45,696/67,840 = 0.6735849056603773; matches CPU HiSim |
 | `real_server_agentx_8192_lru_p1.json` | Same real-server token workload at page_size=1 | 0.6735849056603773 |
 | `real_server_agentx_8192_lru_p64_cap8192.json` | Same real-server token workload at page64, 8,192-token capacity | 0.6735849056603773; eviction forced (working set 22,144 tokens) |

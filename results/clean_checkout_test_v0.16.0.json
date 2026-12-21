@@ -1,0 +1,20 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.16.0",
+  "commit": "8edd29ab9fe994daa1fd6aa7564f79f0db37a7cd",
+  "verified_on": "2026-12-21",
+  "clone_method": "local git clone of the committed v0.16.0 tree",
+  "clone_workdir": "results/runs/clean_clone_v0.16 (ignored by git)",
+  "data_raw_present": false,
+  "commands": [
+    "git clone . results/runs/clean_clone_v0.16",
+    "cd results/runs/clean_clone_v0.16",
+    "python -m pytest -q"
+  ],
+  "tests_collected": 65,
+  "status": "pass",
+  "notes": [
+    "The clean checkout contains src/agentic_kvsim/error_grid.py and tests/test_error_grid.py but no data/raw or data/cache files.",
+    "This verifies the committed v0.16.0 tree is self-contained for the local test suite."
+  ]
+}
