@@ -7,7 +7,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 
 - [ ] 独立仓库，可 `pip install`（本地 Git + v0.15.0 wheel/clean-venv 已验证；远端待建）
 - [ ] trace 集（扩展部分可再分发）与获取脚本（已提交 3-session 派生 sample；完整集待官方 tokenizer/发布渠道）
-- [ ] trace 格式说明（兼容 `bench_serving` 的 `agentic-trace`；README/data README 已有基础说明，仍需最终定稿）
+- [ ] trace 格式说明（已新增 `submissions/trace-format.md` 工作稿；待官方协议/模型确认后定稿）
 - [ ] 回放器：闭环、session 依赖、工具等待、记录的 assistant 回复
 - [ ] 离线 CPU 仿真器：`lru`、`slru`、`tlru`、`priority`
 - [ ] 四个策略 × 若干容量的误差表（平均绝对误差、单组合误差）

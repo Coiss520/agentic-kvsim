@@ -307,6 +307,10 @@ acceptance.
 
 ## Trace format
 
+The formal working draft (source Weka shape, session recovery, both derived
+formats, token-ID workload, licenses, and open questions) is
+[submissions/trace-format.md](submissions/trace-format.md).
+
 The top-level object remains compatible with the current SGLang
 `AgenticTraceDataset` shape:
 
@@ -612,6 +616,7 @@ data/
   samples/       derived AgentX agentic-trace samples + provenance
 results/         tracked aggregate smoke results
 docs/            official facts, plan, experiment log, HiSim runbook/backend
+submissions/     final submission materials and working specs
 docker/          official HiSim derived image
 scripts/         data fetch, split, and official HiSim smoke runner
 notes/           mentor questions and weekly log

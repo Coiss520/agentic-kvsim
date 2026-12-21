@@ -41,6 +41,9 @@
   tokenizer），记录 provenance/license/生成命令；无原始 hash 行。新增
   sample 装载测试，当前 **61 passed**，版本 **0.15.0**；仅样本，完整集
   仍需官方 tokenizer 和分发渠道。
+- 新增提交材料工作稿 `submissions/trace-format.md`（源 schema、会话恢复、
+  replay_sequence、扩展 trace、agentic-trace、Autobench、许可证与未决问题），
+  并在 submissions/README 与主 README 中链接。
 - **v0.15.0 打包验证**：wheel 在全新 venv 安装成功，安装后的
   `--session-prefix`、sample 装载（3 conversations/11 turns）、schedule
   与 Hisim dry-run 通过，证据

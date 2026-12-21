@@ -4,6 +4,11 @@ This directory is for the **final** Track 3.2 deliverable. Nothing here is
 claimed as complete until it is reproducible and the official deadline is
 known.
 
+Working draft available now:
+
+- [trace-format.md](trace-format.md) — formats, conversion rules, licenses,
+  known limitations (v0.15.0 working draft; pending official protocol/model).
+
 Planned contents:
 
 1. `project-abstract.md` — 1-page problem/solution/result summary;

@@ -602,6 +602,10 @@ per-model 的解释。
   - stock v1.0.0 `AgenticTraceDataset` 会忽略我们新增的 per-turn 字段并使用
     服务端回复和固定输出长度，详见数据 README/sample README。
 - 新增 sample 装载 + session filter 测试，当前 **61 passed**，版本 **0.15.0**。
+- 新增提交材料工作稿 `submissions/trace-format.md`：归纳源 Weka schema、
+  flat-agent session recovery、`replay_sequence`、扩展 cache trace、
+  agentic-trace message trace、Autobench token-ID workload、许可证/脱敏与
+  待确认问题。
 - 打包：v0.15.0 wheel 在全新 venv 安装成功，`--session-prefix` 选项、
   sample 装载 3 conversations/11 turns、schedule 与 HiSim dry-run 均通过，
   证据 `results/packaging_verification_v0.15.0.json`。
