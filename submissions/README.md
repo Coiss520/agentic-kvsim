@@ -22,6 +22,8 @@ Working draft available now:
   setup, caveats, and evidence (`error-grid.csv` and `error-grid-summary.json`
   are the machine-readable forms; this is **local calibration**, not the
   official hidden-model grid).
+- [assets/README.md](assets/README.md) — architecture and error-grid figures
+  (SVG + PNG).
 
 Planned contents:
 
@@ -40,7 +42,8 @@ Planned contents:
    draft available; assets still optional);
 7. `upstream-pr.md` — PR links to SGLang bench_serving / HiSim if accepted
    (design draft available; no PR opened);
-8. `assets/` — figures and small, redistributable artifacts only.
+8. `assets/` — figures and small, redistributable artifacts only (architecture
+   and local-grid SVG/PNG figures are available).
 
 Before the W8 freeze, add files only after the owning experiment is reproducible
 and the result is represented in `docs/03-experiment-log.md`.

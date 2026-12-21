@@ -657,7 +657,8 @@ per-model 的解释。
   `submissions/results.md`、`submissions/error-grid.md`、
   `submissions/reproduction.md`、`submissions/demo.md` 与
   `submissions/upstream-pr.md`，并在主 README 增加 Submission materials
-  索引；上游 PR 尚未提交，仍需用户账号授权与最终定稿。
+  索引；另新增 `submissions/assets/` 的架构图与本地误差网格 SVG/PNG。
+  上游 PR 尚未提交，仍需用户账号授权与最终定稿。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

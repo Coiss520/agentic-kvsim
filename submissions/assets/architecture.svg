@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="850" viewBox="0 0 1280 850" role="img" aria-label="agentic-kvsim architecture">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .tag { font: 500 13px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+      .box-title { font: 700 17px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .box-text { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .box-small { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+      .label { font: 500 13px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .footer { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .edge { fill: none; stroke: #64748b; stroke-width: 2.2; marker-end: url(#arrow); }
+      .accent { fill-linecap: round; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="850" rx="18" fill="#f8fafc"/>
+  <text x="40" y="50" class="title">agentic-kvsim</text>
+  <text x="40" y="78" class="subtitle">Trace → session recovery → replay or CPU simulation → calibrated cache measurements</text>
+  <text x="1240" y="48" text-anchor="end" class="tag">ModelScope AI Open 2027 · Track 3.2</text>
+  <text x="1240" y="70" text-anchor="end" class="tag">v0.16.0 · working local calibration · 2026-12-21</text>
+
+  <!-- row 1: source and sessionizer -->
+  <rect x="40" y="128" width="260" height="112" rx="14" class="box"/>
+  <rect x="40" y="128" width="6" height="112" rx="3" fill="#2563eb"/>
+  <text x="64" y="158" class="box-title">1 · AgentX / Weka</text>
+  <text x="64" y="184" class="box-text">arrival · tool wait · session</text>
+  <text x="64" y="207" class="box-text">64-token hash blocks · n/s</text>
+  <text x="64" y="228" class="box-small">source is fetched, never committed raw</text>
+
+  <rect x="360" y="128" width="300" height="112" rx="14" class="box"/>
+  <rect x="360" y="128" width="6" height="112" rx="3" fill="#0ea5e9"/>
+  <text x="384" y="158" class="box-title">2 · Session recovery</text>
+  <text x="384" y="184" class="box-text">flat-agent hash-prefix chains</text>
+  <text x="384" y="207" class="box-text">&lt;base&gt;::fa:NNN · replay_sequence</text>
+  <text x="384" y="228" class="box-small">658 requests → 74 sessions on the public sample</text>
+
+  <path class="edge" d="M 300 184 L 352 184"/>
+
+  <!-- row 2: two derived representations -->
+  <rect x="40" y="320" width="300" height="118" rx="14" class="box"/>
+  <rect x="40" y="320" width="6" height="118" rx="3" fill="#7c3aed"/>
+  <text x="64" y="350" class="box-title">3a · Cache-level trace</text>
+  <text x="64" y="376" class="box-text">cache_keys · timing · sessions</text>
+  <text x="64" y="399" class="box-text">messages · assistant_response</text>
+  <text x="64" y="422" class="box-small">used by the offline simulator</text>
+
+  <rect x="760" y="320" width="340" height="118" rx="14" class="box"/>
+  <rect x="760" y="320" width="6" height="118" rx="3" fill="#0891b2"/>
+  <text x="784" y="350" class="box-title">3b · agentic-trace JSON</text>
+  <text x="784" y="376" class="box-text">bench_serving-compatible messages</text>
+  <text x="784" y="399" class="box-text">timing · session · optional history</text>
+  <text x="784" y="422" class="box-small">live replay and format documentation</text>
+
+  <path class="edge" d="M 450 240 L 450 272 L 190 272 L 190 312"/>
+  <path class="edge" d="M 570 240 L 570 272 L 930 272 L 930 312"/>
+  <text x="468" y="263" class="label">cache form</text>
+  <text x="592" y="263" class="label">message form</text>
+
+  <!-- row 3: simulators / replay -->
+  <rect x="40" y="540" width="300" height="118" rx="14" class="box"/>
+  <rect x="40" y="540" width="6" height="118" rx="3" fill="#9333ea"/>
+  <text x="64" y="570" class="box-title">4a · Custom simulator</text>
+  <text x="64" y="596" class="box-text">lru · slru · tlru · priority</text>
+  <text x="64" y="619" class="box-text">page/radix · serialized/recorded</text>
+  <text x="64" y="642" class="box-small">fast iteration; SLRU/TLRU not authority</text>
+
+  <rect x="400" y="540" width="340" height="118" rx="14" class="box"/>
+  <rect x="400" y="540" width="6" height="118" rx="3" fill="#2563eb"/>
+  <text x="424" y="570" class="box-title">4b · Official CPU HiSim</text>
+  <text x="424" y="596" class="box-text">Autobench token-ID workload</text>
+  <text x="424" y="619" class="box-text">SGLang v1.0.0 · 4 policies × capacities</text>
+  <text x="424" y="642" class="box-small">accuracy path · pinned Docker assets</text>
+  <rect x="600" y="520" width="128" height="24" rx="12" fill="#dbeafe"/>
+  <text x="664" y="537" text-anchor="middle" class="box-small" style="fill:#1d4ed8">official path</text>
+
+  <rect x="800" y="540" width="340" height="118" rx="14" class="box"/>
+  <rect x="800" y="540" width="6" height="118" rx="3" fill="#059669"/>
+  <text x="824" y="570" class="box-title">5 · Replayer / GPU server</text>
+  <text x="824" y="596" class="box-text">message + token replay</text>
+  <text x="824" y="619" class="box-text">usage / meta_info cached_tokens</text>
+  <text x="824" y="642" class="box-small">local Qwen2.5-0.5B calibration</text>
+
+  <path class="edge" d="M 190 438 L 190 532"/>
+  <path class="edge" d="M 300 438 L 300 500 L 570 500 L 570 532"/>
+  <path class="edge" d="M 930 438 L 930 532"/>
+  <text x="205" y="490" class="label">simulate</text>
+  <text x="320" y="491" class="label">Autobench</text>
+  <text x="945" y="490" class="label">replay</text>
+
+  <!-- gate -->
+  <rect x="430" y="708" width="560" height="102" rx="14" class="box"/>
+  <rect x="430" y="708" width="6" height="102" rx="3" fill="#d97706"/>
+  <text x="454" y="738" class="box-title">6 · Error-grid gate (pp)</text>
+  <text x="454" y="762" class="box-text">mean ≤ 2 and worst ≤ 5 → pass</text>
+  <text x="454" y="784" class="box-text">mean ≤ 1 → excellent</text>
+  <text x="454" y="801" class="box-small">local 4×3: mean 0.012319 · worst 0.081126</text>
+
+  <path class="edge" d="M 570 658 L 570 700"/>
+  <path class="edge" d="M 970 658 L 970 700"/>
+  <text x="585" y="681" class="label">official metrics</text>
+  <text x="985" y="681" class="label">real cached tokens</text>
+
+  <text x="40" y="838" class="footer">Local calibration only: Qwen2.5-0.5B with context override and synthetic AgentX-derived tokens; official hidden model/protocol still pending.</text>
+</svg>

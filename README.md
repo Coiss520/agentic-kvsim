@@ -680,6 +680,7 @@ notes/           mentor questions and weekly log
 - [Upstream SGLang proposal](submissions/upstream-pr.md) (not submitted)
 - [Trace format and conversion spec](submissions/trace-format.md)
 - [Local four-policy error grid](submissions/error-grid.md) / [CSV](submissions/error-grid.csv)
+- [Architecture and result figures](submissions/assets/README.md)
 - [Submission index](submissions/README.md)
 
 ## Official context

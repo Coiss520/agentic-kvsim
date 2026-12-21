@@ -60,6 +60,8 @@ The same 142-request token-ID workload was replayed on a local real GPU SGLang
 v1.0.0 server for four policies × three capacities.  Absolute errors (pp)
 against official CPU HiSim:
 
+![Local four-policy error grid](assets/local_error_grid.png)
+
 | Policy | 65,536 | 131,072 | 183,360 |
 | --- | ---: | ---: | ---: |
 | lru | 0.000000 | 0.000000 | 0.000000 |

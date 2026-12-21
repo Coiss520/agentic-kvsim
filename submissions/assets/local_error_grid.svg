@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="545" viewBox="0 0 1120 545" role="img" aria-label="Local four-policy error grid">
+<defs><style>
+.title { font: 700 28px 'Segoe UI', Arial, sans-serif; fill:#0f172a; }
+.subtitle { font: 400 14px 'Segoe UI', Arial, sans-serif; fill:#475569; }
+.tag { font: 500 13px 'Segoe UI', Arial, sans-serif; fill:#64748b; }
+.card-label { font: 600 13px 'Segoe UI', Arial, sans-serif; fill:#64748b; text-transform:uppercase; }
+.card-value { font: 700 27px 'Segoe UI', Arial, sans-serif; fill:#0f172a; }
+.card-note { font: 400 12px 'Segoe UI', Arial, sans-serif; fill:#64748b; }
+.th { font: 600 14px 'Segoe UI', Arial, sans-serif; fill:#f8fafc; }
+.policy { font: 700 15px 'Segoe UI', Arial, sans-serif; fill:#0f172a; }
+.cell-zero { font: 600 15px 'Segoe UI', Arial, sans-serif; fill:#047857; }
+.cell-error { font: 700 15px 'Segoe UI', Arial, sans-serif; fill:#b45309; }
+.foot { font: 400 12px 'Segoe UI', Arial, sans-serif; fill:#64748b; }
+</style></defs>
+<rect width="1120" height="545" rx="18" fill="#f8fafc"/>
+<text x="40" y="46" class="title">Local four-policy error grid</text>
+<text x="40" y="72" class="subtitle">Absolute hit-rate error in percentage points · official CPU HiSim vs local real GPU SGLang</text>
+<text x="1080" y="46" text-anchor="end" class="tag">ModelScope AI Open 2027 · Track 3.2</text>
+<text x="1080" y="68" text-anchor="end" class="tag">local calibration · not official hidden-model score</text>
+<rect x="40" y="100" width="334" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="60" y="126" class="card-label">Mean absolute error</text>
+<text x="60" y="158" class="card-value">0.012319 pp</text>
+<text x="60" y="180" class="card-note">12 policy × capacity combinations · 10 exact</text>
+<rect x="393" y="100" width="334" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="413" y="126" class="card-label">Worst combination</text>
+<text x="413" y="158" class="card-value">0.081126 pp</text>
+<text x="413" y="180" class="card-note">TLRU at 183,360 tokens</text>
+<rect x="746" y="100" width="334" height="96" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+<text x="766" y="126" class="card-label">Acceptance gate</text>
+<text x="766" y="158" class="card-value">PASS + EXCELLENT</text>
+<text x="766" y="180" class="card-note">pass mean ≤2/worst ≤5 · excellent ≤1</text>
+<rect x="40" y="222" width="1040" height="252" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="40" y="222" width="1040" height="44" rx="12" fill="#0f172a"/>
+<text x="60" y="250" class="th">Policy</text>
+<text x="380.0" y="250" text-anchor="middle" class="th">65,536 tokens</text>
+<text x="660.0" y="250" text-anchor="middle" class="th">131,072 tokens</text>
+<text x="940.0" y="250" text-anchor="middle" class="th">183,360 tokens</text>
+<text x="60" y="298" class="policy">lru</text>
+<rect x="240" y="266" width="280" height="52" fill="#ecfdf5"/>
+<line x1="240" y1="266" x2="240" y2="318" stroke="#e2e8f0"/>
+<text x="380.0" y="298" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="520" y="266" width="280" height="52" fill="#ecfdf5"/>
+<line x1="520" y1="266" x2="520" y2="318" stroke="#e2e8f0"/>
+<text x="660.0" y="298" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="800" y="266" width="280" height="52" fill="#ecfdf5"/>
+<line x1="800" y1="266" x2="800" y2="318" stroke="#e2e8f0"/>
+<text x="940.0" y="298" text-anchor="middle" class="cell-zero">0.000000</text>
+<line x1="40" y1="318" x2="1080" y2="318" stroke="#e2e8f0"/>
+<text x="60" y="350" class="policy">slru</text>
+<rect x="240" y="318" width="280" height="52" fill="#ecfdf5"/>
+<line x1="240" y1="318" x2="240" y2="370" stroke="#e2e8f0"/>
+<text x="380.0" y="350" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="520" y="318" width="280" height="52" fill="#ecfdf5"/>
+<line x1="520" y1="318" x2="520" y2="370" stroke="#e2e8f0"/>
+<text x="660.0" y="350" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="800" y="318" width="280" height="52" fill="#fff7ed"/>
+<line x1="800" y1="318" x2="800" y2="370" stroke="#e2e8f0"/>
+<text x="940.0" y="350" text-anchor="middle" class="cell-error">0.066704</text>
+<line x1="40" y1="370" x2="1080" y2="370" stroke="#e2e8f0"/>
+<text x="60" y="402" class="policy">tlru</text>
+<rect x="240" y="370" width="280" height="52" fill="#ecfdf5"/>
+<line x1="240" y1="370" x2="240" y2="422" stroke="#e2e8f0"/>
+<text x="380.0" y="402" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="520" y="370" width="280" height="52" fill="#ecfdf5"/>
+<line x1="520" y1="370" x2="520" y2="422" stroke="#e2e8f0"/>
+<text x="660.0" y="402" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="800" y="370" width="280" height="52" fill="#fff7ed"/>
+<line x1="800" y1="370" x2="800" y2="422" stroke="#e2e8f0"/>
+<text x="940.0" y="402" text-anchor="middle" class="cell-error">0.081126</text>
+<line x1="40" y1="422" x2="1080" y2="422" stroke="#e2e8f0"/>
+<text x="60" y="454" class="policy">priority</text>
+<rect x="240" y="422" width="280" height="52" fill="#ecfdf5"/>
+<line x1="240" y1="422" x2="240" y2="474" stroke="#e2e8f0"/>
+<text x="380.0" y="454" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="520" y="422" width="280" height="52" fill="#ecfdf5"/>
+<line x1="520" y1="422" x2="520" y2="474" stroke="#e2e8f0"/>
+<text x="660.0" y="454" text-anchor="middle" class="cell-zero">0.000000</text>
+<rect x="800" y="422" width="280" height="52" fill="#ecfdf5"/>
+<line x1="800" y1="422" x2="800" y2="474" stroke="#e2e8f0"/>
+<text x="940.0" y="454" text-anchor="middle" class="cell-zero">0.000000</text>
+<text x="40" y="514" class="foot">Workload: 142-request public AgentX-derived Autobench token-ID trace · page_size=64 · output length 1 · capacities 65,536 / 131,072 / 183,360.</text>
+<text x="40" y="532" class="foot">Local real server: Qwen2.5-0.5B-Instruct with context 40,960 via override; official hidden model/protocol are not confirmed.</text>
+</svg>

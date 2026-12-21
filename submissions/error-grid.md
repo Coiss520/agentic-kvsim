@@ -6,6 +6,8 @@ pending Mentor confirmation.  This page records a complete four-policy ×
 three-capacity measurement using the public AgentX-derived workload and the
 local test model available in this workspace.
 
+![Local four-policy error grid](assets/local_error_grid.png)
+
 ## Setup
 
 | Item | Value |

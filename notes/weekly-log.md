@@ -71,8 +71,9 @@
 - 同步更新 docs/13、docs/03、README、submissions/README 与 checklist。
 - 提交材料工作稿：`submissions/project-abstract.md`、`results.md`、
   `error-grid.md`、`trace-format.md`、`reproduction.md`、`demo.md`、
-  `upstream-pr.md`；README 增加 Submission materials 索引。上游 PR 仍为
-  设计稿、尚未提交；还需用户账号授权与最终定稿。
+  `upstream-pr.md`；README 增加 Submission materials 索引。另生成
+  `submissions/assets/` 架构图与本地误差网格 SVG/PNG，并嵌入 demo/results。
+  上游 PR 仍为设计稿、尚未提交；还需用户账号授权与最终定稿。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

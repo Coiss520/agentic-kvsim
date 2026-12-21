@@ -22,19 +22,13 @@ server grid live.
 
 ## Architecture in one slide
 
-```text
-AgentX/Weka JSONL
-   │
-   ├─ sessionizer (flat agents, <base>::fa:NNN, replay_sequence)
-   │      └─ extended cache trace ── custom simulator (lru/slru/tlru/priority)
-   │                              └─ export-autobench ── official CPU HiSim
-   │
-   └─ message bridge (session/timing fields) ── agentic-trace JSON
-                                   ├─ closed-loop replayer ── real GPU SGLang
-                                   └─ message-only trace sample
+![agentic-kvsim architecture](assets/architecture.png)
 
-official HiSim predictions + real-server hit rates ── error-grid gate (pp)
-```
+One-line summary: AgentX traces are normalized into cache-level and
+`bench_serving`-compatible message forms, then evaluated by the custom
+simulator, official CPU HiSim, or a real GPU server; official and real-server
+measurements feed the error-grid gate.  The editable SVG is
+`assets/architecture.svg`.
 
 ## Run of show (5 minutes)
 
@@ -93,6 +87,8 @@ python -m agentic_kvsim.cli simulate `
 ```
 
 ### 2:40–3:45 — Measured result
+
+![Local four-policy error grid](assets/local_error_grid.png)
 
 Show [error-grid.md](error-grid.md) or [error-grid.csv](error-grid.csv).
 
