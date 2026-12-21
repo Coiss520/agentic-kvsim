@@ -24,6 +24,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Replayer | closed-loop multi-turn chat client; accepts message-only agentic-trace input; optional per-turn recorded output length; live-validated against SGLang v1.0.0 with `Qwen2.5-0.5B-Instruct` (page_size 1/64) |
 | AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests, flat-agent prefix-chain sessions, and `--session-prefix` selection; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
 | Derived trace sample | `data/samples/agentx_agentic_trace_sample.json`: 3 selected public AgentX sessions, 11 turns, message-only shape, Qwen2.5 generation tokenizer; sample only, full set generation documented |
+| Derived trace release | `data/release/agentx_weka_6trace_agentic_trace_qwen.json`: all six public sample traces, **74 conversations / 658 turns**, 41,083,542 bytes; official v1.0.0 loader accepts it; raw 393-trace corpus not committed |
 | Official message loader check | v1.0.0 `AgenticTraceDataset` loads the committed sample as 3 rows / 11 turns; per-turn output_tokens ignored, default output length 220; extra fields do not break loading |
 | Upstream multi-turn Simulator | SGLang PR #38423 (open/unmerged, inspected 2026-12-21) adds offline chat simulation/session radix cache; not in our v1.0.0 image; target SGLang version still unconfirmed |
 | Error grid | `error-grid` CLI computes signed/absolute pp errors, pass (mean ≤2pp and max ≤5pp) and excellent (mean ≤1pp) gates; final real-server 4-policy grid still needs official run data |
@@ -670,6 +671,7 @@ experiments/
 data/
   fixtures/      small synthetic inputs
   samples/       derived AgentX agentic-trace samples + provenance
+  release/       full six-trace derived release + provenance
 results/         tracked aggregate smoke results
 docs/            official facts, plan, experiment log, HiSim runbook/backend
 submissions/     final submission materials and working specs

@@ -109,6 +109,22 @@ Expected: 3 rows, 11 turns, official default `output_len=220`; our additive
 fields are ignored rather than rejected.  Evidence:
 `results/agentic_trace_sample_official_load.json`.
 
+The full public-six-trace derived release is committed at
+`data/release/agentx_weka_6trace_agentic_trace_qwen.json` (74 conversations /
+658 turns; SHA-256 in its README).  Validate it with the same command:
+
+```powershell
+docker run --rm --entrypoint python3 `
+  -v X:\harness\modelscope-ai-open-2027:/workspace -w /workspace `
+  lmsysorg/sglang:v1.0.0-cu130-runtime `
+  /workspace/scripts/validate_official_agentic_trace.py `
+  --sample data/release/agentx_weka_6trace_agentic_trace_qwen.json `
+  --output results/agentic_trace_full_release_official_load.json
+```
+
+Expected: 74 rows, 658 turns, default `output_len=220`.  Evidence:
+`results/agentic_trace_full_release_official_load.json`.
+
 ## 3. Reproduce the 142-request token-ID workload
 
 ```powershell

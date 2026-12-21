@@ -13,7 +13,10 @@ This project is being built for **ModelScope AI Open 2027, Track 3.2**
   vendored here.
 - **AgentX / Weka traces** by SemiAnalysis (Apache-2.0):
   `semianalysisai/cc-traces-weka-062126-256k`. The converter consumes the
-  published JSONL format. The dataset is not redistributed in this repository.
+  published JSONL format. The raw dataset is not redistributed in this
+  repository. Derived synthetic-length message artifacts
+  (`data/samples/` and `data/release/`) are included with provenance and
+  tokenizer caveats documented in their READMEs.
 - **SGLang Simulator / HiSim** references are used only to guide architecture
   and comparison; the initial scaffold is an independent reference model.
 - **SGLang AgentX agentic-trace bridge**: the optional message bridge in
@@ -25,9 +28,15 @@ This project is being built for **ModelScope AI Open 2027, Track 3.2**
   recovery in `sessionize.py` follows the conceptual hash-prefix chain,
   join-seam, and spawn rules documented in the public guide. It is an
   independent simplified implementation; no AIPerf source file is vendored.
+- **SGLang PR #38423** (open/unmerged at the time of writing): referenced only
+  as the active upstream multi-turn Simulator work in our proposal; no source
+  from that branch is vendored here.
 
 ## Scope note
 
-The repository currently contains a **v0 reference simulator**, not a claim of
-validated SGLang parity. See `docs/03-experiment-log.md` for what has actually
-been measured and what remains to be calibrated against a real server.
+This repository is at **v0.16.0** with local official/real-server calibration,
+not a claim of official hidden-model acceptance. The repository includes
+official CPU Simulator orchestration, custom simulators, a replayer, trace
+artifacts, and working submission materials. See
+`docs/03-experiment-log.md`, `docs/13-real-server-calibration.md`, and
+`submissions/results.md` for measured results and remaining limitations.

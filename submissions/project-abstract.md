@@ -75,6 +75,11 @@ are documented in `submissions/trace-format.md`.
   `AgenticTraceDataset` loads it as 3 rows / 11 turns; its default
   `output_len=220` and ignoring of our additive per-turn fields are documented
   in `results/agentic_trace_sample_official_load.json`.
+- **Derived six-trace release:** the full derived message-format release for
+  all six public sample traces is committed under `data/release/`
+  (**74 conversations / 658 turns**, 41.1 MB) and is accepted by the official
+  v1.0.0 loader as 74 rows / 658 turns.  It uses the local Qwen tokenizer and
+  is not a copy of the raw AgentX corpus.
 
 ## Known limitations
 

@@ -88,6 +88,12 @@
   mocked sampler 填充 token，未明确支持 recorded assistant 输出；不在
   v1.0.0 镜像中。需要 Mentor 明确 Track 3.2 固定版本/是否目标 main 或该 PR；
   证据 `results/upstream_pr38423_multiturn_simulator_probe.json`。
+- **完整派生 trace release**：生成并提交公开六 trace 样本的全量派生
+  message 文件 `data/release/agentx_weka_6trace_agentic_trace_qwen.json`
+  （74 conversations/658 turns，41,083,542 bytes）；官方 v1.0.0
+  `AgenticTraceDataset` 加载为74 rows/658 turns；使用 Qwen tokenizer，
+  非官方隐藏模型；完整393语料仍需用户获取/托管。证据
+  `results/agentic_trace_full_release_official_load.json`、`data/release/README.md`。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

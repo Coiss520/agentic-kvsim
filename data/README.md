@@ -58,6 +58,19 @@ length-matched filler text and derived timing/session metadata, not raw hash
 rows. See [samples/README.md](samples/README.md) for provenance, generation
 command, license notes, and limitations; the sample is not the full trace set.
 
+## Derived six-trace release (committed)
+
+`release/agentx_weka_6trace_agentic_trace_qwen.json` is the full derived
+message-format release for the public six-trace sample: **74 conversations /
+658 turns**, including recovered flat-agent and explicit subagent sessions,
+41,083,542 bytes.  It is generated with the same local Qwen tokenizer and
+contains synthetic filler plus derived timing/session/output-length metadata.
+It is a derived artifact, not a copy of the raw AgentX JSONL; raw files are
+still fetched.  See [release/README.md](release/README.md) for SHA-256,
+generation command, official-loader validation, and limitations.  The full
+393-trace corpus can be converted with the same command after fetching the raw
+file, but the result will be much larger than this repository release.
+
 ## Fixtures (committed)
 
 | File | Purpose |

@@ -13,7 +13,7 @@ confirmation.
 | Wheel | v0.16.0 built and clean-venv installed | `results/packaging_verification_v0.16.0.json` |
 | Clean checkout | 65 tests pass without `data/raw` | `results/clean_checkout_test_v0.16.0.json` |
 | Local real-server 4×3 grid | mean 0.012319pp, worst 0.081126pp, pass + excellent | [error-grid.md](error-grid.md), [error-grid.csv](error-grid.csv) |
-| Official message-loader check | v1.0.0 `AgenticTraceDataset` accepts the sample: 3 rows / 11 turns | `results/agentic_trace_sample_official_load.json` |
+| Official message-loader check | v1.0.0 `AgenticTraceDataset` accepts the sample (3 rows / 11 turns) and the full six-trace release (74 rows / 658 turns) | `results/agentic_trace_sample_official_load.json`, `results/agentic_trace_full_release_official_load.json` |
 | Official hidden-model grid | **not available/not claimed** | awaiting mentor/protocol/model |
 
 ## 1. Trace set and session recovery
@@ -24,6 +24,11 @@ confirmation.
   sessionization.
 - The committed derived message sample has **3 sessions, 11 turns**, 492,067
   bytes, with source/session/timing metadata and no raw hash rows.
+- The full derived release for the public six-trace sample has **74
+  conversations, 658 turns**, 41,083,542 bytes, including recovered flat-agent
+  and explicit subagent sessions.  The official v1.0.0 `AgenticTraceDataset`
+  loads it as 74 rows / 658 turns.  It is Qwen-tokenizer-derived and not the
+  raw 393-trace corpus.
 - The public full-corpus figures recorded in the data notes are 393 traces,
   68,266 requests, 6,891,228,864 input tokens, and 58,728,807 output tokens
   (314/79 train/holdout split); the full corpus is not redistributed by this

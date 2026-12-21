@@ -59,6 +59,9 @@ for the same tokenizer, input, seed, and options.
 - The stock v1.0.0 `AgenticTraceDataset` ignores the additive fields and
   generates the assistant reply at replay time; it also uses a fixed/default
   per-turn output length rather than our per-turn `output_tokens`.
-- The sample is **not** the full trace set. Full generation requires the
-  official model/tokenizer and protocol; record the model/tokenizer and exact
-  command before releasing a full set.
+- The sample is **not** the full trace set.  A larger derived release covering
+  all six public traces is at
+  [../release/agentx_weka_6trace_agentic_trace_qwen.json](../release/agentx_weka_6trace_agentic_trace_qwen.json)
+  (74 conversations / 658 turns; see [../release/README.md](../release/README.md)).
+  The full 393-trace corpus still requires the official model/tokenizer and
+  protocol; record the model/tokenizer and exact command before releasing it.

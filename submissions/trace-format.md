@@ -213,6 +213,16 @@ with the local `Qwen2.5-0.5B-Instruct` tokenizer.  It is a format/replay
 example, not the full trace set or official calibration data.  See
 `data/samples/README.md`.
 
+The larger derived release
+`data/release/agentx_weka_6trace_agentic_trace_qwen.json` covers all six
+public sample traces: **74 conversations / 658 turns** (41,083,542 bytes;
+SHA-256 `53b509337c8b9e94b693b83a72ae94307a25252f3f08343779799aee8c1556bb`).
+The official SGLang v1.0.0 `AgenticTraceDataset` loads it as 74 rows / 658
+turns (min/avg/max turns/conv 1/8.9/55; default output_len=220).  It is a
+derived, Qwen-tokenizer-dependent artifact; the raw full 393-trace corpus is
+still external.  See `data/release/README.md` and
+`results/agentic_trace_full_release_official_load.json`.
+
 ## 4. Derived token-ID workload for the official v1.0.0 Simulator
 
 `export-autobench` converts each selected turn into an Autobench row:

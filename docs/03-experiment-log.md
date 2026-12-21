@@ -662,6 +662,14 @@ per-model 的解释。
   支持 recorded assistant 输出。该能力不在我们 v1.0.0 镜像中，需确认
   Track 3.2 固定版本；证据
   `results/upstream_pr38423_multiturn_simulator_probe.json`。
+- 新增 `data/release/agentx_weka_6trace_agentic_trace_qwen.json`：公开六
+  trace 样本的完整派生 message release（74 conversations/658 turns，
+  41,083,542 bytes，SHA-256
+  `53b509337c8b9e94b693b83a72ae94307a25252f3f08343779799aee8c1556bb`），
+  官方 v1.0.0 `AgenticTraceDataset` 实际加载为 74 rows/658 turns；使用本地
+  Qwen tokenizer，非官方隐藏模型；完整 393-trace 语料未提交，需自行获取
+  后按同一命令生成/托管。证据
+  `results/agentic_trace_full_release_official_load.json`。
 - 该网格是本地模型/上下文覆盖实验，不是官方隐藏模型/协议验收；官方
   model/tokenizer、message-based 路径和 output-token KV 仍待确认。
 - 提交材料工作稿补充：`submissions/project-abstract.md`、
