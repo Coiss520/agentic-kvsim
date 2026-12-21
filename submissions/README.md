@@ -12,6 +12,10 @@ Working draft available now:
   cases, and known limits.
 - [reproduction.md](reproduction.md) — exact environment, data, official
   simulator, local real-server grid, and error-grid commands (working draft).
+- [demo.md](demo.md) — five-minute walkthrough, likely questions, and honest
+  limits.
+- [upstream-pr.md](upstream-pr.md) — proposed SGLang source changes; **not
+  submitted**, awaiting owner authorization and mentor direction.
 - [trace-format.md](trace-format.md) — formats, conversion rules, licenses,
   known limitations (v0.16.0 working draft; pending official protocol/model).
 - [error-grid.md](error-grid.md) — local four-policy × three-capacity result,
@@ -32,8 +36,10 @@ Planned contents:
    SGLang version, model/tokenizer, hardware (working draft available);
 5. `results.md` — final metrics, error analysis, failure cases, known limits
    (working draft available);
-6. `demo.md` — 5-minute walkthrough script + screenshot/GIF links;
-7. `upstream-pr.md` — PR links to SGLang bench_serving / HiSim if accepted;
+6. `demo.md` — 5-minute walkthrough script + screenshot/GIF links (working
+   draft available; assets still optional);
+7. `upstream-pr.md` — PR links to SGLang bench_serving / HiSim if accepted
+   (design draft available; no PR opened);
 8. `assets/` — figures and small, redistributable artifacts only.
 
 Before the W8 freeze, add files only after the owning experiment is reproducible

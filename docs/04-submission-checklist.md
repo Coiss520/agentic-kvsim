@@ -16,7 +16,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 - [ ] README：安装、快速开始、复现命令、已知限制
 - [ ] 代码 Apache-2.0；trace 遵循 AgentX 许可证；新增数据脱敏/可再分发
 - [ ] GitHub 与魔搭社区双仓库互附链接（本地 `main` 已就绪；远端创建/推送需用户本人操作）
-- [ ] 若提交到 SGLang：bench_serving/HiSim PR 链接
+- [ ] 若提交到 SGLang：bench_serving/HiSim PR 链接（已有 `submissions/upstream-pr.md` 设计稿；尚未提交）
 
 ## B0. 本地真实 server 微验证（2026-12-18，非官方验收）
 
@@ -46,7 +46,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 
 - [ ] 干净环境安装命令
 - [ ] 数据获取命令 + sha256
-- [ ] 一次跑完的最小 demo
+- [ ] 一次跑完的最小 demo（已有 `submissions/demo.md` 与预计算流程；仍需最终脚本/环境冻结）
 - [ ] 完整 4×容量网格的命令与预期耗时
 - [ ] 3 次重复运行结果一致（或已知的随机来源已固定）
 - [ ] `results/` 中的每个数字能对应到脚本和命令

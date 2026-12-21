@@ -654,9 +654,10 @@ per-model 的解释。
 - 该网格是本地模型/上下文覆盖实验，不是官方隐藏模型/协议验收；官方
   model/tokenizer、message-based 路径和 output-token KV 仍待确认。
 - 提交材料工作稿补充：`submissions/project-abstract.md`、
-  `submissions/results.md`、`submissions/error-grid.md` 与
-  `submissions/reproduction.md`，并在主 README 增加 Submission materials
-  索引；后续仍需 demo/upstream-pr。
+  `submissions/results.md`、`submissions/error-grid.md`、
+  `submissions/reproduction.md`、`submissions/demo.md` 与
+  `submissions/upstream-pr.md`，并在主 README 增加 Submission materials
+  索引；上游 PR 尚未提交，仍需用户账号授权与最终定稿。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
