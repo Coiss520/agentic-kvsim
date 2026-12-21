@@ -548,6 +548,8 @@ per-model 的解释。
   `agentic_bridge.py`、`token_replay.py` 与 HiSim 资产；安装后的
   sessionization smoke、CLI 帮助和 HiSim dry-run 均通过，证据
   `results/packaging_verification_v0.13.0.json`。
+- 提交 `d865a2d` 的本地 clone 在不含 `data/raw` 的环境中运行 56 项测试
+  全部通过，证据 `results/clean_checkout_test_v0.13.0.json`。
 - 仍待 Mentor 确认：官方隐藏 trace 是否含 flat agents、是否要复现 AIPerf
   的完整 worker/auxiliary/DAG 语义。若真实 server 的调度依赖这些关系，
   当前简化会话只足以作为近似。

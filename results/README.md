@@ -39,6 +39,7 @@ by a tracked command, and explicitly labeled smoke/uncalibrated or final.
 | `clean_checkout_test_v0.12.0.json` | Local git clone of commit `98bd7ff` without `data/raw` | 53 tests passed from the clean checkout; verifies CI-like reproducibility without the large raw corpus |
 | `sessionization_probe.json` | v0.13 flat-agent hash-prefix chain detection on the 6-trace sample and flat fixture | 30 explicit session groups became 74 sessions; 658 request order preserved; CLI bridge fixture smoke 6 conversations; 56 tests |
 | `packaging_verification_v0.13.0.json` | v0.13.0 wheel, clean-venv install, sessionization module and CLI checks | wheel includes sessionize/agentic_bridge/token_replay/hisim_assets; installed sessionization smoke and Hisim dry-run passed |
+| `clean_checkout_test_v0.13.0.json` | Local git clone of v0.13.0 commit `d865a2d` without `data/raw` | 56 tests passed from the clean checkout; verifies new fixture/module are committed |
 | `real_server_agentx_8192_lru.json` | Real SGLang v1.0.0 GPU server (Qwen2.5-0.5B, page64, 65,536-token capacity), 16-request Autobench token workload | 16/16 success; 45,696/67,840 = 0.6735849056603773; matches CPU HiSim |
 | `real_server_agentx_8192_lru_p1.json` | Same real-server token workload at page_size=1 | 0.6735849056603773 |
 | `real_server_agentx_8192_lru_p64_cap8192.json` | Same real-server token workload at page64, 8,192-token capacity | 0.6735849056603773; eviction forced (working set 22,144 tokens) |
