@@ -84,6 +84,8 @@ are documented in `submissions/trace-format.md`.
   override; it is not an official model evaluation.
 - The stock v1.0.0 official Simulator adapter is token-ID oriented; direct
   message-based `agentic-trace` simulation and output-token KV remain open.
+  Upstream PR #38423 (open/unmerged on 2026-12-21) reports offline multi-turn
+  chat simulation, but the official target SGLang version is still unconfirmed.
 - The custom SLRU implementation is not calibrated against SGLang; the official
   HiSim backend is the accuracy path.
 - Session recovery is a simplified AIPerf subset; full parent/SPAWN/JOIN waits

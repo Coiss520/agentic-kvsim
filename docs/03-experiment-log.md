@@ -656,6 +656,12 @@ per-model 的解释。
   63,744/448/640），默认 output_len=220；附带 session/timing/output_tokens
   字段被忽略而非报错。脚本 `scripts/validate_official_agentic_trace.py`，
   证据 `results/agentic_trace_sample_official_load.json`。
+- 上游调研补充（2026-12-21）：公开 PR `sgl-project/sglang#38423` 报告
+  Simulator 离线多轮 chat/session radix cache 支持，检索时仍为
+  open/unmerged，基于 main；其 mocked sampler 用填充 token，PR 描述未明确
+  支持 recorded assistant 输出。该能力不在我们 v1.0.0 镜像中，需确认
+  Track 3.2 固定版本；证据
+  `results/upstream_pr38423_multiturn_simulator_probe.json`。
 - 该网格是本地模型/上下文覆盖实验，不是官方隐藏模型/协议验收；官方
   model/tokenizer、message-based 路径和 output-token KV 仍待确认。
 - 提交材料工作稿补充：`submissions/project-abstract.md`、

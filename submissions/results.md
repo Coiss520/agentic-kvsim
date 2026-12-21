@@ -130,7 +130,9 @@ Evidence: `results/pinning_probe.json`, `tests/test_pinning.py`.
 1. **Official protocol unresolved.**  The track emphasizes bench_serving
    `agentic-trace` message compatibility, while current SGLang AgentX
    benchmarking uses InferenceX-style hash/AIPerf tooling.  The hidden protocol
-   and fixed model/tokenizer/commit still need written confirmation.
+   and fixed model/tokenizer/commit still need written confirmation.  Upstream
+   PR #38423 (open/unmerged on 2026-12-21) reports offline multi-turn chat
+   simulation; whether Track 3.2 targets v1.0.0, main, or that PR is unknown.
 2. **Local model/context.**  The real-server grid uses Qwen2.5-0.5B with a
    context override to 40,960; it is not an official model evaluation.
 3. **Message-based offline simulation.**  Stock v1.0.0 Simulator serving

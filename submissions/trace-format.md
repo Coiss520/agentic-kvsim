@@ -270,7 +270,9 @@ calibration item.
 
 ## 7. Open questions that affect the final format
 
-1. Official fixed model/tokenizer and SGLang commit/release.
+1. Official fixed model/tokenizer and SGLang commit/release — including whether
+   the target includes main / open PR #38423's offline multi-turn chat
+   Simulator support (not present in our v1.0.0 image).
 2. Which replay protocol is evaluated: `bench_serving` message agentic-trace
    (chat) or token-ID/InferenceX-style hash replay, or our Autobench path?
 3. Whether the v1.0.0 Simulator adapter must be extended to support message

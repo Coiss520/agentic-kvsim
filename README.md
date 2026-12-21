@@ -25,6 +25,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests, flat-agent prefix-chain sessions, and `--session-prefix` selection; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
 | Derived trace sample | `data/samples/agentx_agentic_trace_sample.json`: 3 selected public AgentX sessions, 11 turns, message-only shape, Qwen2.5 generation tokenizer; sample only, full set generation documented |
 | Official message loader check | v1.0.0 `AgenticTraceDataset` loads the committed sample as 3 rows / 11 turns; per-turn output_tokens ignored, default output length 220; extra fields do not break loading |
+| Upstream multi-turn Simulator | SGLang PR #38423 (open/unmerged, inspected 2026-12-21) adds offline chat simulation/session radix cache; not in our v1.0.0 image; target SGLang version still unconfirmed |
 | Error grid | `error-grid` CLI computes signed/absolute pp errors, pass (mean ≤2pp and max ≤5pp) and excellent (mean ≤1pp) gates; final real-server 4-policy grid still needs official run data |
 | Trace split | deterministic trace-level hash split with byte-preserving JSONL and manifest |
 | Full corpus | 393 traces downloaded, checksum verified, 314/79 split; compact in-memory load ~0.8GB |

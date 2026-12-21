@@ -20,6 +20,27 @@ would make Track 3.2-style agentic trace evaluation reproducible in SGLang.
 - Our local source-inspection evidence:
   `results/hisim_v1.0.0_agentic_trace_support.json`.
 
+## Active upstream work to coordinate with
+
+Open PR [#38423](https://github.com/sgl-project/sglang/pull/38423)
+("Support simulating multi-turn conversations and session radix cache",
+ykdcai) was inspected on 2026-12-21.  It is **open and unmerged**, based on
+main, and reports offline multi-turn chat simulation with
+`--simulator-mode=offline`, `--backend=sglang-oai-chat`,
+`--session-per-conversation`, session radix cache support, and a mocked sampler
+that emits re-tokenization-stable filler tokens.  Its reported validation uses
+generated-shared-prefix 32×10-turn workloads, and cache-hit tokens were about
+3.3% low versus real in its B200 test.  The PR body does not claim
+recorded-assistant-output support.
+
+Implication: Proposal 2 should not duplicate #38423.  The more useful upstream
+contribution from this project is likely (a) agentic-trace extension fields and
+recorded-assistant fixtures, and (b) validation on AgentX-derived workloads,
+either as additions to #38423 or as follow-ups after it lands.  The target
+SGLang commit/version still must be confirmed by the mentor.
+
+Evidence: `results/upstream_pr38423_multiturn_simulator_probe.json`.
+
 ## Proposal 1 — optional session/timing fields in agentic-trace
 
 Add optional, backward-compatible fields to each turn of the existing

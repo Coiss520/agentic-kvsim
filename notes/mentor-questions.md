@@ -18,6 +18,28 @@ W4–W5 确认。不要在没有答复时自行硬编码。
 容量网格和 SGLang commit；以及是否接受/需要我们在这个本地网格基础上按
 官方配置复测。
 
+## 2026-12-21 补充：上游多轮 chat Simulator PR 与目标版本
+
+公开 PR [sgl-project/sglang#38423](https://github.com/sgl-project/sglang/pull/38423)
+（ykdcai）标题为 “Support simulating multi-turn conversations and session
+radix cache”。截至 2026-12-21 检索时状态为 **open、未合并**，基于 main，
+报告支持离线多轮 chat 仿真、`--simulator-mode=offline`、
+`--backend=sglang-oai-chat`、`--session-per-conversation` 与 session radix
+cache。PR 描述中的 mocked sampler 会发出可承受 re-tokenization 的 filler
+token；没有明确声称支持记录的 assistant 输出 token；其实验使用
+generated-shared-prefix 32×10-turn workload。
+
+请确认：
+
+1. Track 3.2 的验收固定 SGLang 版本/commit 是 v1.0.0，还是 main / 含
+   PR #38423 的版本？我们的 v1.0.0 镜像没有该多轮 chat 仿真能力。
+2. 如果目标是更新版本，是否希望我们以该 PR 为基础扩展 AgentX/recorded
+   assistant 支持，而不是另起实现？
+3. 验收是否要求 recorded assistant 输出 token 的 KV；若是，PR 当前的
+   mocked sampler 是否足够，还是需要 trace 扩展？
+
+证据：`results/upstream_pr38423_multiturn_simulator_probe.json`。
+
 ## 2026-12-21 补充：官方 v1.0.0 Simulator 与 agentic-trace 的适配边界
 
 源码检查（SGLang v1.0.0）显示：

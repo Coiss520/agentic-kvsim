@@ -278,6 +278,23 @@ session/timing/output_tokens fields were ignored rather than rejected.  The
 integration script is `scripts/validate_official_agentic_trace.py` and the
 result is `results/agentic_trace_sample_official_load.json`.
 
-We need Mentor confirmation on whether the final evaluation requires direct
-message-based simulation (and if so, whether an upstream simulator extension is
-expected) or accepts the token-ID calibration path used here.
+A further upstream data point (retrieved 2026-12-21): open PR
+[#38423](https://github.com/sgl-project/sglang/pull/38423) reports support for
+offline multi-turn chat simulation (`--simulator-mode=offline`,
+`--backend=sglang-oai-chat`), session radix cache, and `--session-per-conversation`.
+At retrieval it was **open and unmerged**, based on main with commit
+`78b0923...`, +855/-31 lines.  Its body says the mocked sampler emits filler
+tokens that survive re-tokenization and does not claim recorded-assistant-output
+support; its validation uses a generated-shared-prefix 32×10-turn workload and
+reports cache-hit tokens about 3.3% low versus real in its test.  This is the
+most relevant upstream path we found, but it is not part of the v1.0.0 image
+used for our recorded results.  Evidence:
+`results/upstream_pr38423_multiturn_simulator_probe.json`.
+
+We need Mentor confirmation on:
+- which SGLang version/commit Track 3.2 will use (v1.0.0, main, or a PR like
+  #38423);
+- whether the evaluation requires direct message-based simulation and/or
+  recorded assistant output tokens; and
+- whether an upstream simulator extension is expected, or the token-ID
+  calibration path used here is accepted.

@@ -79,6 +79,11 @@
   （9/1/1），默认 output_len=220，附带 session/timing/output_tokens 字段
   未破坏加载；脚本 `scripts/validate_official_agentic_trace.py`，证据
   `results/agentic_trace_sample_official_load.json`。
+- **上游版本调研**：发现 open PR `sgl-project/sglang#38423`（2026-12-21
+  仍 open/unmerged）报告 Simulator 离线多轮 chat + session radix cache；
+  mocked sampler 填充 token，未明确支持 recorded assistant 输出；不在
+  v1.0.0 镜像中。需要 Mentor 明确 Track 3.2 固定版本/是否目标 main 或该 PR；
+  证据 `results/upstream_pr38423_multiturn_simulator_probe.json`。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

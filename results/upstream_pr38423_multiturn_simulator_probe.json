@@ -1,0 +1,50 @@
+{
+  "project": "ModelScope AI Open 2027 Track 3.2",
+  "verified_on": "2026-12-21",
+  "method": "GitHub public pull-request API and PR page inspection",
+  "source_url": "https://github.com/sgl-project/sglang/pull/38423",
+  "api_url": "https://api.github.com/repos/sgl-project/sglang/pulls/38423",
+  "pr": {
+    "number": 38423,
+    "title": "[Simulator] Support simulating multi-turn conversations and session radix cache",
+    "author": "ykdcai",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "merge_commit_sha": null,
+    "created_at": "2026-09-08T05:03:06Z",
+    "updated_at": "2026-09-27T18:36:31Z",
+    "base_ref": "main",
+    "head_sha": "78b09239c44c4ae4ba06b4da2fe3dfe196403a0c",
+    "commits": 7,
+    "changed_files": 14,
+    "additions": 855,
+    "deletions": 31,
+    "comments": 0,
+    "review_comments": 0,
+    "author_reported_scope": [
+      "Previously the Simulator adapter accepted only --backend sglang, while multi-turn replay requires a chat backend.",
+      "Replays multi-turn chat workloads in offline simulated-time mode; each turn is admitted after its predecessor returns.",
+      "Works with agentic-aware session-based KV cache management such as --enable-session-radix-cache.",
+      "Uses --simulator-mode=offline, --backend=sglang-oai-chat, --session-per-conversation in the PR reproducing commands."
+    ],
+    "author_reported_examples": [
+      "32 x 10-turn generated-shared-prefix workload; page_size 64.",
+      "Simulator vs real B200 Llama-3.1-8B cache hit tokens were about 3.3% low in the reported runs.",
+      "Real-time performance metrics were in the same broad range, with known tail/high-contention deviations."
+    ],
+    "known_limitations_reported": [
+      "Weaker fidelity under high contention and in tails.",
+      "Overlap scheduling remains unsupported in the simulator.",
+      "Sessions need an explicit close; offline mode holds closes until turns finish."
+    ],
+    "recorded_assistant_support": "Not stated in the PR body; the body says the mocked sampler emits a filler token that survives re-tokenization. This suggests simulated assistant tokens rather than recorded assistant outputs."
+  },
+  "implications_for_track_3_2": [
+    "The official v1.0.0 image's Simulator adapter still lacks multi-turn chat simulation; PR #38423 is the relevant upstream path discovered on 2026-12-21.",
+    "The PR was still open/unmerged at verification time; it cannot be assumed to be in the competition's pinned SGLang image.",
+    "Our agentic-trace field extensions and recorded-assistant/AgentX fixtures could feed such a simulator, but the PR's reported workload is generated-shared-prefix and may not cover AgentX/recorded assistant outputs.",
+    "We need Mentor confirmation of the target SGLang commit/version and whether PR #38423 or an equivalent functionality will be used by evaluation.",
+    "No upstream PR has been opened by this project."
+  ]
+}
