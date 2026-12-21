@@ -10,9 +10,10 @@ important server-side mechanics that a naive LRU counter misses:
   increment matched nodes (SGLang's insert-side hit accounting);
 * eviction scores follow SGLang's public policy semantics.
 
-It does not yet model request pinning/locking, chunked prefill, page-level
-partial blocks, output-token insertion, or multi-model cache pools.  Those are
-explicit calibration tasks in the execution plan.
+It supports block pinning for the optional recorded active-request schedule.
+It does not yet model SGLang's full request locks/admission, chunked prefill,
+page-level partial blocks, output-token insertion, or multi-model cache pools.
+Those are explicit calibration tasks in the execution plan.
 """
 
 from __future__ import annotations
@@ -111,6 +112,7 @@ class PrefixCache:
         self._total_blocks = 0
         self._evictions = 0
         self._matches = 0
+        self._pinned: dict[Hashable, int] = {}
         self._root = TreeNode(
             key=None,
             parent=None,
@@ -132,6 +134,24 @@ class PrefixCache:
     @property
     def matched_requests(self) -> int:
         return self._matches
+
+    @property
+    def pinned_blocks(self) -> int:
+        return len(self._pinned)
+
+    def pin_blocks(self, block_ids: Sequence[Hashable]) -> None:
+        """Protect active-request blocks from eviction until unpinned."""
+
+        for key in block_ids:
+            self._pinned[key] = self._pinned.get(key, 0) + 1
+
+    def unpin_blocks(self, block_ids: Sequence[Hashable]) -> None:
+        for key in block_ids:
+            count = self._pinned.get(key, 0)
+            if count <= 1:
+                self._pinned.pop(key, None)
+            else:
+                self._pinned[key] = count - 1
 
     def _next_serial(self) -> int:
         self._serial += 1
@@ -190,20 +210,27 @@ class PrefixCache:
         evicted_at_start = self._evictions
         while self._total_blocks > self.config.capacity_blocks:
             node: TreeNode | None = None
+            deferred: list[tuple[Any, int, int, TreeNode]] = []
             while self._heap:
-                _score, _serial, version, candidate = heapq.heappop(self._heap)
+                entry = heapq.heappop(self._heap)
+                _score, _serial, version, candidate = entry
                 if (
                     candidate.alive
                     and candidate.parent is not None
                     and not candidate.children
                     and candidate.version == version
                 ):
+                    if candidate.key in self._pinned:
+                        deferred.append(entry)
+                        continue
                     node = candidate
                     break
+            for entry in deferred:
+                heapq.heappush(self._heap, entry)
             if node is None:
                 raise RuntimeError(
-                    "cache is over capacity but no evictable leaf remains; "
-                    "the active-request/pinning model is missing"
+                    "cache is over capacity but every evictable leaf is "
+                    "pinned by an active request"
                 )
             self._delete_leaf(node)
         return self._evictions - evicted_at_start

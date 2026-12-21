@@ -9,13 +9,23 @@
   组切分到 74 个会话（派生 44 个 flat-agent session）。
 - 新增 `replay_sequence`，保留会话切分前的同到达时间全局排序；与旧加载器
   逐项比较 658 个请求指纹序列一致。新增 flat-agent fixture、loader/消息桥/
-  序列化回归测试；当前 **56 passed**，版本 **0.13.0**。CLI 用真实 Qwen
+  序列化回归测试；当时 **56 passed**，版本 **0.13.0**。CLI 用真实 Qwen
   tokenizer 转换 fixture 得到 6 conversations / 10 turns。
 - **v0.13.0 打包验证**：wheel 在全新 venv 安装成功，含 `sessionize.py`
   等新模块与 HiSim 资产；安装后的 sessionization smoke、CLI 与 Hisim
   dry-run 通过，证据 `results/packaging_verification_v0.13.0.json`。
 - 本地提交 `d865a2d` 的 clone 在无 `data/raw` 环境中 56 项测试通过，
   证据 `results/clean_checkout_test_v0.13.0.json`。
+- **v0.14 active-request pinning**：`cache.py` / `radix_cache.py` 增加
+  block pin/unpin，模拟器与 CLI 增加 `--schedule serialized|recorded`；
+  recorded 按记录到达和 `api_time` pin prompt block。微 trace 命中由
+  64 提升到 128 tokens；6-trace sample 在 capacity=2048 blocks 时会因
+  活跃 pin 超过容量而报错，capacity=8192 时与 serialized 命中率相同。
+  新增 4 测试，当前 **60 passed**，版本 **0.14.0**；证据
+  `results/pinning_probe.json`。尚未实现 admission/queue/preemption。
+- **v0.14.0 打包验证**：wheel 在全新 venv 安装成功，安装后 schedule
+  smoke 64→128 tokens、CLI 与 Hisim dry-run 通过，证据
+  `results/packaging_verification_v0.14.0.json`。
 - 仍未实现 AIPerf 的 worker-group/auxiliary 分类与完整 parent/join DAG；
   官方隐藏 trace 是否包含 flat agents 仍需 Mentor 确认。
 

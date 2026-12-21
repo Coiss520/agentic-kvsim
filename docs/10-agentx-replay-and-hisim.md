@@ -227,3 +227,18 @@ Limitations: our implementation does not reproduce AIPerf's worker-group or
 auxiliary-sidecar classification, its parent/join DAG edges, or its full model
 inheritance rules.  Whether the Track 3.2 hidden replay expects those semantics
 still requires Mentor confirmation.
+
+## 8. Active-request pinning approximation (v0.14)
+
+The custom simulator now supports `--schedule recorded` for both `simulate` and
+`sweep`.  A request pins its prompt blocks from its recorded arrival until
+`arrival + api_time_ms`; other requests arriving in that window still process
+in arrival order but cannot evict the pinned blocks.  A four-turn micro trace
+(capacity 3 blocks) changes hit tokens from 64 (serialized) to 128 (recorded).
+On the six-trace sample, capacity 2048 blocks raises because the set of active
+pinned prefixes cannot fit; capacity 8192 blocks gives the same hit rate as
+serialized.  Thus recorded pinning is a fidelity building block, not a full
+closed-loop scheduler: admission/queueing/preemption, output-token KV, and the
+official SGLang process configuration are still missing.  The official HiSim
+backend remains the preferred path for four-policy accuracy until the exact
+operating point and admission policy are confirmed.

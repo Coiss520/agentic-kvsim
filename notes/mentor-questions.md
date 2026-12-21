@@ -156,7 +156,10 @@ decode=1。仅把自定义新节点初始 `hit_count` 从 1 改为 0 的实验�
    多 session 的排队/并发上限是多少？是否以真实 server 的完成时间为虚拟
     时钟推进依据？请求在 server 内的排队是否也由仿真器模拟？是否与 SGLang
     PR #38812 的 replay driver 一样，把服务端生成的 assistant 回复作为下一
-    轮历史，并支持“记录的 assistant 回复”用于对账？
+    轮历史，并支持“记录的 assistant 回复”用于对账？另外，活跃请求的
+   匹配 prefix 是否在生成期间全程加锁、容量不足时是排队还是抢占？我们
+   的 `--schedule recorded` 仅按 `arrival + api_time` 固定 pin prompt block，
+   没有模拟这个 admission 策略，请确认是否需要。
 
 11. **提交格式与扩展字段。**
     官方提交是否接受在现有 `agentic-trace` 上**新增**字段？是否需要同时

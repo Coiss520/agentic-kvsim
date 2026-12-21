@@ -1,13 +1,13 @@
-# 实验记录（v0.13.0）
+# 实验记录（v0.14.0）
 
-记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18；flat-agent 会话切分更新于 2026-12-21（Asia/Shanghai）；当前 v0.13.0
+记录日期：2026-12-15；v0.11.0 更新于 2026-12-17；真实 server 微验证与消息桥更新于 2026-12-18；flat-agent 会话切分与 recorded pinning 更新于 2026-12-21（Asia/Shanghai）；当前 v0.14.0
 
 ## 环境
 
 - Windows + CPython 3.13.9
-- 代码：`agentic-kvsim 0.13.0`（当前工作区）
+- 代码：`agentic-kvsim 0.14.0`（当前工作区）
 - v0 运行时只依赖 Python 标准库
-- 测试依赖：`pytest`（56 项）
+- 测试依赖：`pytest`（60 项）
 - 真实 SGLang server：**已完成本地微验证（2026-12-18）**：SGLang v1.0.0
   GPU 镜像 + Qwen2.5-0.5B，LRU token-ID 与聊天回放；官方固定模型、
   长上下文和四策略真实 server 网格仍未对齐，见
@@ -543,7 +543,7 @@ per-model 的解释。
   session，总 conversation 74 个；与旧显式 session 加载器的 658-turn 指纹序列
   逐项比较一致（通过 `replay_sequence` 保留同到达时间排序）。
 - 新增 flat-agent fixture（交错主链、join seam、subagent 内部交错链）及
-  消息桥/序列化/顺序回归测试；当前 **56 passed**，版本 **0.13.0**。
+  消息桥/序列化/顺序回归测试；当时 **56 passed**，版本 **0.13.0**。
 - 打包：v0.13.0 wheel 在全新 venv 安装成功，确认含 `sessionize.py`、
   `agentic_bridge.py`、`token_replay.py` 与 HiSim 资产；安装后的
   sessionization smoke、CLI 帮助和 HiSim dry-run 均通过，证据
@@ -554,6 +554,30 @@ per-model 的解释。
   的完整 worker/auxiliary/DAG 语义。若真实 server 的调度依赖这些关系，
   当前简化会话只足以作为近似。
 
+### v0.14：recorded 固定调度与 active-request pinning（2026-12-21）
+
+- 在 `cache.py` / `radix_cache.py` 增加 block pin/unpin：page 驱逐跳过被 pin
+  的尾块，node 驱逐跳过含 pinned block 的整节点，候选在后续解锁后仍可被驱逐。
+- `simulate` / `sweep` 增加 `schedule`：默认 `serialized` 保持旧结果；
+  `recorded` 按记录到达时间处理请求，并把每个请求的 prompt block 从到达
+  一直 pin 到 `arrival + api_time_ms`，之后才释放。CLI 暴露
+  `--schedule serialized|recorded`。
+- 4-turn、capacity=3 blocks 微 trace：serialized 命中 64 tokens，recorded
+  命中 128 tokens；新增 `results/pinning_probe.json` 记录。
+- 6-trace sample 上：
+  - capacity=2048 blocks 时 recorded 会触发
+    `cache is over capacity but every evictable leaf is pinned by an active request`
+    ——当前 fixed schedule 缺少 admission/queueing，不能把全部活跃前缀同时
+    装入容量；
+  - capacity=8192 blocks 时 recorded 与 serialized 命中率均为
+    `0.9400184354684945`，说明 pinning 在宽容量下不改变结果。
+- 新增 4 个 pinning/调度测试，当前 **60 passed**，版本 **0.14.0**。
+- 打包：v0.14.0 wheel 在全新 venv 安装成功，安装后的
+  `simulate/sweep --schedule`、pinning smoke 与 HiSim dry-run 均通过，
+  证据 `results/packaging_verification_v0.14.0.json`。
+- 仍未建模：容量不足时的排队/抢占、动态闭环重排、output-token KV、完整
+  请求锁语义和 AIPerf parent/join DAG。recorded 是近似而非官方调度器。
+
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
 | 缺口 | 当前 v0 | 对误差的潜在影响 |
@@ -563,7 +587,7 @@ per-model 的解释。
 | 回放器真实 server 验证 | 已对真实 SGLang v1.0.0 运行 3 请求闭环 fixture，并用消息式 AgentX 桥生成 trace 做 2-turn smoke（输出 4/6，第二轮 cached 64/260） | 官方 AgentX 桥协议（length-synthetic vs timed-trace）和长上下文仍待确认 |
 | flat-agent 会话切分 | v0.13 实现 hash-prefix-chain 简化子集；6-trace 样本由 30 个显式组扩为 74 个会话 | 未实现 AIPerf worker-group/auxiliary 与完整 parent/DAG 语义，若官方隐藏依赖这些关系仍会有偏差 |
 | 闭环回放 | 按记录到达时间 open-loop | 并发/排队/完成顺序会改变缓存 |
-| active request pinning | 无 | 容量紧张时仿真可能过早驱逐 |
+| active request pinning | v0.14 可选 `recorded` 固定调度：prompt block pin 到 `arrival+api_time`；默认仍 serialized | 未建模 admission/queue/preemption；容量装不下活跃前缀时会报错，不能直接用于官方并发网格 |
 | 输出 token 入缓存 | 不插入 | 占据缓存容量并影响后续前缀 |
 | 多模型 | 已实现 per_model（默认）/ global ablation | 官方是否先按固定模型过滤、以及每模型容量口径仍需确认 |
 | partial page | 固定 64-token 块 | 非 64 对齐 prompt 的尾块会有偏差 |

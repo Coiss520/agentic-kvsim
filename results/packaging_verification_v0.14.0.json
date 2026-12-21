@@ -1,0 +1,66 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.14.0",
+  "verified_on": "2026-12-21",
+  "python": "3.13.9",
+  "build": {
+    "command": "python -m pip wheel . --no-deps --no-build-isolation -w results/runs/pkg_v0.14/dists",
+    "wheel": "agentic_kvsim-0.14.0-py3-none-any.whl",
+    "bytes": 68949,
+    "sha256": "ff55f43a64d548729b08f5d1405e8b3f88be15a8f82ad62628079a1d2dbfb9ba",
+    "members": 23
+  },
+  "wheel_checks": {
+    "agentic_kvsim/cache.py": true,
+    "agentic_kvsim/radix_cache.py": true,
+    "agentic_kvsim/simulator.py": true,
+    "agentic_kvsim/sessionize.py": true,
+    "agentic_kvsim/hisim_assets/HiSim.Dockerfile": true,
+    "agentic_kvsim/hisim_assets/docker_hisim_autobench.sh": true,
+    "clean_venv_install": "python -m pip install --no-deps <wheel> succeeded",
+    "installed_version": "0.14.0",
+    "entry_point": "agentic-kvsim"
+  },
+  "checks": [
+    {
+      "command": "agentic-kvsim --help",
+      "status": 0,
+      "observed": "help lists simulate, sweep, replay, bridge and Hisim commands"
+    },
+    {
+      "command": "agentic-kvsim simulate --help",
+      "status": 0,
+      "observed": "--schedule {serialized,recorded} is present"
+    },
+    {
+      "command": "agentic-kvsim sweep --help",
+      "status": 0,
+      "observed": "--schedule {serialized,recorded} is present"
+    },
+    {
+      "command": "agentic-kvsim build-hisim-image --dry-run --output results/runs/pkg_v0.14/build_image_dry.json",
+      "status": 0,
+      "observed": "image=agentic-kvsim-hisim:v1.0.0; workdir resolved; dry_run=True"
+    },
+    {
+      "command": "clean-venv python: simulate micro trace serialized vs recorded",
+      "status": 0,
+      "observed": "hit_tokens 64 vs 128; capacity 3 blocks"
+    },
+    {
+      "command": "clean-venv python: load_weka_jsonl on data/fixtures/flat_agent_weka.jsonl",
+      "status": 0,
+      "observed": "13 turns"
+    }
+  ],
+  "host_suite": {
+    "command": "python -m pytest -q",
+    "status": 0,
+    "passed": 60
+  },
+  "notes": [
+    "The clean venv intentionally did not install the optional transformers extra.",
+    "The optional [bridge] extra remains transformers>=4.40 in pyproject.toml.",
+    "Temporary packaging workdir results/runs/pkg_v0.14 is ignored by git."
+  ]
+}

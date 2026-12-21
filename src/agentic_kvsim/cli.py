@@ -199,6 +199,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="page",
     )
     one.add_argument(
+        "--schedule",
+        choices=("serialized", "recorded"),
+        default="serialized",
+        help="recorded pins prompt blocks until arrival + api_time",
+    )
+    one.add_argument(
         "--cache-scope",
         choices=("global", "per_model"),
         default="per_model",
@@ -221,6 +227,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--eviction-granularity",
         choices=("node", "page"),
         default="page",
+    )
+    grid.add_argument(
+        "--schedule",
+        choices=("serialized", "recorded"),
+        default="serialized",
+        help="recorded pins prompt blocks until arrival + api_time",
     )
     grid.add_argument(
         "--cache-scope",
@@ -669,7 +681,12 @@ def main(argv: list[str] | None = None) -> int:
             cache_scope=args.cache_scope,
             eviction_granularity=args.eviction_granularity,
         )
-        result = simulate(trace, config, collect_requests=args.details)
+        result = simulate(
+            trace,
+            config,
+            collect_requests=args.details,
+            schedule=args.schedule,
+        )
         _write_json(result, args.output)
         return 0
 
@@ -688,6 +705,7 @@ def main(argv: list[str] | None = None) -> int:
             cache_scope=args.cache_scope,
             eviction_granularity=args.eviction_granularity,
             collect_requests=args.details,
+            schedule=args.schedule,
         )
         _print_rows(result["rows"])
         _write_json(result, args.output)

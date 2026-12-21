@@ -6,9 +6,11 @@ per node.  SGLang's real ``RadixCache`` instead stores variable-length
 its key.  This module implements that second, more faithful mode at block
 granularity.
 
-It is still a research reference: request locks, chunked prefill, output-token
-insertion and per-model pools are not implemented yet.  Keep both modes
-available until the official acceptance granularity is confirmed.
+It supports active-request block pinning when the simulator runs its optional
+recorded schedule.  It is still a research reference: full SGLang request
+locks/admission, chunked prefill, output-token insertion and per-model pools
+are not implemented yet.  Keep both modes available until the official
+acceptance granularity is confirmed.
 """
 
 from __future__ import annotations
@@ -81,6 +83,7 @@ class RadixPrefixCache:
         self._total_blocks = 0
         self._evictions = 0
         self._matches = 0
+        self._pinned: dict[Hashable, int] = {}
         self._root = RadixNode(
             key=(),
             parent=None,
@@ -102,6 +105,24 @@ class RadixPrefixCache:
     @property
     def matched_requests(self) -> int:
         return self._matches
+
+    @property
+    def pinned_blocks(self) -> int:
+        return len(self._pinned)
+
+    def pin_blocks(self, block_ids: Sequence[Hashable]) -> None:
+        """Protect active-request blocks from eviction until unpinned."""
+
+        for block in block_ids:
+            self._pinned[block] = self._pinned.get(block, 0) + 1
+
+    def unpin_blocks(self, block_ids: Sequence[Hashable]) -> None:
+        for block in block_ids:
+            count = self._pinned.get(block, 0)
+            if count <= 1:
+                self._pinned.pop(block, None)
+            else:
+                self._pinned[block] = count - 1
 
     def _next_serial(self) -> int:
         self._serial += 1
@@ -227,19 +248,33 @@ class RadixPrefixCache:
         evicted_at_start = self._evictions
         while self._total_blocks > self.config.capacity_blocks:
             node: RadixNode | None = None
+            deferred: list[tuple[object, int, int, RadixNode]] = []
             while self._heap:
-                _score, _serial, version, candidate = heapq.heappop(self._heap)
+                entry = heapq.heappop(self._heap)
+                _score, _serial, version, candidate = entry
                 if (
                     candidate.alive
                     and candidate.parent is not None
                     and not candidate.children
                     and candidate.version == version
                 ):
+                    if self.config.eviction_granularity == "page":
+                        blocked = candidate.key[-1] in self._pinned
+                    else:
+                        blocked = any(
+                            block in self._pinned for block in candidate.key
+                        )
+                    if blocked:
+                        deferred.append(entry)
+                        continue
                     node = candidate
                     break
+            for entry in deferred:
+                heapq.heappush(self._heap, entry)
             if node is None:
                 raise RuntimeError(
-                    "cache is over capacity but no evictable leaf remains"
+                    "cache is over capacity but every evictable leaf is "
+                    "pinned by an active request"
                 )
             if self.config.eviction_granularity == "page":
                 self._evict_leaf_page(node)

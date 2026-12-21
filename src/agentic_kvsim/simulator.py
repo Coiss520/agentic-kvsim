@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import heapq
 from dataclasses import asdict
 from typing import Any, Mapping, Sequence
 
@@ -52,13 +53,22 @@ def simulate(
     config: CacheConfig,
     *,
     collect_requests: bool = False,
+    schedule: str = "serialized",
 ) -> dict[str, Any]:
     """Run one policy/capacity configuration over the trace.
 
     Request order is the recorded arrival order, with deterministic tie breaks.
-    One request is completely processed before the next; concurrency and active
-    unpinned request blocks are not represented in v0.
+    The default ``serialized`` schedule processes one request completely before
+    the next.  The optional ``recorded`` schedule approximates active-request
+    pinning: each request protects its prompt blocks from arrival until
+    ``arrival + api_time_ms`` while later requests are still processed in
+    arrival order.  It does not model runtime queueing, closed-loop rescheduling,
+    output-token KV, or subagent parent/join DAG waits.
     """
+
+    if schedule not in {"serialized", "recorded"}:
+        raise ValueError("schedule must be 'serialized' or 'recorded'")
+    active: list[tuple[float, int, Any, Any]] = []
 
     def make_cache() -> Any:
         if config.mode == "block":
@@ -76,18 +86,32 @@ def simulate(
 
     for request_id, turn in enumerate(trace.ordered_requests(), start=1):
         request_count = request_id
+        if schedule == "recorded":
+            while active and active[0][0] <= turn.arrival_ms + 1e-6:
+                _, _, active_cache, active_turn = heapq.heappop(active)
+                active_cache.unpin_blocks(active_turn.input_blocks)
         model_label = turn.model or "<unknown>"
         cache_key = "__global__" if config.cache_scope == "global" else model_label
         cache = caches.get(cache_key)
         if cache is None:
             cache = make_cache()
             caches[cache_key] = cache
+        if schedule == "recorded":
+            # The in-flight request itself pins its prompt prefix during access.
+            cache.pin_blocks(turn.input_blocks)
         result = cache.access(
             turn.input_blocks,
             prompt_tokens=turn.prompt_tokens,
             access_time=float(request_id),
             priority=turn.priority,
         )
+        if schedule == "recorded":
+            duration_ms = max(0.0, turn.api_time_ms or 0.0)
+            end_ms = turn.arrival_ms + duration_ms
+            if end_ms > turn.arrival_ms + 1e-6:
+                heapq.heappush(active, (end_ms, request_id, cache, turn))
+            else:
+                cache.unpin_blocks(turn.input_blocks)
         prompt_tokens += turn.prompt_tokens
         hit_tokens += result["hit_tokens"]
         model_stats = by_model.setdefault(
@@ -108,6 +132,11 @@ def simulate(
                     **result,
                 }
             )
+
+    if schedule == "recorded":
+        while active:
+            _, _, active_cache, active_turn = heapq.heappop(active)
+            active_cache.unpin_blocks(active_turn.input_blocks)
 
     summary = _summary_from_cache(
         policy=config.policy,
@@ -134,7 +163,9 @@ def simulate(
             for stats in sorted(by_model.values(), key=lambda item: item["model"])
         ],
     )
+    summary["schedule"] = schedule
     result: dict[str, Any] = {
+        "schedule": schedule,
         "cache": {
             **asdict(config),
             "policy_config": dict(config.policy_config),
@@ -157,6 +188,7 @@ def sweep(
     cache_scope: str = "per_model",
     eviction_granularity: str = "page",
     collect_requests: bool = False,
+    schedule: str = "serialized",
 ) -> dict[str, Any]:
     """Run the policy x capacity grid."""
 
@@ -176,7 +208,12 @@ def sweep(
                 cache_scope=cache_scope,
                 eviction_granularity=eviction_granularity,
             )
-            result = simulate(trace, config, collect_requests=collect_requests)
+            result = simulate(
+                trace,
+                config,
+                collect_requests=collect_requests,
+                schedule=schedule,
+            )
             rows.append(result["summary"])
 
     return {
@@ -192,6 +229,7 @@ def sweep(
             "cache_mode": mode,
             "cache_scope": cache_scope,
             "eviction_granularity": eviction_granularity,
+            "schedule": schedule,
             "policy_configs": {
                 key.lower(): dict(value) for key, value in configs.items()
             },

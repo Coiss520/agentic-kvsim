@@ -34,7 +34,7 @@ from .token_replay import TokenReplayConfig, replay_autobench
 from .trace import Turn, Trace, load_trace, load_weka_jsonl
 from .agentic_bridge import build_agentic_trace, iter_weka_records, load_tokenizer
 
-__version__ = "0.13.0"
+__version__ = "0.14.0"
 
 __all__ = [
     "CacheConfig",

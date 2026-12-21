@@ -1,0 +1,49 @@
+{
+  "tool": "agentic-kvsim",
+  "version": "0.14.0",
+  "generated_on": "2026-12-21",
+  "micro_trace": {
+    "turns": 4,
+    "total_prompt_tokens": 384,
+    "cache": "radix, LRU, page eviction, capacity 3 blocks of 64 tokens",
+    "serialized": {
+      "hit_tokens": 64,
+      "cache_hit_rate": 0.16666666666666666
+    },
+    "recorded": {
+      "hit_tokens": 128,
+      "cache_hit_rate": 0.3333333333333333,
+      "mechanism": "request 1 arrivals 0/100/300/400 ms with api_time 1000/100/100/100 ms; its pinned prefix survives request 3"
+    }
+  },
+  "agentx_sample": {
+    "path": "data/raw/agentx_weka_sample.jsonl",
+    "requests": 658,
+    "block_size": 64,
+    "config": "radix, LRU, page eviction, default per_model cache scope",
+    "capacities_blocks": [
+      {
+        "capacity_blocks": 2048,
+        "serialized_hit_rate": 0.7114575594891103,
+        "serialized_evicted_blocks": 263974,
+        "recorded": "RuntimeError: cache is over capacity but every evictable leaf is pinned by an active request"
+      },
+      {
+        "capacity_blocks": 8192,
+        "serialized_hit_rate": 0.9400184354684945,
+        "serialized_evicted_blocks": 23380,
+        "recorded_hit_rate": 0.9400184354684945,
+        "recorded_evicted_blocks": 23380
+      }
+    ]
+  },
+  "tests": {
+    "command": "python -m pytest -q",
+    "passed": 60
+  },
+  "limitations": [
+    "recorded is a fixed-arrival active-pinning approximation, not a closed-loop scheduler.",
+    "There is no admission queue/preemption; a capacity that cannot hold all pinned active prefixes raises rather than evicting pinned blocks.",
+    "Output-token KV and full request locks are not modeled yet."
+  ]
+}
