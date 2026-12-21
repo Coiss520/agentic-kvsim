@@ -717,6 +717,11 @@ per-model 的解释。
   <https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace>
   已创建。本地补充 ModelScope 项目/数据集卡片与双链，等待用户 push；
   数据集 release 文件与 README 是否已上传需在魔搭页面核实。
+- ModelScope 页面状态：模型页因没有模型权重/结构文件被标记“预发布”；
+  本项目是工具库，不伪造权重。数据集页目前只有默认 README，需上传
+  `results/runs/modelscope_upload/agentx_weka_6trace_agentic_trace_qwen.zip`
+  （27,068,221 bytes，内含 canonical JSON）和数据集 README。已准备 zip
+  并校验解压后 JSON SHA-256 与 release 一致。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

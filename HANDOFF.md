@@ -14,6 +14,7 @@ final cross-link updates still need to be pushed by the account owner.
 | Local Git | branch `main`; `origin` configured; final cross-link commit to be pushed |
 | Remote | [GitHub](https://github.com/Coiss520/agentic-kvsim) · [ModelScope model](https://modelscope.cn/models/Coiss520/agentic-kvsim) · [ModelScope dataset](https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace) |
 | Registration | submitted 2026-12-15; signup page confirmed; awaiting review |
+| ModelScope status | project and dataset pages created; model page is "预发布" because it has no model weights; dataset page needs the zipped release + README upload |
 | Official SGLang target | unconfirmed (v1.0.0 image used for calibration; PR #38423 is open/unmerged) |
 | Official fixed model/tokenizer/protocol | unconfirmed |
 | Local calibration | four-policy × three-capacity grid: mean **0.012319pp**, worst **0.081126pp**, pass + excellent |
@@ -100,10 +101,21 @@ git status
 git push
 ```
 
-If the ModelScope dataset repository is still empty, upload the derived trace
-release and its dataset README there.  For future official-result updates, keep
-the public artifacts synchronized.  Never push `registration/`, `data/raw/`,
-`data/cache/`, or `results/runs/`.
+The dataset page currently contains only its default README.  Upload
+`results/runs/modelscope_upload/agentx_weka_6trace_agentic_trace_qwen.zip`
+(27,068,221 bytes; contains the canonical 41MB JSON) and
+`submissions/modelscope/dataset-repo/README.md` at the dataset repository root.
+ModelScope's dataset validation expects data files such as `.jsonl`/`.zip`;
+use the zip package rather than the raw `.json`.
+
+The model page remains "预发布" because a model repository normally requires
+model weights/structure files.  This project is a tool repository and does not
+publish weights; do not upload placeholder weights.  Use the dataset page plus
+GitHub as the required public artifacts, or ask the Mentor whether a
+创空间/project page is the expected ModelScope presentation.
+
+For future official-result updates, keep the public artifacts synchronized.
+Never push `registration/`, `data/raw/`, `data/cache/`, or `results/runs/`.
 
 Suggested public-release checks before pushing:
 

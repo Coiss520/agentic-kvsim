@@ -91,6 +91,10 @@
   ModelScope 项目页 `Coiss520/agentic-kvsim` 与数据集页
   `Coiss520/agentic-kvsim-agentx-trace` 已创建。ModelScope 卡片与双链已
   写入本地，待用户 push；数据集内容是否已上传需在页面确认。
+- **魔搭预发布状态**：模型页因缺少模型权重/结构文件被标为预发布，本项目
+  不伪造权重；数据集页只有默认 README，需上传 zip/JSONL 类数据文件和
+  dataset README。已生成 `agentx_weka_6trace_agentic_trace_qwen.zip`
+  （27,068,221 bytes；内含 41MB canonical JSON，解压 SHA 校验通过）。
 - 生成 8 页答辩 deck（`submissions/presentation/`，PPTX + PDF，embedded
   speaker notes）；已用 LibreOffice 逐页渲染检查布局。
 - 新增 `HANDOFF.md`：整理用户侧的 mentor 确认、报名审核、公开仓库创建、

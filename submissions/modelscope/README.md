@@ -19,9 +19,19 @@ Public pages created for the submission:
 
 The dataset repository should contain the public derived release
 `data/release/agentx_weka_6trace_agentic_trace_qwen.json` (74 conversations /
-658 turns) and its dataset README.  Raw AgentX/Weka data, registration
+658 turns) as the zipped upload package
+`agentx_weka_6trace_agentic_trace_qwen.zip` plus its dataset README.  The zip
+contains the canonical JSON; the dataset page's file validation expects data
+file extensions such as `.jsonl`/`.zip`.  Raw AgentX/Weka data, registration
 materials, local model caches, and run outputs are not part of either public
 repository.
+
+The model page is currently marked "预发布" by ModelScope because a model
+repository normally requires model weights/structure files; this project is a
+tool repository and does not publish weights.  Do not upload placeholder
+weights.  Use the dataset page plus GitHub as the required public artifacts,
+or ask the Mentor whether a 创空间/project page is the expected ModelScope
+presentation.
 
 ## Visibility note
 

@@ -15,6 +15,7 @@ Track 3.2**.
 | File | `agentx_weka_6trace_agentic_trace_qwen.json` |
 | Size | 41,083,542 bytes |
 | SHA-256 | `53b509337c8b9e94b693b83a72ae94307a25252f3f08343779799aee8c1556bb` |
+| ModelScope upload package | `agentx_weka_6trace_agentic_trace_qwen.zip` (27,068,221 bytes; contains the canonical JSON; SHA-256 `a92ca7b29b32f6fccd0e8fe930ecc1e9e1a91fb79dd0ec89bd3aaa7dbdc8064b`) |
 | Shape | 74 conversations / 658 turns; top-level `metadata` + `conversations` |
 | Source scope | Six public AgentX/Weka sample traces; includes recovered flat-agent sessions and explicit subagent groups |
 | Tokenization | Synthetic Qwen2.5 tokenizer filler; **not** the official fixed Track 3.2 tokenizer unless confirmed by the organizers |
@@ -33,6 +34,12 @@ Track 3.2**.
   AgentX corpus. The full corpus has not been generated for this release.
 
 ## Usage
+
+On ModelScope, upload `agentx_weka_6trace_agentic_trace_qwen.zip` and this
+`README.md` at the repository root.  The zip contains the canonical JSON file
+above; extracting it reproduces the listed SHA-256.  ModelScope's dataset file
+check expects data files in formats such as `.jsonl`/`.zip`, which is why the
+dataset page uses the zip package rather than the raw `.json` upload.
 
 The dataset is in the message format accepted by the SGLang v1.0.0
 `AgenticTraceDataset`; in our validation, that loader read it as **74 rows /
