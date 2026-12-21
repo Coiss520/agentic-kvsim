@@ -68,7 +68,10 @@ are documented in `submissions/trace-format.md`.
   grid.
 - **Micro-validation:** a 16-request LRU token-ID pilot matched official HiSim
   at 0.0000 pp; closed-loop chat replay completed all requests and returned
-  cached-token usage fields.
+  cached-token usage fields.  A local-Qwen recorded-assistant smoke replayed a
+  synthetic two-turn fixture on a fresh server; both turns used recorded
+  history, and prompt/cached token counts matched the generation pass
+  (93/167; 0/64).
 - **Message trace sample:** a derived three-session, eleven-turn
   `agentic-trace` sample is committed under `data/samples/`, with provenance,
   license notes, and generation command.  The actual SGLang v1.0.0

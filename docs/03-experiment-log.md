@@ -684,6 +684,13 @@ per-model 的解释。
 - 新增顶部 `HANDOFF.md`：汇总可交付成果、用户必须完成的 mentor 确认/
   报名审核/公开仓库/官方配置复测/上游 PR，以及 competition definition
   of done 和禁止提交项。
+- 真实 server `recorded-assistant` 冒烟：用本地 Qwen 生成两轮 synthetic fixture
+  的 assistant 回复，再在全新 server 上以 `--recorded-assistant`/`--recorded-output-len`
+  重放；两轮 `recorded_assistant_used=true`，prompt tokens 93/167、cached
+  0/64、completion 4/6 与 generation pass 全部一致。证据
+  `results/real_server_recorded_assistant_{generation,replay}.json`、
+  `results/recorded_assistant_smoke_comparison.json`、`data/fixtures/message_recorded_smoke.json`。
+  该 fixture 为 synthetic/test-bridge，不是 AgentX 或官方模型。
 - 新增 `scripts/run_demo.py` 一键最小 demo（fixture simulation、message
   sample、error-grid recheck；无需 Docker/GPU/tokenizer），实际运行输出
   pass=True/excellent=True；已写入 README/demo/reproduction。

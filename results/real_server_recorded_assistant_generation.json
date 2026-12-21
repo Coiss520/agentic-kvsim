@@ -1,0 +1,50 @@
+{
+  "tool": "recorded-assistant quality smoke (local Qwen2.5-0.5B via SGLang v1.0.0)",
+  "started_at_utc": "2026-12-21T09:46:24.812564+00:00",
+  "config": {
+    "base_url": "http://127.0.0.1:30000",
+    "endpoint": "/v1/chat/completions",
+    "temperature": 0.0,
+    "max_tokens": "per-turn recorded output_tokens",
+    "server": "SGLang v1.0.0, page_size=64, context=16384, max_total_tokens=65536, max_running_requests=1"
+  },
+  "source_fixture": "results/runs/test_bridge_trace.json",
+  "output_fixture": "data/fixtures/message_recorded_smoke.json",
+  "summary": {
+    "sessions": 1,
+    "requests": 2,
+    "successful": 2,
+    "failed": 0,
+    "prompt_tokens": 260,
+    "cached_tokens": 64,
+    "completion_tokens": 10
+  },
+  "requests": [
+    {
+      "session_id": "test-bridge",
+      "turn_index": 0,
+      "status": "ok",
+      "model": "test-model",
+      "requested_max_tokens": 4,
+      "prompt_tokens": 93,
+      "completion_tokens": 4,
+      "cached_tokens": 0,
+      "assistant_chars": 10,
+      "assistant_sha256": "fc310f112579445dff5cbff3e5531391c182e4fa8d71b53ac18d3bf3c9476791",
+      "finish_reason": "length"
+    },
+    {
+      "session_id": "test-bridge",
+      "turn_index": 1,
+      "status": "ok",
+      "model": "test-model",
+      "requested_max_tokens": 6,
+      "prompt_tokens": 167,
+      "completion_tokens": 6,
+      "cached_tokens": 64,
+      "assistant_chars": 30,
+      "assistant_sha256": "09bf8874749ed40c9a316557d2d22c56dc4ceec85f3ec1d96867ec9d777b4998",
+      "finish_reason": "length"
+    }
+  ]
+}

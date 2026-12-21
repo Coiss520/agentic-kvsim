@@ -47,6 +47,7 @@ by a tracked command, and explicitly labeled smoke/uncalibrated or final.
 | `agentx_message_sample_manifest.json` | Manifest for the committed derived AgentX message sample | 3 selected sessions, 11 turns, 492KB, Qwen2.5 tokenizer, message-only format; 61 tests |
 | `agentic_trace_sample_official_load.json` | Actual SGLang v1.0.0 `AgenticTraceDataset` loaded the committed message sample | 3 rows / 11 turns; fixed default output length 220; add-on fields ignored |
 | `agentic_trace_full_release_official_load.json` | Official loader validation of the full six-trace derived release | 74 rows / 658 turns; default output length 220; release at `data/release/` |
+| `recorded_assistant_smoke_comparison.json` | Generation vs fresh-server recorded-assistant replay on a synthetic two-turn local-Qwen fixture | 2/2 successful; recorded history used both turns; prompts 93/167 and cached 0/64 match generation |
 | `upstream_pr38423_multiturn_simulator_probe.json` | Public GitHub inspection of SGLang PR #38423 | Open/unmerged as of 2026-12-21; adds offline multi-turn chat simulation/session radix cache; target version needs mentor confirmation |
 | `packaging_verification_v0.15.0.json` | v0.15.0 wheel, clean-venv install, bridge `--session-prefix` and sample checks | installed sample load 3 conversations/11 turns; schedule/HiSim dry-run passed |
 | `clean_checkout_test_v0.15.0.json` | Local git clone of v0.15.0 commit `e24da22` without `data/raw` | 61 tests passed from the clean checkout; verifies derived sample and session-filter code are committed |

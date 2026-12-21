@@ -14,6 +14,7 @@ confirmation.
 | Clean checkout | 65 tests pass without `data/raw` | `results/clean_checkout_test_v0.16.0.json` |
 | Local real-server 4×3 grid | mean 0.012319pp, worst 0.081126pp, pass + excellent | [error-grid.md](error-grid.md), [error-grid.csv](error-grid.csv) |
 | Official message-loader check | v1.0.0 `AgenticTraceDataset` accepts the sample (3 rows / 11 turns) and the full six-trace release (74 rows / 658 turns) | `results/agentic_trace_sample_official_load.json`, `results/agentic_trace_full_release_official_load.json` |
+| Recorded-assistant real-server smoke | 2/2 success; recorded history used on both turns; prompt/cached tokens match generation pass (93/167; 0/64) | `results/recorded_assistant_smoke_comparison.json` |
 | Official hidden-model grid | **not available/not claimed** | awaiting mentor/protocol/model |
 
 ## 1. Trace set and session recovery
@@ -110,6 +111,12 @@ Evidence: [error-grid.md](error-grid.md), [error-grid.csv](error-grid.csv),
 - **Sessionization/order:** the six-trace sample's 658-turn fingerprint order
   is preserved; flat-agent recovery increases sessions from 30 explicit groups
   to 74.
+- **Recorded-assistant real-server smoke:** a synthetic two-turn fixture was
+  generated with local Qwen2.5, then replayed on a fresh server with
+  `--recorded-assistant`.  Both turns used recorded history; prompt tokens
+  93/167 and cached tokens 0/64 matched the generation pass.  This validates
+  the recorded-history mechanism for a deterministic local model, not the
+  official model or output-token KV.
 
 Evidence: `results/real_server_agentx_8192_lru*.json`,
 `docs/13-real-server-calibration.md`,

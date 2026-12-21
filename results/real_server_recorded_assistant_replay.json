@@ -1,0 +1,120 @@
+{
+  "started_at_utc": "2026-12-21T09:47:42.187261+00:00",
+  "config": {
+    "base_url": "http://127.0.0.1:30000",
+    "model": "default",
+    "endpoint": "/v1/chat/completions",
+    "max_tokens": 8,
+    "temperature": 0.0,
+    "timeout_s": 120.0,
+    "max_concurrency": 1,
+    "respect_arrival_offsets": false,
+    "use_recorded_assistant": true,
+    "return_cached_tokens_details": true,
+    "use_recorded_output_len": true
+  },
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-trace.v1",
+      "source": "synthetic test-bridge message smoke fixture (not AgentX)",
+      "generator": "agentic_kvsim.agentic_bridge; length-synthetic conversion following SGLang PR #38812",
+      "block_size": 64,
+      "output_len": null,
+      "max_turns": 2,
+      "include_subagents": false,
+      "min_delta_tokens": 32,
+      "context_reset_ratio": 0.1,
+      "seed": 42,
+      "statistics": {
+        "num_conversations": 1,
+        "num_turns": 2,
+        "total_prompt_tokens": 192,
+        "max_prompt_tokens": 128,
+        "total_output_tokens": 10,
+        "mean_output_len": 5.0
+      },
+      "recorded_assistant_generation": {
+        "model": "Qwen2.5-0.5B-Instruct",
+        "runtime": "SGLang v1.0.0 (lmsysorg/sglang:v1.0.0-cu130-runtime)",
+        "endpoint": "/v1/chat/completions",
+        "temperature": 0.0,
+        "max_tokens": "per-turn output_tokens (4, 6)"
+      },
+      "conversation_count": 1,
+      "total_prompt_tokens": 192
+    },
+    "conversations": 1,
+    "turns": 2
+  },
+  "summary": {
+    "sessions": 1,
+    "requests": 2,
+    "successful": 2,
+    "failed": 0,
+    "prompt_tokens": 260,
+    "cached_tokens": 64,
+    "cache_hit_rate": 0.24615384615384617,
+    "cached_tokens_missing": 0,
+    "wall_time_ms": 1408.6226999997962
+  },
+  "requests": [
+    {
+      "conversation_index": 0,
+      "session_id": "test-bridge",
+      "turn_index": 0,
+      "model": "test-model",
+      "requested_max_tokens": 4,
+      "status": "ok",
+      "latency_ms": 1308.4223000005295,
+      "finish_reason": "length",
+      "prompt_tokens": 93,
+      "completion_tokens": 4,
+      "cached_tokens": 0,
+      "cache_hit_rate": 0.0,
+      "assistant_chars": 10,
+      "assistant_sha256": "fc310f112579445dff5cbff3e5531391c182e4fa8d71b53ac18d3bf3c9476791",
+      "raw_usage": {
+        "prompt_tokens": 93,
+        "total_tokens": 97,
+        "completion_tokens": 4,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "recorded_assistant_used": true
+    },
+    {
+      "conversation_index": 0,
+      "session_id": "test-bridge",
+      "turn_index": 1,
+      "model": "test-model",
+      "requested_max_tokens": 6,
+      "status": "ok",
+      "latency_ms": 99.31510000023991,
+      "finish_reason": "length",
+      "prompt_tokens": 167,
+      "completion_tokens": 6,
+      "cached_tokens": 64,
+      "cache_hit_rate": 0.38323353293413176,
+      "assistant_chars": 30,
+      "assistant_sha256": "09bf8874749ed40c9a316557d2d22c56dc4ceec85f3ec1d96867ec9d777b4998",
+      "raw_usage": {
+        "prompt_tokens": 167,
+        "total_tokens": 173,
+        "completion_tokens": 6,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "recorded_assistant_used": true
+    }
+  ]
+}

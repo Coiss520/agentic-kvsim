@@ -1,0 +1,75 @@
+{
+  "tool": "recorded-assistant real-server smoke comparison",
+  "fixture": {
+    "path": "data\\fixtures\\message_recorded_smoke.json",
+    "bytes": 2031,
+    "sha256": "c49c44ac96d1cff61a3cc83169d1a0f07ebc8b268616510adf9e68f77c1360b0"
+  },
+  "generation_result": "results/real_server_recorded_assistant_generation.json",
+  "recorded_assistant_result": "results/real_server_recorded_assistant_replay.json",
+  "model": "Qwen2.5-0.5B-Instruct (local test model)",
+  "runtime": "SGLang v1.0.0; page_size=64; context=16384; capacity=65536",
+  "rows": [
+    {
+      "turn_index": 0,
+      "generation_pass": {
+        "prompt_tokens": 93,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "requested_max_tokens": 4
+      },
+      "recorded_assistant_pass": {
+        "prompt_tokens": 93,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "requested_max_tokens": 4
+      },
+      "recorded_assistant_used": true,
+      "values_match": true
+    },
+    {
+      "turn_index": 1,
+      "generation_pass": {
+        "prompt_tokens": 167,
+        "cached_tokens": 64,
+        "completion_tokens": 6,
+        "requested_max_tokens": 6
+      },
+      "recorded_assistant_pass": {
+        "prompt_tokens": 167,
+        "cached_tokens": 64,
+        "completion_tokens": 6,
+        "requested_max_tokens": 6
+      },
+      "recorded_assistant_used": true,
+      "values_match": true
+    }
+  ],
+  "all_values_match": true,
+  "recorded_assistant_used_all_turns": true,
+  "generation_summary": {
+    "sessions": 1,
+    "requests": 2,
+    "successful": 2,
+    "failed": 0,
+    "prompt_tokens": 260,
+    "cached_tokens": 64,
+    "completion_tokens": 10
+  },
+  "recorded_assistant_summary": {
+    "sessions": 1,
+    "requests": 2,
+    "successful": 2,
+    "failed": 0,
+    "prompt_tokens": 260,
+    "cached_tokens": 64,
+    "cache_hit_rate": 0.24615384615384617,
+    "cached_tokens_missing": 0,
+    "wall_time_ms": 1408.6226999997962
+  },
+  "notes": [
+    "The fixture is synthetic and not an AgentX-derived trace; it validates the replayer mode with local Qwen2.5-0.5B.",
+    "Generation pass records real assistant responses into the fixture; the replay pass uses those recorded responses as history on a fresh server and discards live replies.",
+    "Prompt tokens 93/167 and cached tokens 0/64 are identical across both passes; this does not establish official hidden-model or output-token-KV parity."
+  ]
+}

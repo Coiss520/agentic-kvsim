@@ -178,6 +178,32 @@ Evidence:
 - [page_size=64 chat replay](../results/real_server_chat_replay.json)
 - [page_size=1 chat replay](../results/real_server_chat_replay_p1.json)
 
+### Recorded-assistant replay (2026-12-21)
+
+A synthetic two-turn message fixture
+(`data/fixtures/message_recorded_smoke.json`, not AgentX) was used to validate
+the recorded-assistant history mode end to end on local Qwen2.5-0.5B.  A
+generation pass recorded real assistant replies into the fixture; a fresh
+server then replayed the fixture with `--recorded-assistant` and
+`--recorded-output-len`, discarding live replies for later-turn history.
+
+| Turn | prompt tokens (generation / recorded) | cached tokens (generation / recorded) | completion tokens (generation / recorded) |
+| ---: | ---: | ---: | ---: |
+| 0 | 93 / 93 | 0 / 0 | 4 / 4 |
+| 1 | 167 / 167 | 64 / 64 | 6 / 6 |
+
+Both recorded-mode requests were `recorded_assistant_used=true`; all measured
+prompt/cached/completion values matched the generation pass.  This validates
+the replayer's recorded-history path and deterministic server behavior on a
+non-AgentX synthetic fixture.  It does not establish official hidden-model or
+output-token-KV parity.
+
+Evidence:
+
+- [recorded-assistant replay](../results/real_server_recorded_assistant_replay.json)
+- [generation pass](../results/real_server_recorded_assistant_generation.json)
+- [comparison evidence](../results/recorded_assistant_smoke_comparison.json)
+
 ## Limitations and unresolved questions
 
 - The model is a local 0.5B Qwen model, not the official fixed model/tokenizer;

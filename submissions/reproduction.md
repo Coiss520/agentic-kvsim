@@ -223,6 +223,27 @@ argument list or verify the server receives valid JSON.  The recorded runs used
 a Python wrapper for this reason.  The local model's separate policy configs
 are listed in `results/real_server_agentx_40960_grid_manifest.json`.
 
+### Recorded-assistant replay smoke
+
+A synthetic two-turn fixture with local-Qwen recorded replies is committed at
+`data/fixtures/message_recorded_smoke.json`.  Against a fresh local Qwen
+server, replay it with the recorded history mode:
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m agentic_kvsim.cli replay `
+  --trace data/fixtures/message_recorded_smoke.json `
+  --base-url http://127.0.0.1:30000 `
+  --endpoint /v1/chat/completions --max-tokens 8 --temperature 0 `
+  --max-concurrency 1 --recorded-assistant --recorded-output-len `
+  --output results/real_server_recorded_assistant_replay.json
+```
+
+Expected: 2/2 successful, both turns `recorded_assistant_used=true`, prompt
+tokens 93/167, cached tokens 0/64, matching the generation pass in
+`results/real_server_recorded_assistant_generation.json`.  This is a
+synthetic/local-Qwen mechanism test, not AgentX or official hidden-model data.
+
 ## 6. Recompute the error grid
 
 ```powershell

@@ -78,6 +78,7 @@ file, but the result will be much larger than this repository release.
 | `fixtures/synthetic_agentx.jsonl` | Hand-written Weka-format traces for deterministic pipeline tests |
 | `fixtures/flat_agent_weka.jsonl` | Interleaved flat-agent, join-seam, and subagent-internal chain cases |
 | `fixtures/extended_agentic_trace.json` | Extended trace JSON example with messages + cache_keys + timing |
+| `fixtures/message_recorded_smoke.json` | Synthetic two-turn message fixture with local-Qwen recorded assistant replies; recorded-assistant real-server smoke |
 
 The synthetic fixture deliberately reuses the same local block numbers in
 different traces. The loader must namespace them; this is covered by
