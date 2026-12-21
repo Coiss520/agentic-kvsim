@@ -1,0 +1,41 @@
+{
+  "package": "agentic-kvsim",
+  "version": "0.16.0",
+  "commit": "847efe72d62bd73a8ac789d6ba9c312b8cf64ab5",
+  "verified_on": "2026-12-21",
+  "clone_method": "local git clone of the final working tree containing the full derived release, recorded-assistant fixture, defense deck/PDF, and recorder script",
+  "clone_workdir": "results/runs/clean_clone_v0.16.0_final (ignored by git)",
+  "data_raw_present": false,
+  "registration_present": false,
+  "tracked_files": 175,
+  "artifacts": {
+    "data/release/agentx_weka_6trace_agentic_trace_qwen.json": {
+      "bytes": 41083542,
+      "sha256": "53b509337c8b9e94b693b83a72ae94307a25252f3f08343779799aee8c1556bb"
+    },
+    "data/fixtures/message_recorded_smoke.json": {"bytes": 2468},
+    "submissions/presentation/agentic-kvsim-track3.2-demo.pptx": {"bytes": 186319},
+    "submissions/presentation/agentic-kvsim-track3.2-demo.pdf": {"bytes": 472750},
+    "scripts/record_message_assistants.py": {"bytes": 11524}
+  },
+  "commands": [
+    "git clone . results/runs/clean_clone_v0.16.0_final",
+    "cd results/runs/clean_clone_v0.16.0_final",
+    "python scripts/audit_public_release.py",
+    "python scripts/run_demo.py",
+    "python -m pytest -q",
+    "python scripts/record_message_assistants.py --help"
+  ],
+  "checks": {
+    "public_release_audit": "passed",
+    "demo": "3 conversations / 11 sample turns; 12-combination error grid mean 0.012319pp worst 0.081126pp pass+excellent",
+    "tests_collected": 65,
+    "tests_status": "pass",
+    "recorder_cli_help": "passed"
+  },
+  "notes": [
+    "The clone contains no data/raw, data/cache, registration, or results/runs files.",
+    "Docker/GPU heavy calibration runs were not rerun here; their tracked evidence is in results and docs/13.",
+    "This verifies the final tracked tree is self-contained for tests, minimal demo, public-release audit, trace release, defense artifacts, and recorder help."
+  ]
+}

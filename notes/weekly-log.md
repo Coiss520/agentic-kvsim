@@ -84,6 +84,9 @@
 - 干净 checkout 复验（`a4e5932`，含完整 release、无 raw/registration）：
   65 tests、public-release audit、最小 demo 均通过；证据
   `results/clean_checkout_test_v0.16.0_full_release.json`。
+- 最终干净 checkout（`847efe7`，含完整 release、recorded-assistant
+  fixture、答辩 PPTX/PDF、录制脚本）：65 tests、audit、demo、脚本 --help
+  均通过；证据 `results/clean_checkout_test_v0.16.0_final.json`。
 - 生成 8 页答辩 deck（`submissions/presentation/`，PPTX + PDF，embedded
   speaker notes）；已用 LibreOffice 逐页渲染检查布局。
 - 新增 `HANDOFF.md`：整理用户侧的 mentor 确认、报名审核、公开仓库创建、

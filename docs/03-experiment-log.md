@@ -707,6 +707,10 @@ per-model 的解释。
   registration）：65 tests 通过，public-release audit 与最小 demo 通过，
   release 文件 41,083,542 bytes、SHA-256 匹配；证据
   `results/clean_checkout_test_v0.16.0_full_release.json`。
+- 最终干净 checkout（提交 `847efe7`，含完整 release、recorded-assistant
+  fixture、答辩 PPTX/PDF 与录制脚本）：65 tests、public-release audit、
+  最小 demo、录制脚本 `--help` 均通过；175 tracked files，无 raw/
+  registration/runs。证据 `results/clean_checkout_test_v0.16.0_final.json`。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 
