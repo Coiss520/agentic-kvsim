@@ -1,5 +1,5 @@
 {
-  "started_at_utc": "2026-12-21T09:47:42.187261+00:00",
+  "started_at_utc": "2026-12-21T09:52:36.080764+00:00",
   "config": {
     "base_url": "http://127.0.0.1:30000",
     "model": "default",
@@ -34,11 +34,18 @@
         "mean_output_len": 5.0
       },
       "recorded_assistant_generation": {
-        "model": "Qwen2.5-0.5B-Instruct",
-        "runtime": "SGLang v1.0.0 (lmsysorg/sglang:v1.0.0-cu130-runtime)",
+        "recorded_on_utc": "2026-12-21T09:51:03.314085+00:00",
+        "assistant_model_label": "Qwen2.5-0.5B-Instruct",
+        "server_label": "SGLang v1.0.0 local",
+        "base_url": "http://127.0.0.1:30000",
         "endpoint": "/v1/chat/completions",
         "temperature": 0.0,
-        "max_tokens": "per-turn output_tokens (4, 6)"
+        "max_tokens_mode": "per-turn output_tokens, default=8",
+        "successful_requests": 2,
+        "failed_requests": 0,
+        "total_prompt_tokens_observed": 260,
+        "total_completion_tokens_observed": 10,
+        "total_cached_tokens_observed": 64
       },
       "conversation_count": 1,
       "total_prompt_tokens": 192
@@ -55,7 +62,7 @@
     "cached_tokens": 64,
     "cache_hit_rate": 0.24615384615384617,
     "cached_tokens_missing": 0,
-    "wall_time_ms": 1408.6226999997962
+    "wall_time_ms": 1296.4875999996366
   },
   "requests": [
     {
@@ -65,7 +72,7 @@
       "model": "test-model",
       "requested_max_tokens": 4,
       "status": "ok",
-      "latency_ms": 1308.4223000005295,
+      "latency_ms": 1198.19920000009,
       "finish_reason": "length",
       "prompt_tokens": 93,
       "completion_tokens": 4,
@@ -94,7 +101,7 @@
       "model": "test-model",
       "requested_max_tokens": 6,
       "status": "ok",
-      "latency_ms": 99.31510000023991,
+      "latency_ms": 96.9015999999101,
       "finish_reason": "length",
       "prompt_tokens": 167,
       "completion_tokens": 6,

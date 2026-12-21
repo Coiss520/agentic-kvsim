@@ -193,16 +193,23 @@ server then replayed the fixture with `--recorded-assistant` and
 | 1 | 167 / 167 | 64 / 64 | 6 / 6 |
 
 Both recorded-mode requests were `recorded_assistant_used=true`; all measured
-prompt/cached/completion values matched the generation pass.  This validates
-the replayer's recorded-history path and deterministic server behavior on a
-non-AgentX synthetic fixture.  It does not establish official hidden-model or
-output-token-KV parity.
+prompt/cached/completion values matched the generation pass.  The fixture was
+produced by `scripts/record_message_assistants.py`, which records real chat
+replies and observed token counts into a trace.  In addition, reconstructing
+the prompt token history from the recorded fixture with the HuggingFace Qwen
+chat template gave 93/167 prompt tokens, matching the server-observed values
+for both turns (the bridge's planned 64/128 lengths are informational only).
+
+This validates the replayer's recorded-history path, the recorder helper, and
+deterministic server behavior on a non-AgentX synthetic fixture.  It does not
+establish official hidden-model or output-token-KV parity.
 
 Evidence:
 
 - [recorded-assistant replay](../results/real_server_recorded_assistant_replay.json)
 - [generation pass](../results/real_server_recorded_assistant_generation.json)
 - [comparison evidence](../results/recorded_assistant_smoke_comparison.json)
+- [chat tokenization probe](../results/chat_prompt_tokenization_probe.json)
 
 ## Limitations and unresolved questions
 

@@ -1,0 +1,29 @@
+{
+  "tool": "chat prompt tokenization probe",
+  "method": "AutoTokenizer.apply_chat_template(history, add_generation_prompt=True, tokenize=True); use input_ids length",
+  "tokenizer": "Qwen2.5-0.5B-Instruct local (not official)",
+  "fixture": "data/fixtures/message_recorded_smoke.json",
+  "fixture_sha256": "e5b9e99b9d643ce3963f0b23c17326cc5a7af40d1118b4d2a49ab404a67b1000",
+  "turns": [
+    {
+      "turn_index": 0,
+      "planned_prompt_tokens": 64,
+      "hf_chat_prompt_tokens": 93,
+      "server_observed_prompt_tokens": 93,
+      "match": true
+    },
+    {
+      "turn_index": 1,
+      "planned_prompt_tokens": 128,
+      "hf_chat_prompt_tokens": 167,
+      "server_observed_prompt_tokens": 167,
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "notes": [
+    "The recorded assistant replies are included in the history for the second turn.",
+    "Planned bridge prompt lengths 64/128 differ from actual chat prompt tokenization 93/167; the planned fields are informational in the agentic-trace loader.",
+    "This is a local Qwen/v1.0.0 synthetic probe, not official model/protocol evidence."
+  ]
+}

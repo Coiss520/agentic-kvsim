@@ -687,9 +687,14 @@ per-model 的解释。
 - 真实 server `recorded-assistant` 冒烟：用本地 Qwen 生成两轮 synthetic fixture
   的 assistant 回复，再在全新 server 上以 `--recorded-assistant`/`--recorded-output-len`
   重放；两轮 `recorded_assistant_used=true`，prompt tokens 93/167、cached
-  0/64、completion 4/6 与 generation pass 全部一致。证据
+  0/64、completion 4/6 与 generation pass 全部一致。新增
+  `scripts/record_message_assistants.py`，可直接把真实 chat 回复和 observed
+  token 数记录回 trace；HF Qwen chat template 对 recorded fixture 得到
+  93/167 prompt tokens，与 server 观测一致。证据
   `results/real_server_recorded_assistant_{generation,replay}.json`、
-  `results/recorded_assistant_smoke_comparison.json`、`data/fixtures/message_recorded_smoke.json`。
+  `results/chat_prompt_tokenization_probe.json`、
+  `results/recorded_assistant_smoke_comparison.json`、
+  `data/fixtures/message_recorded_smoke.json`。
   该 fixture 为 synthetic/test-bridge，不是 AgentX 或官方模型。
 - 新增 `scripts/run_demo.py` 一键最小 demo（fixture simulation、message
   sample、error-grid recheck；无需 Docker/GPU/tokenizer），实际运行输出

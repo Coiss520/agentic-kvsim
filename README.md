@@ -22,7 +22,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Cache model | default `radix` matching (variable-length nodes + split) with page-granular eviction; `per_model` cache scope; `node`/`block`/`global` ablations; `lru`, `slru`, `priority`, `tlru` scoring |
 | Active request pinning | optional `--schedule recorded`: prompt blocks pinned from arrival to `arrival + api_time`; default `serialized`; admission/queueing/preemption and output-token KV are not yet modeled, so over-pinned capacities fail cleanly |
 | Replayer | closed-loop multi-turn chat client; accepts message-only agentic-trace input; optional per-turn recorded output length; live-validated against SGLang v1.0.0 with `Qwen2.5-0.5B-Instruct` (page_size 1/64) |
-| Recorded-assistant replay | 2-turn synthetic fixture: fresh-server replay with `--recorded-assistant` matched generation pass (prompt tokens 93/167, cached 0/64) and used recorded history on both turns; local Qwen only |
+| Recorded-assistant replay | 2-turn synthetic fixture: fresh-server replay with `--recorded-assistant` matched generation pass (prompt tokens 93/167, cached 0/64) and used recorded history on both turns; HF chat-template prompts also matched server token counts; `scripts/record_message_assistants.py` records replies; local Qwen only |
 | AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests, flat-agent prefix-chain sessions, and `--session-prefix` selection; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
 | Derived trace sample | `data/samples/agentx_agentic_trace_sample.json`: 3 selected public AgentX sessions, 11 turns, message-only shape, Qwen2.5 generation tokenizer; sample only, full set generation documented |
 | Derived trace release | `data/release/agentx_weka_6trace_agentic_trace_qwen.json`: all six public sample traces, **74 conversations / 658 turns**, 41,083,542 bytes; official v1.0.0 loader accepts it; raw 393-trace corpus not committed |
@@ -684,7 +684,7 @@ results/         tracked aggregate smoke results
 docs/            official facts, plan, experiment log, HiSim runbook/backend
 submissions/     final submission materials and working specs
 docker/          official HiSim derived image
-scripts/         data fetch, split, minimal demo, HiSim/loader validation, release audit
+scripts/         fetch, demo, HiSim/loader/assistant-recording helpers, audit
 notes/           mentor questions and weekly log
 ```
 

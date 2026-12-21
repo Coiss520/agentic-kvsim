@@ -1,15 +1,16 @@
 {
-  "tool": "recorded-assistant quality smoke (local Qwen2.5-0.5B via SGLang v1.0.0)",
-  "started_at_utc": "2026-12-21T09:46:24.812564+00:00",
+  "tool": "scripts/record_message_assistants.py",
+  "started_at_utc": "2026-12-21T09:51:03.314085+00:00",
+  "input": "data\\fixtures\\message_recorded_smoke.json",
+  "output_trace": "results\\runs\\message_recorded_smoke_regenerated.json",
   "config": {
     "base_url": "http://127.0.0.1:30000",
     "endpoint": "/v1/chat/completions",
     "temperature": 0.0,
-    "max_tokens": "per-turn recorded output_tokens",
-    "server": "SGLang v1.0.0, page_size=64, context=16384, max_total_tokens=65536, max_running_requests=1"
+    "max_tokens_mode": "per-turn output_tokens, default=8",
+    "assistant_model_label": "Qwen2.5-0.5B-Instruct",
+    "server_label": "SGLang v1.0.0 local"
   },
-  "source_fixture": "results/runs/test_bridge_trace.json",
-  "output_fixture": "data/fixtures/message_recorded_smoke.json",
   "summary": {
     "sessions": 1,
     "requests": 2,
@@ -23,28 +24,28 @@
     {
       "session_id": "test-bridge",
       "turn_index": 0,
-      "status": "ok",
       "model": "test-model",
       "requested_max_tokens": 4,
+      "status": "ok",
       "prompt_tokens": 93,
-      "completion_tokens": 4,
       "cached_tokens": 0,
+      "completion_tokens": 4,
+      "finish_reason": "length",
       "assistant_chars": 10,
-      "assistant_sha256": "fc310f112579445dff5cbff3e5531391c182e4fa8d71b53ac18d3bf3c9476791",
-      "finish_reason": "length"
+      "assistant_sha256": "fc310f112579445dff5cbff3e5531391c182e4fa8d71b53ac18d3bf3c9476791"
     },
     {
       "session_id": "test-bridge",
       "turn_index": 1,
-      "status": "ok",
       "model": "test-model",
       "requested_max_tokens": 6,
+      "status": "ok",
       "prompt_tokens": 167,
-      "completion_tokens": 6,
       "cached_tokens": 64,
+      "completion_tokens": 6,
+      "finish_reason": "length",
       "assistant_chars": 30,
-      "assistant_sha256": "09bf8874749ed40c9a316557d2d22c56dc4ceec85f3ec1d96867ec9d777b4998",
-      "finish_reason": "length"
+      "assistant_sha256": "09bf8874749ed40c9a316557d2d22c56dc4ceec85f3ec1d96867ec9d777b4998"
     }
   ]
 }

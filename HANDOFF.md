@@ -29,7 +29,9 @@ result, and the public repositories have not been created/pushed.
   - `bench_serving`-style agentic-trace message bridge;
   - full derived six-trace release under `data/release/`.
 - **Replayer**: closed-loop sessions, tool waits, native token-ID and chat
-  replay, recorded assistant support, cache-usage extraction.
+  replay, recorded assistant support, cache-usage extraction;
+  `scripts/record_message_assistants.py` can record live chat replies into a
+  message trace (validated on a local-Qwen synthetic fixture).
 - **Simulators**: dependency-free four-policy simulator and official SGLang
   v1.0.0 CPU HiSim backend, with serialized/recorded pinning and Docker assets.
 - **Calibration evidence**: local real-server 4×3 grid and complete

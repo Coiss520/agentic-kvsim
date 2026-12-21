@@ -2,8 +2,8 @@
   "tool": "recorded-assistant real-server smoke comparison",
   "fixture": {
     "path": "data\\fixtures\\message_recorded_smoke.json",
-    "bytes": 2031,
-    "sha256": "c49c44ac96d1cff61a3cc83169d1a0f07ebc8b268616510adf9e68f77c1360b0"
+    "bytes": 2468,
+    "sha256": "e5b9e99b9d643ce3963f0b23c17326cc5a7af40d1118b4d2a49ab404a67b1000"
   },
   "generation_result": "results/real_server_recorded_assistant_generation.json",
   "recorded_assistant_result": "results/real_server_recorded_assistant_replay.json",
@@ -65,11 +65,11 @@
     "cached_tokens": 64,
     "cache_hit_rate": 0.24615384615384617,
     "cached_tokens_missing": 0,
-    "wall_time_ms": 1408.6226999997962
+    "wall_time_ms": 1296.4875999996366
   },
   "notes": [
     "The fixture is synthetic and not an AgentX-derived trace; it validates the replayer mode with local Qwen2.5-0.5B.",
-    "Generation pass records real assistant responses into the fixture; the replay pass uses those recorded responses as history on a fresh server and discards live replies.",
+    "Generation pass uses scripts/record_message_assistants.py; the replay pass uses those recorded responses as history on a fresh server and discards live replies.",
     "Prompt tokens 93/167 and cached tokens 0/64 are identical across both passes; this does not establish official hidden-model or output-token-KV parity."
   ]
 }

@@ -8,7 +8,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 - [ ] 独立仓库，可 `pip install`（本地 Git + v0.16.0 wheel/clean-venv 已验证；远端待建）
 - [x] trace 集（扩展部分可再分发）与获取脚本（已提交 3-session 派生 sample 与公开六 trace 派生 release：74 sessions/658 turns；完整 393-trace 语料仍需获取后生成/托管；tokenizer 依赖已注明）
 - [x] trace 格式说明（`submissions/trace-format.md` 工作稿；v1.0.0 官方 `AgenticTraceDataset` 已实际加载通过；官方隐藏协议/模型仍待确认）
-- [x] 回放器：闭环、session 依赖、工具等待、记录的 assistant 回复（本地 Qwen 真实 server recorded-assistant 冒烟：2/2 成功，历史使用 recorded reply，prompt/cached 与 generation pass 一致）
+- [x] 回放器：闭环、session 依赖、工具等待、记录的 assistant 回复（本地 Qwen 真实 server recorded-assistant 冒烟：2/2 成功；HF 重建的 prompt tokens 与 server observed 93/167 一致；已提供录制脚本）
 - [ ] 离线 CPU 仿真器：`lru`、`slru`、`tlru`、`priority`
 - [x] 四个策略 × 若干容量的误差表（本地 Qwen2.5 4×3 真实 server 网格完成：均值 0.012319pp、最差 0.081126pp；官方隐藏模型仍需复测）
 - [x] 单元测试 + 集成测试 + CI（65 tests；CI 同时运行 `run_demo.py`；Docker/GPU 集成仍需人工）

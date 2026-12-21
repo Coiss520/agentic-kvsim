@@ -114,9 +114,12 @@ Evidence: [error-grid.md](error-grid.md), [error-grid.csv](error-grid.csv),
 - **Recorded-assistant real-server smoke:** a synthetic two-turn fixture was
   generated with local Qwen2.5, then replayed on a fresh server with
   `--recorded-assistant`.  Both turns used recorded history; prompt tokens
-  93/167 and cached tokens 0/64 matched the generation pass.  This validates
-  the recorded-history mechanism for a deterministic local model, not the
-  official model or output-token KV.
+  93/167 and cached tokens 0/64 matched the generation pass.  The HF Qwen
+  chat-template reconstruction also gave 93/167 prompt tokens, matching server
+  observations.  `scripts/record_message_assistants.py` records live chat
+  replies and observed token counts back into a message trace.  This validates
+  the recorded-history mechanism and prompt tokenization for a deterministic
+  local model, not the official model or output-token KV.
 
 Evidence: `results/real_server_agentx_8192_lru*.json`,
 `docs/13-real-server-calibration.md`,
