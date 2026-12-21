@@ -129,7 +129,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev,data]"
 python -m pytest -q
+python scripts/run_demo.py
 ```
+
+`run_demo.py` is a one-command minimal demo: a fixture simulation, the
+message sample load, and the local 12-combination error-grid gate; it needs no
+Docker, GPU, raw data, or tokenizer.
 
 Add `bridge` (`.[dev,data,bridge]`) to use `export-agentic-trace` with a
 HuggingFace tokenizer.
@@ -669,7 +674,7 @@ results/         tracked aggregate smoke results
 docs/            official facts, plan, experiment log, HiSim runbook/backend
 submissions/     final submission materials and working specs
 docker/          official HiSim derived image
-scripts/         data fetch, split, official HiSim smoke and loader validation
+scripts/         data fetch, split, minimal demo, HiSim smoke/loader validation
 notes/           mentor questions and weekly log
 ```
 

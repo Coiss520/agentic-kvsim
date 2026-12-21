@@ -11,7 +11,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 - [ ] 回放器：闭环、session 依赖、工具等待、记录的 assistant 回复
 - [ ] 离线 CPU 仿真器：`lru`、`slru`、`tlru`、`priority`
 - [x] 四个策略 × 若干容量的误差表（本地 Qwen2.5 4×3 真实 server 网格完成：均值 0.012319pp、最差 0.081126pp；官方隐藏模型仍需复测）
-- [ ] 单元测试 + 集成测试 + CI
+- [x] 单元测试 + 集成测试 + CI（65 tests；CI 同时运行 `run_demo.py`；Docker/GPU 集成仍需人工）
 - [ ] 误差分析：误差来源、失败案例、已验证边界
 - [ ] README：安装、快速开始、复现命令、已知限制
 - [ ] 代码 Apache-2.0；trace 遵循 AgentX 许可证；新增数据脱敏/可再分发
@@ -46,7 +46,7 @@ HiSim 后端、四策略 CLI、页面级驱逐默认、打包的 HiSim 容器资
 
 - [ ] 干净环境安装命令
 - [ ] 数据获取命令 + sha256
-- [ ] 一次跑完的最小 demo（已有 `submissions/demo.md` 与预计算流程；仍需最终脚本/环境冻结）
+- [x] 一次跑完的最小 demo（`python scripts/run_demo.py`，无需 Docker/GPU/tokenizer；重实验使用预计算证据）
 - [ ] 完整 4×容量网格的命令与预期耗时
 - [ ] 3 次重复运行结果一致（或已知的随机来源已固定）
 - [ ] `results/` 中的每个数字能对应到脚本和命令

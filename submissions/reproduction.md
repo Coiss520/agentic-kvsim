@@ -44,6 +44,16 @@ The clean-checkout evidence is
 `results/packaging_verification_v0.16.0.json`.  Tests do not need
 `data/raw` or Docker.
 
+One-command minimal demo (no Docker/GPU/raw/tokenizer):
+
+```powershell
+python scripts/run_demo.py
+```
+
+Expected: 13-request fixture simulation (`hit_tokens=128`), 3 conversations /
+11 turns from the message sample, and the local 12-combination grid with
+mean 0.012319pp, worst 0.081126pp, pass and excellent true.
+
 ## 2. Fetch data and prepare the message sample
 
 Raw AgentX/Weka files are not committed.  Fetch the public six-trace sample

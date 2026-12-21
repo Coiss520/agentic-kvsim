@@ -20,6 +20,18 @@ server grid live.
   results are already saved under `results/`.
 - Never show `registration/` or local private files.
 
+## One-command minimal demo
+
+```powershell
+python scripts/run_demo.py
+```
+
+Expected output: the 13-request fixture simulation (`requests=13`,
+`hit_tokens=128`), the message sample (`3 conversations / 11 turns`), and the
+recomputed local error grid (`12 combinations`, mean `0.012319pp`, worst
+`0.081126pp`, `pass=True excellent=True`).  This uses no Docker, GPU, raw
+data, or tokenizer.  Heavy official/GPU runs are precomputed evidence.
+
 ## Architecture in one slide
 
 ![agentic-kvsim architecture](assets/architecture.png)
