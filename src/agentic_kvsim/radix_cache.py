@@ -289,11 +289,20 @@ class RadixPrefixCache:
         prompt_tokens: int,
         access_time: float,
         priority: int = 0,
+        count_match: bool = True,
     ) -> dict[str, int]:
+        """Match a prompt and insert its missing suffix.
+
+        ``count_match=False`` is used for the second access that inserts a
+        request's generated output pages; it preserves cache/eviction behavior
+        without counting a second match or touching matched-node hit counters.
+        """
+
         if prompt_tokens < 0:
             raise ValueError("prompt_tokens must be >= 0")
         if not block_ids:
-            self._matches += 1
+            if count_match:
+                self._matches += 1
             return {
                 "hit_blocks": 0,
                 "hit_tokens": 0,
@@ -338,11 +347,12 @@ class RadixPrefixCache:
             index += prefix_len
             break
 
-        for matched in matched_path:
-            matched.last_access = access_time
-            matched.hit_count += 1
-            matched.priority = max(matched.priority, priority)
-            matched.history_tokens = max(matched.history_tokens, prompt_tokens)
+        if count_match:
+            for matched in matched_path:
+                matched.last_access = access_time
+                matched.hit_count += 1
+                matched.priority = max(matched.priority, priority)
+                matched.history_tokens = max(matched.history_tokens, prompt_tokens)
 
         suffix = sequence[index:]
         parent = node if matched_path else self._root
@@ -364,7 +374,8 @@ class RadixPrefixCache:
 
         evicted = self._evict_to_capacity()
         hit_tokens = min(index * self.config.block_size, prompt_tokens)
-        self._matches += 1
+        if count_match:
+            self._matches += 1
         return {
             "hit_blocks": index,
             "hit_tokens": hit_tokens,

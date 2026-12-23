@@ -38,6 +38,8 @@ from .hisim import (
     parse_extra_server_args,
     resolve_hisim_workdir,
 )
+from .message_sim import simulate_messages
+from .request_compare import compare_request_records
 from .replay import ReplayConfig, ReplayError, replay_trace
 from .simulator import simulate, sweep
 from .token_replay import TokenReplayConfig, replay_autobench
@@ -249,6 +251,36 @@ def build_parser() -> argparse.ArgumentParser:
     grid.add_argument("--details", action="store_true")
     grid.add_argument("--output", default=None)
 
+    messages = sub.add_parser(
+        "simulate-messages",
+        help=(
+            "offline page-cache simulation from message-format traces with "
+            "recorded assistant replies"
+        ),
+    )
+    messages.add_argument("--trace", required=True)
+    messages.add_argument("--tokenizer", required=True)
+    messages.add_argument("--policy", default="lru")
+    messages.add_argument("--capacity-blocks", type=int, default=None)
+    messages.add_argument("--capacity-tokens", type=int, default=None)
+    messages.add_argument("--page-size", type=int, default=None)
+    messages.add_argument("--policy-config", default=None, help="JSON object")
+    messages.add_argument("--policy-config-file", default=None, help="JSON file")
+    messages.add_argument("--mode", choices=("block", "radix"), default="radix")
+    messages.add_argument(
+        "--eviction-granularity",
+        choices=("node", "page"),
+        default="page",
+    )
+    messages.add_argument(
+        "--cache-scope",
+        choices=("global", "per_model"),
+        default="per_model",
+    )
+    messages.add_argument("--trust-remote-code", action="store_true")
+    messages.add_argument("--details", action="store_true")
+    messages.add_argument("--output", default=None)
+
     live = sub.add_parser(
         "replay",
         help="closed-loop multi-turn replay against an OpenAI-compatible server",
@@ -345,6 +377,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--require-capacities-tokens", nargs="+", type=int, default=None
     )
     error_grid.add_argument("--require-complete", action="store_true")
+
+    compare = sub.add_parser(
+        "compare-requests",
+        help="find per-request cached-token divergences between real and simulated runs",
+    )
+    compare.add_argument("--real", required=True, help="real replay result JSON")
+    compare.add_argument("--sim", required=True, help="simulator result JSON")
+    compare.add_argument("--output", default=None)
 
     conv = sub.add_parser("convert", help="load a trace and write the extended JSON form")
     conv.add_argument("--input", required=True)
@@ -549,6 +589,102 @@ def main(argv: list[str] | None = None) -> int:
             f"max_abs_error_pp={summary['max_abs_error_pp']:.6f} "
             f"pass={summary['pass']} excellent={summary['excellent']}"
         )
+        return 0
+
+    if args.command == "simulate-messages":
+        if args.capacity_blocks is None and args.capacity_tokens is None:
+            parser.error("simulate-messages needs --capacity-blocks or --capacity-tokens")
+        try:
+            tokenizer = load_tokenizer(
+                args.tokenizer, trust_remote_code=args.trust_remote_code
+            )
+            trace = load_trace(args.trace, require_cache_keys=False)
+            page_size = int(args.page_size or trace.block_size)
+            if page_size < 1:
+                raise ValueError("page_size must be > 0")
+            blocks_from_tokens = None
+            if args.capacity_tokens is not None:
+                if args.capacity_tokens < 1:
+                    raise ValueError("capacity_tokens must be > 0")
+                if args.capacity_tokens % page_size:
+                    raise ValueError(
+                        "capacity_tokens must be a multiple of page_size"
+                    )
+                blocks_from_tokens = args.capacity_tokens // page_size
+            if args.capacity_blocks is None:
+                capacity_blocks = blocks_from_tokens
+            else:
+                capacity_blocks = int(args.capacity_blocks)
+                if (
+                    blocks_from_tokens is not None
+                    and blocks_from_tokens != capacity_blocks
+                ):
+                    raise ValueError(
+                        "--capacity-blocks conflicts with --capacity-tokens"
+                    )
+            if capacity_blocks is None or capacity_blocks < 1:
+                raise ValueError("capacity must be positive")
+            policy_config = _load_json_object(
+                args.policy_config,
+                args.policy_config_file,
+                what="policy-config",
+            )
+            config = CacheConfig(
+                capacity_blocks=capacity_blocks,
+                block_size=page_size,
+                policy=args.policy.lower(),
+                policy_config=policy_config,
+                mode=args.mode,
+                cache_scope=args.cache_scope,
+                eviction_granularity=args.eviction_granularity,
+            )
+            result = simulate_messages(
+                trace,
+                tokenizer,
+                config,
+                collect_requests=args.details,
+            )
+        except (ImportError, ValueError, OSError) as exc:
+            parser.error(str(exc))
+        result["trace"] = _trace_info(trace)
+        summary = result["summary"]
+        print(
+            f"policy={summary['policy']} capacity_tokens={summary['capacity_tokens']} "
+            f"requests={summary['requests']} prompt_tokens={summary['prompt_tokens']} "
+            f"cached_tokens={summary['hit_tokens']} "
+            f"cache_hit_rate={summary['cache_hit_rate']}"
+        )
+        _write_json(result, args.output)
+        return 0
+
+    if args.command == "compare-requests":
+        try:
+            real_payload = json.loads(Path(args.real).read_text(encoding="utf-8"))
+            sim_payload = json.loads(Path(args.sim).read_text(encoding="utf-8"))
+            real_requests = real_payload.get("requests")
+            sim_requests = sim_payload.get("requests")
+            if not isinstance(real_requests, list) or not isinstance(sim_requests, list):
+                raise ValueError("both inputs must contain a top-level requests list")
+            result = compare_request_records(real_requests, sim_requests)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            parser.error(str(exc))
+        print(
+            f"aligned={result['aligned_requests']} "
+            f"missing_sim={result['missing_simulated']} "
+            f"missing_real={result['missing_real']} "
+            f"prompt_mismatches={result['prompt_mismatches']} "
+            f"cached_mismatches={result['cached_mismatches']}"
+        )
+        first = result["first_cached_divergence"]
+        if first is None:
+            print("first_cached_divergence=none")
+        else:
+            print(
+                "first_cached_divergence="
+                f"session={first['session_id']} turn={first['turn_index']} "
+                f"real={first['real_cached_tokens']} sim={first['sim_cached_tokens']}"
+            )
+        _write_json(result, args.output)
         return 0
 
     trace = load_trace(

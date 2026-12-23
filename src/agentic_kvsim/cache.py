@@ -242,18 +242,25 @@ class PrefixCache:
         prompt_tokens: int,
         access_time: float,
         priority: int = 0,
+        count_match: bool = True,
     ) -> dict[str, int]:
         """Match a prompt, insert its missing suffix, and reclaim to capacity.
 
         ``access_time`` is a monotonically increasing logical timestamp supplied
         by the simulator.  Wall-clock gaps are not needed by the current policy
         set; the ordering of requests is what matters for LRU-style eviction.
+
+        ``count_match=False`` is used when inserting prompt and generated
+        output pages for the same request: it still inserts missing pages and
+        evicts to capacity, but does not touch matched-node hit counters or
+        count another request match.
         """
 
         if prompt_tokens < 0:
             raise ValueError("prompt_tokens must be >= 0")
         if not block_ids:
-            self._matches += 1
+            if count_match:
+                self._matches += 1
             return {
                 "hit_blocks": 0,
                 "hit_tokens": 0,
@@ -273,13 +280,14 @@ class PrefixCache:
             matched_path.append(node)
             hit_blocks += 1
 
-        # Touch matched nodes.  Only leaves can be candidates; the endpoint is
-        # handled after the suffix is inserted (it may become an internal node).
-        for matched in matched_path:
-            matched.last_access = access_time
-            matched.hit_count += 1
-            matched.priority = max(matched.priority, priority)
-            matched.history_tokens = max(matched.history_tokens, prompt_tokens)
+        if count_match:
+            # Touch matched nodes.  Only leaves can be candidates; the
+            # endpoint is handled after the suffix is inserted.
+            for matched in matched_path:
+                matched.last_access = access_time
+                matched.hit_count += 1
+                matched.priority = max(matched.priority, priority)
+                matched.history_tokens = max(matched.history_tokens, prompt_tokens)
 
         parent = node if matched_path else self._root
         suffix = block_ids[hit_blocks:]
@@ -306,7 +314,8 @@ class PrefixCache:
 
         evicted = self._evict_to_capacity()
         hit_tokens = min(hit_blocks * self.config.block_size, prompt_tokens)
-        self._matches += 1
+        if count_match:
+            self._matches += 1
         return {
             "hit_blocks": hit_blocks,
             "hit_tokens": hit_tokens,

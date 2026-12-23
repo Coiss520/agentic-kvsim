@@ -1,0 +1,49 @@
+{
+  "real_requests": 2,
+  "simulated_requests": 2,
+  "aligned_requests": 2,
+  "missing_simulated": 0,
+  "missing_real": 0,
+  "prompt_mismatches": 0,
+  "cached_mismatches": 0,
+  "first_cached_divergence": null,
+  "first_prompt_divergence": null,
+  "rows": [
+    {
+      "key": [
+        "ct",
+        0,
+        0
+      ],
+      "session_id": "test-bridge",
+      "turn_index": 0,
+      "model": "test-model",
+      "real_prompt_tokens": 93,
+      "sim_prompt_tokens": 93,
+      "prompt_match": true,
+      "real_cached_tokens": 0,
+      "sim_cached_tokens": 0,
+      "cached_match": true,
+      "cached_delta": 0,
+      "status": "compared"
+    },
+    {
+      "key": [
+        "ct",
+        0,
+        1
+      ],
+      "session_id": "test-bridge",
+      "turn_index": 1,
+      "model": "test-model",
+      "real_prompt_tokens": 167,
+      "sim_prompt_tokens": 167,
+      "prompt_match": true,
+      "real_cached_tokens": 64,
+      "sim_cached_tokens": 64,
+      "cached_match": true,
+      "cached_delta": 0,
+      "status": "compared"
+    }
+  ]
+}

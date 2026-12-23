@@ -91,3 +91,22 @@ def test_radix_priority_works_on_leaf_nodes() -> None:
     access(cache, [5, 6], 3, priority=3)
     assert access(cache, [3, 4], 4, priority=5)["hit_blocks"] == 2
     assert access(cache, [1, 2], 5, priority=1)["hit_blocks"] == 0
+
+
+def test_count_match_false_does_not_touch_radix_lru() -> None:
+    cache = make_cache("lru", capacity=2)
+    access(cache, [1], 1)
+    access(cache, [2], 2)
+    assert cache.matched_requests == 2
+
+    result = cache.access(
+        [1],
+        prompt_tokens=64,
+        access_time=3,
+        count_match=False,
+    )
+    assert result["hit_blocks"] == 1
+    assert cache.matched_requests == 2
+
+    access(cache, [3], 4)
+    assert access(cache, [1], 5)["hit_blocks"] == 0

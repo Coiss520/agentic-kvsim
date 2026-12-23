@@ -1,0 +1,118 @@
+{
+  "backend": "message-tokenizer-page-cache",
+  "cache": {
+    "capacity_blocks": 1024,
+    "block_size": 64,
+    "policy": "lru",
+    "policy_config": {},
+    "mode": "radix",
+    "cache_scope": "per_model",
+    "eviction_granularity": "page"
+  },
+  "summary": {
+    "backend": "message-tokenizer-page-cache",
+    "policy": "lru",
+    "policy_config": {},
+    "capacity_blocks": 1024,
+    "capacity_tokens": 65536,
+    "page_size": 64,
+    "cache_mode": "radix",
+    "cache_scope": "per_model",
+    "eviction_granularity": "page",
+    "requests": 2,
+    "prompt_tokens": 260,
+    "hit_tokens": 64,
+    "miss_tokens": 196,
+    "cache_hit_rate": 0.24615384615384617,
+    "assistant_output_tokens": 14,
+    "assistant_output_mode": "recorded assistant text tokenized through the chat template",
+    "evicted_blocks": 0,
+    "cache_blocks_after": 2,
+    "by_model": [
+      {
+        "model": "test-model",
+        "requests": 2,
+        "prompt_tokens": 260,
+        "hit_tokens": 64,
+        "assistant_output_tokens": 14,
+        "cache_hit_rate": 0.24615384615384617
+      }
+    ]
+  },
+  "requests": [
+    {
+      "request_id": 1,
+      "request_index": 0,
+      "conversation_index": 0,
+      "session_id": "test-bridge",
+      "turn_index": 0,
+      "model": "test-model",
+      "prompt_tokens": 93,
+      "cached_tokens": 0,
+      "hit_tokens": 0,
+      "miss_tokens": 93,
+      "assistant_output_tokens": 6,
+      "assistant_output_source": "recorded_text_chat_template",
+      "evicted_blocks": 0,
+      "cached_blocks_after": 1,
+      "status": "ok"
+    },
+    {
+      "request_id": 2,
+      "request_index": 1,
+      "conversation_index": 0,
+      "session_id": "test-bridge",
+      "turn_index": 1,
+      "model": "test-model",
+      "prompt_tokens": 167,
+      "cached_tokens": 64,
+      "hit_tokens": 64,
+      "miss_tokens": 103,
+      "assistant_output_tokens": 8,
+      "assistant_output_source": "recorded_text_chat_template",
+      "evicted_blocks": 0,
+      "cached_blocks_after": 2,
+      "status": "ok"
+    }
+  ],
+  "trace": {
+    "metadata": {
+      "schema_version": "agentic-trace.v1",
+      "source": "synthetic test-bridge message smoke fixture (not AgentX)",
+      "generator": "agentic_kvsim.agentic_bridge; length-synthetic conversion following SGLang PR #38812",
+      "block_size": 64,
+      "output_len": null,
+      "max_turns": 2,
+      "include_subagents": false,
+      "min_delta_tokens": 32,
+      "context_reset_ratio": 0.1,
+      "seed": 42,
+      "statistics": {
+        "num_conversations": 1,
+        "num_turns": 2,
+        "total_prompt_tokens": 192,
+        "max_prompt_tokens": 128,
+        "total_output_tokens": 10,
+        "mean_output_len": 5.0
+      },
+      "recorded_assistant_generation": {
+        "recorded_on_utc": "2026-12-21T09:51:03.314085+00:00",
+        "assistant_model_label": "Qwen2.5-0.5B-Instruct",
+        "server_label": "SGLang v1.0.0 local",
+        "base_url": "http://127.0.0.1:30000",
+        "endpoint": "/v1/chat/completions",
+        "temperature": 0.0,
+        "max_tokens_mode": "per-turn output_tokens, default=8",
+        "successful_requests": 2,
+        "failed_requests": 0,
+        "total_prompt_tokens_observed": 260,
+        "total_completion_tokens_observed": 10,
+        "total_cached_tokens_observed": 64
+      },
+      "conversation_count": 1,
+      "total_prompt_tokens": 192
+    },
+    "requests": 2,
+    "conversations": 1
+  }
+}

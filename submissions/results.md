@@ -9,12 +9,13 @@ confirmation.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Unit/integration tests | **65 passed** | `python -m pytest -q` |
+| Unit/integration tests | **75 passed** | `python -m pytest -q` |
 | Wheel | v0.16.0 built and clean-venv installed | `results/packaging_verification_v0.16.0.json` |
 | Clean checkout | 65 tests pass without `data/raw` | `results/clean_checkout_test_v0.16.0.json` |
 | Local real-server 4×3 grid | mean 0.012319pp, worst 0.081126pp, pass + excellent | [error-grid.md](error-grid.md), [error-grid.csv](error-grid.csv) |
 | Official message-loader check | v1.0.0 `AgenticTraceDataset` accepts the sample (3 rows / 11 turns) and the full six-trace release (74 rows / 658 turns) | `results/agentic_trace_sample_official_load.json`, `results/agentic_trace_full_release_official_load.json` |
 | Recorded-assistant real-server smoke | 2/2 success; recorded history used on both turns; prompt/cached tokens match generation pass (93/167; 0/64) | `results/recorded_assistant_smoke_comparison.json` |
+| Message-format offline simulation | prompts 93/167 and cached 0/64 match real-server recorded-assistant replay; per-request comparison has zero mismatches | `results/message_simulator_recorded_smoke.json`, `results/message_simulator_replay_comparison.json` |
 | Official hidden-model grid | **not available/not claimed** | awaiting mentor/protocol/model |
 
 ## 1. Trace set and session recovery
@@ -120,6 +121,16 @@ Evidence: [error-grid.md](error-grid.md), [error-grid.csv](error-grid.csv),
   replies and observed token counts back into a message trace.  This validates
   the recorded-history mechanism and prompt tokenization for a deterministic
   local model, not the official model or output-token KV.
+- **Message-format offline prototype:** `simulate-messages` reconstructs full
+  prompts from message deltas and recorded assistant replies via the chat
+  template, matches only complete 64-token pages, and inserts the recorded
+  assistant's complete pages after each turn. On the synthetic local-Qwen
+  fixture it reports prompt 93/167 and cached 0/64, matching the real server.
+  `compare-requests` aligns the two per-request series and reports zero
+  prompt/cached mismatches and no first divergence. This is still the
+  package's reference page cache, not an upstream HiSim extension; assistant
+  template tokens include end-of-turn tokens (6/8) while server completion
+  counts are 4/6, so output-token semantics remain version-dependent.
 
 Evidence: `results/real_server_agentx_8192_lru*.json`,
 `docs/13-real-server-calibration.md`,

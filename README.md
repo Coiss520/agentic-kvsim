@@ -13,7 +13,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 - ModelScope project page: **https://modelscope.cn/models/Coiss520/agentic-kvsim**
 - ModelScope dataset: **https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace**
 
-## Status (2026-12-21)
+## Status (2026-12-23)
 
 | Item | State |
 | --- | --- |
@@ -29,6 +29,8 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Active request pinning | optional `--schedule recorded`: prompt blocks pinned from arrival to `arrival + api_time`; default `serialized`; admission/queueing/preemption and output-token KV are not yet modeled, so over-pinned capacities fail cleanly |
 | Replayer | closed-loop multi-turn chat client; accepts message-only agentic-trace input; optional per-turn recorded output length; live-validated against SGLang v1.0.0 with `Qwen2.5-0.5B-Instruct` (page_size 1/64) |
 | Recorded-assistant replay | 2-turn synthetic fixture: fresh-server replay with `--recorded-assistant` matched generation pass (prompt tokens 93/167, cached 0/64) and used recorded history on both turns; HF chat-template prompts also matched server token counts; `scripts/record_message_assistants.py` records replies; local Qwen only |
+| Message-format offline simulation | `simulate-messages` reconstructs chat prompts with recorded assistant replies, page-matches full pages, and inserts recorded assistant-token pages; 2-turn local-Qwen fixture matches real-server prompts/cached tokens (93/167, 0/64). Reference cache path, not yet an upstream HiSim extension |
+| Per-request comparison | `compare-requests` aligns real/simulated request rows by session/turn and reports prompt mismatches, cached-token mismatches, and the first cached-token divergence |
 | AgentX message bridge | optional `export-agentic-trace` based on closed PR #38812's length-synthetic design; now includes main n/s requests, flat-agent prefix-chain sessions, and `--session-prefix` selection; current SGLang AgentX benchmark uses InferenceX's hash-based harness (#49443/#49534); Track 3.2 protocol still unconfirmed |
 | Derived trace sample | `data/samples/agentx_agentic_trace_sample.json`: 3 selected public AgentX sessions, 11 turns, message-only shape, Qwen2.5 generation tokenizer; sample only, full set generation documented |
 | Derived trace release | `data/release/agentx_weka_6trace_agentic_trace_qwen.json`: all six public sample traces, **74 conversations / 658 turns**, 41,083,542 bytes; official v1.0.0 loader accepts it; raw 393-trace corpus not committed |
@@ -44,7 +46,7 @@ Track 3.2** — *Agentic trace set, replayer, and offline KV-cache simulator*.
 | Local four-policy grid | 142-request AgentX-derived Autobench workload, page_size64, capacities 65,536/131,072/183,360; local Qwen2.5 real server vs official CPU HiSim: mean 0.012319pp, worst 0.081126pp, pass + excellent; **local calibration, not official hidden model** |
 | Real-server micro-validation | 2026-12-18: SGLang v1.0.0 GPU image + local Qwen2.5-0.5B; 16-request token-ID LRU 0.0000pp at page_size=1/64, including 8,192-token and 65,536-token real-server controls; live chat replay returned cached tokens. See [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md) |
 | Policy calibration | official 4×3 grid complete on v1.0.0; page-granular custom LRU/TLRU/priority close, custom SLRU still off; official version pin still required |
-| Tests | 65 passing |
+| Tests | 75 passing |
 | AgentX sample run | 6 traces, 658 requests, 30 explicit session groups -> 74 sessionized conversations, 60.8M prompt tokens (smoke only) |
 | Real SGLang alignment | local micro-validation passed; official fixed model, hidden protocol, and full policy grid still pending |
 | Local compute | WSL2 Ubuntu + RTX 5060 8GB (sm_120); official HiSim CPU image and SGLang v1.0.0 GPU image working; 8GB is still insufficient for full AgentX 256K |
@@ -122,6 +124,15 @@ The rejected alternatives and the single-track decision are in
   recorded reply), waits the tool interval, and only then sends the next turn.
   Live-validated against SGLang v1.0.0 on 2026-12-18 with a local small model;
   see [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md).
+- Simulates **message-format** agentic traces offline (`simulate-messages`):
+  the tokenizer's chat template reconstructs full prompts from message deltas
+  and recorded assistant replies, full pages are matched against the cache,
+  and recorded assistant token pages are inserted after each turn.  A
+  real-fixture comparison reports per-request cached tokens and first
+  divergence (`compare-requests`).  The current engine is the package's
+  reference page cache; extending official HiSim with the same message/session
+  path is still a target.  See
+  [docs/14-message-simulation.md](docs/14-message-simulation.md).
 - Converts AgentX/Weka JSONL to a `bench_serving`-style agentic-trace JSON
   with an optional tokenizer bridge (`export-agentic-trace`), retaining
   arrival/tool-wait/session metadata and per-turn recorded output lengths.
@@ -151,8 +162,8 @@ the public repository (also run by CI):
 python scripts/audit_public_release.py
 ```
 
-Add `bridge` (`.[dev,data,bridge]`) to use `export-agentic-trace` with a
-HuggingFace tokenizer.
+Add `bridge` (`.[dev,data,bridge]`) to use `export-agentic-trace` or
+`simulate-messages` with a HuggingFace tokenizer.
 
 If editable installation is not possible in your environment, run with
 `PYTHONPATH=src` (PowerShell):
@@ -329,6 +340,36 @@ hits because the short fixture prompts are below one 64-token page. See
 server setup and caveats. This is local micro-validation, not official
 acceptance.
 
+### Message-path offline simulation
+
+`simulate-messages` closes the bridge between message-only `agentic-trace`
+inputs and the page-level cache model.  It requires a chat tokenizer and
+recorded assistant replies for every non-final turn:
+
+```powershell
+python -m agentic_kvsim.cli simulate-messages `
+  --trace data/fixtures/message_recorded_smoke.json `
+  --tokenizer <local-chat-tokenizer> `
+  --policy lru --capacity-tokens 65536 --page-size 64 `
+  --details --output results/message_simulator_recorded_smoke.json
+
+python -m agentic_kvsim.cli compare-requests `
+  --real results/real_server_recorded_assistant_replay.json `
+  --sim results/message_simulator_recorded_smoke.json `
+  --output results/message_simulator_replay_comparison.json
+```
+
+The local Qwen fixture gives prompt tokens `93/167` and cached tokens `0/64`,
+matching the real-server replay.  Page matching uses only complete pages;
+recorded assistant text is rendered through the same chat template and its
+trailing template tokens count toward the inserted assistant pages.  This
+differs from the server's reported completion-token count, which can exclude
+end-of-turn tokens; the fixture therefore validates page accounting, not an
+official output-token convention.  Sessions are processed in
+`Trace.ordered_requests` order and active request pages are pinned; concurrent
+session interleaving, queueing, and HiSim's message-serving adapter are not
+modeled here.  The official target is still a HiSim extension.
+
 ## Trace format
 
 The formal working draft (source Weka shape, session recovery, both derived
@@ -361,8 +402,9 @@ The top-level object remains compatible with the current SGLang
 `arrival_ts_ms`, `tool_wait_ms`, `session_id`, per-turn `priority`, and optional
 `replay_sequence` are the additive fields required or useful for Track 3.2.
 **The current upstream loader ignores these extra fields.** Message-only traces
-(no `cache_keys`) are accepted by live replay; offline cache simulation still
-requires `cache_keys`. The length-synthetic bridge can convert hash-only
+(no `cache_keys`) are accepted by live replay and by `simulate-messages` when
+each non-final turn has a recorded `assistant_response`; the original
+hash/cache-level simulator still requires `cache_keys`. The length-synthetic bridge can convert hash-only
 AgentX rows to messages, but it does not preserve hash-block prefixes. A
 hash-faithful on-wire bridge remains open; [public SGLang PR
 #47050](https://github.com/sgl-project/sglang/pull/47050) (`timed-trace`) is a
@@ -667,6 +709,8 @@ src/agentic_kvsim/
   radix_cache.py default variable-length radix-node cache
   cache.py       one-node-per-block ablation cache
   replay.py      closed-loop live replayer and usage extraction
+  message_sim.py message-format page-cache reconstruction with recorded replies
+  request_compare.py real-vs-simulated per-request first-divergence report
   token_replay.py Autobench token-ID replay against SGLang /generate
   agentic_bridge.py optional AgentX -> SGLang agentic-trace message bridge
   sessionize.py  hash-prefix chain session recovery for flat AgentX agents

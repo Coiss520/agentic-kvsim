@@ -36,6 +36,8 @@ from .hisim import (
     resolve_hisim_workdir,
     summarize_official_metrics,
 )
+from .message_sim import simulate_messages
+from .request_compare import compare_request_records
 from .simulator import simulate, sweep
 from .token_replay import TokenReplayConfig, replay_autobench
 from .trace import Turn, Trace, load_trace, load_weka_jsonl
@@ -55,6 +57,8 @@ __all__ = [
     "simulate",
     "sweep",
     "replay_trace",
+    "simulate_messages",
+    "compare_request_records",
     "TokenReplayConfig",
     "replay_autobench",
     "build_agentic_trace",

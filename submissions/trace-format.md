@@ -136,15 +136,19 @@ Field semantics:
   `prompt_tokens <= len(cache_keys) * block_size`.
 - `prompt_tokens`, `completion_tokens` (alias `output_tokens`): token counts.
 - `arrival_ts_ms`, `tool_wait_ms`, `priority`: track timing/priority fields.
-- `messages`, `assistant_response`: live-replay fields; message-only traces
-  may omit `cache_keys` when loaded with `require_cache_keys=False` for replay.
+- `messages`, `assistant_response`: live-replay and message-path simulation
+  fields; message-only traces may omit `cache_keys` when loaded with
+  `require_cache_keys=False` for replay or `simulate-messages`.  The message
+  simulator requires the recorded `assistant_response` on every non-final turn.
 - `session_id`, `turn_index`, `replay_sequence`: session and deterministic
   ordering metadata.
 - `api_time_ms`, `ttft_ms`: optional timing measurements.
 
-Message-only agentic traces are rejected by the offline simulator unless
-`cache_keys` are supplied.  This is intentional: the cache simulator does not
-tokenize free text.
+Message-only agentic traces are rejected by the cache-level `simulate`/`sweep`
+simulator unless `cache_keys` are supplied.  It does not tokenize free text.
+The separate `simulate-messages` path uses a chat tokenizer and recorded
+assistant replies to construct full prompts and page keys; it is a message-path
+prototype, not the upstream HiSim extension.
 
 ## 3. Output B: `bench_serving`-style agentic-trace message JSON
 

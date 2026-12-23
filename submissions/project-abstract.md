@@ -48,7 +48,7 @@ are documented in `submissions/trace-format.md`.
 
 ## Results to date
 
-- **Tests and packaging:** 65 passing tests; v0.16.0 wheel verified in a clean
+- **Tests and packaging:** 75 passing tests; v0.16.0 wheel verified in a clean
   venv and a clean no-raw checkout; CI workflow present.
 - **Session recovery:** on the public six-trace sample, 658 requests and 30
   explicit groups become 74 sessions (44 derived flat-agent sessions) without
@@ -73,7 +73,10 @@ are documented in `submissions/trace-format.md`.
   history, and prompt/cached token counts matched the generation pass
   (93/167; 0/64).  HuggingFace chat-template reconstruction of the prompt
   tokens also matched server observations; `scripts/record_message_assistants.py`
-  can record live chat replies into a message trace.
+  can record live chat replies into a message trace.  A message-format
+  page-cache prototype (`simulate-messages`) now reproduces the same
+  prompts/cached tokens offline and reports zero per-request mismatch via
+  `compare-requests`; it is not yet an upstream HiSim extension.
 - **Message trace sample:** a derived three-session, eleven-turn
   `agentic-trace` sample is committed under `data/samples/`, with provenance,
   license notes, and generation command.  The actual SGLang v1.0.0

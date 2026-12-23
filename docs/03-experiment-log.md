@@ -727,6 +727,19 @@ per-model 的解释。
   license/task”提示。已给正确的 `dataset-repo/README.md` 增加 YAML
   front matter（license + tasks），需在数据集页替换。模型页仍为“预发布”
   （缺模型权重/结构），不是 README 问题。
+- 2026-12-23 官方 SGLang 直播 3.2 slides（44–49）进一步明确流程：
+  HiSim 扩展、第一轮 LRU 逐容量找首个 per-request `cached_tokens` 偏差、
+  第二轮四策略、recorded assistant 双侧同 history、整页匹配。
+  新增 `simulate-messages`：用 chat template 重建 message history、对完整
+  page 做前缀匹配、插入 recorded assistant 产生的完整页，并按请求顺序
+  pin 活跃请求页面；新增 `compare-requests` 按 session/turn 对齐并报告
+  首个 cached-token 分歧。本地 Qwen recorded fixture 结果
+  prompt 93/167、cached 0/64 与真实 server 一致；对比结果 aligned=2，
+  prompt_mismatches=0，cached_mismatches=0，first_divergence=none。
+  该模块是自研 page-cache 参考实现，**尚非 SGLang HiSim 上游扩展**；
+  assistant 模板 span 为 6/8 tokens，server completion 为 4/6，官方
+  output-token 语义仍需确认。证据：`results/message_simulator_recorded_smoke.json`、
+  `results/message_simulator_replay_comparison.json`、`docs/14-message-simulation.md`。
 
 ## 5. 已知模型缺口（必须在 W4–W7 解决或明确放弃）
 

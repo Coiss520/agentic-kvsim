@@ -257,6 +257,29 @@ tokens 93/167, cached tokens 0/64, matching the generation pass in
 `results/real_server_recorded_assistant_generation.json`.  This is a
 synthetic/local-Qwen mechanism test, not AgentX or official hidden-model data.
 
+### Message-format offline simulation smoke
+
+The message-path prototype needs a local chat tokenizer and recorded assistant
+replies on every non-final turn:
+
+```powershell
+python -m agentic_kvsim.cli simulate-messages `
+  --trace data/fixtures/message_recorded_smoke.json `
+  --tokenizer data/cache/models/Qwen2.5-0.5B-Instruct `
+  --policy lru --capacity-tokens 65536 --page-size 64 `
+  --details --output results/message_simulator_recorded_smoke.json
+
+python -m agentic_kvsim.cli compare-requests `
+  --real results/real_server_recorded_assistant_replay.json `
+  --sim results/message_simulator_recorded_smoke.json `
+  --output results/message_simulator_replay_comparison.json
+```
+
+Expected: prompt tokens 93/167, cached 0/64, and a comparison with aligned=2,
+zero prompt/cached mismatches, and no first divergence.  Page matching is
+full-page only; the current implementation is the package's reference cache,
+not an upstream HiSim message extension.
+
 ## 6. Recompute the error grid
 
 ```powershell

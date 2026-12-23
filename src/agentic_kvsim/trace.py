@@ -176,6 +176,15 @@ def _turn_from_mapping(
     prompt_tokens = int(
         _first_present(raw, "prompt_tokens", "input_tokens") or 0
     )
+    if (
+        blocks_value is not None
+        and not require_cache_keys
+        and isinstance(blocks_value, (list, tuple))
+        and not blocks_value
+    ):
+        # Message-only traces written through write_trace_json may carry an
+        # empty cache_keys field.  Treat it as absent for replay/simulation.
+        blocks_value = None
     if blocks_value is None:
         if require_cache_keys:
             raise ValueError(

@@ -99,6 +99,13 @@
   模型项目卡而非数据集卡，页面提示缺失 YAML license/task。已给专门的
   dataset card 增加 YAML front matter，需在魔搭页替换；模型页仍因缺权重
   保持“预发布”。
+- **message 路径原型（2026-12-23）**：根据官方直播 3.2 slides 44–49，
+  新增 `simulate-messages` 与 `compare-requests`：用 chat template 重建
+  message 历史，整页匹配，插入 recorded assistant 页面，按 session/turn
+  报告首个 cached-token 分歧。本地 Qwen recorded fixture 的 prompts 93/167、
+  cached 0/64 与真实 server 一致；aligned=2、无 mismatch。测试 75。
+  注意：仍是包内参考 cache，不是 HiSim 上游扩展；assistant 模板 span 6/8
+  vs server completion 4/6，官方 output-token 语义待确认。
 - 生成 8 页答辩 deck（`submissions/presentation/`，PPTX + PDF，embedded
   speaker notes）；已用 LibreOffice 逐页渲染检查布局。
 - 新增 `HANDOFF.md`：整理用户侧的 mentor 确认、报名审核、公开仓库创建、

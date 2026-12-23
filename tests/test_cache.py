@@ -113,3 +113,24 @@ def test_invalid_configs_are_rejected() -> None:
             block_size=64,
             eviction_granularity="page-ish",
         )
+
+
+def test_count_match_false_does_not_touch_lru_or_match_count() -> None:
+    cache = make_cache("lru", capacity=2)
+    access(cache, [1], 1)
+    access(cache, [2], 2)
+    assert cache.matched_requests == 2
+
+    result = cache.access(
+        [1],
+        prompt_tokens=64,
+        access_time=3,
+        count_match=False,
+    )
+    assert result["hit_blocks"] == 1
+    assert cache.matched_requests == 2
+
+    # The non-counting access must not refresh node 1's LRU timestamp, so the
+    # next insertion evicts node 1 rather than node 2.
+    access(cache, [3], 4)
+    assert access(cache, [1], 5)["hit_blocks"] == 0

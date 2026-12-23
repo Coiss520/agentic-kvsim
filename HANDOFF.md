@@ -1,20 +1,20 @@
 # Handoff and user-action guide
 
-As of 2026-12-21, this repository is a **locally calibrated working submission**
+As of 2026-12-23, this repository is a **locally calibrated working submission**
 for ModelScope AI Open 2027 Track 3.2.  It is not yet an official acceptance
-result.  The GitHub repository and ModelScope project/dataset pages now exist;
-final cross-link updates still need to be pushed by the account owner.
+result.  The GitHub repository and ModelScope project/dataset pages are live;
+the latest message-path prototype commit still needs to be pushed.
 
 ## Current snapshot
 
 | Item | State |
 | --- | --- |
 | Package | `agentic-kvsim` **0.16.0** |
-| Tests | **65 passed** |
-| Local Git | branch `main`; `origin` configured; final cross-link commit to be pushed |
+| Tests | **75 passed** |
+| Local Git | branch `main`; `origin` configured; message-path/docs commit to be pushed |
 | Remote | [GitHub](https://github.com/Coiss520/agentic-kvsim) · [ModelScope model](https://modelscope.cn/models/Coiss520/agentic-kvsim) · [ModelScope dataset](https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace) |
 | Registration | submitted 2026-12-15; signup page confirmed; awaiting review |
-| ModelScope status | project/dataset pages created; project README uploaded; model page is "预发布" because it has no model weights; dataset zip uploaded, but its README currently appears to be the project card (4.77KB) instead of the dataset card — replace to clear the YAML metadata warning |
+| ModelScope status | project/dataset pages live; dataset zip and the correct 3.51KB dataset README uploaded, no pre-release badge (optional domain/task classification tip remains); model page README updated but still "预发布" because it has no model weights |
 | Official SGLang target | unconfirmed (v1.0.0 image used for calibration; PR #38423 is open/unmerged) |
 | Official fixed model/tokenizer/protocol | unconfirmed |
 | Local calibration | four-policy × three-capacity grid: mean **0.012319pp**, worst **0.081126pp**, pass + excellent |
@@ -36,6 +36,8 @@ final cross-link updates still need to be pushed by the account owner.
   message trace (validated on a local-Qwen synthetic fixture).
 - **Simulators**: dependency-free four-policy simulator and official SGLang
   v1.0.0 CPU HiSim backend, with serialized/recorded pinning and Docker assets.
+  `simulate-messages` adds message-trace tokenization and page-cache simulation
+  with recorded assistant replies; `compare-requests` reports first divergence.
 - **Calibration evidence**: local real-server 4×3 grid and complete
   error-grid CSV/JSON gate.
 - **Official checks**: actual SGLang v1.0.0 `AgenticTraceDataset` loads the
@@ -57,6 +59,7 @@ Key entry points:
 - [submissions/presentation/README.md](submissions/presentation/README.md)
 - [docs/03-experiment-log.md](docs/03-experiment-log.md)
 - [docs/13-real-server-calibration.md](docs/13-real-server-calibration.md)
+- [docs/14-message-simulation.md](docs/14-message-simulation.md)
 - [notes/mentor-questions.md](notes/mentor-questions.md)
 
 ## P0 — actions only the user/account owner can do
@@ -93,23 +96,23 @@ The public pages now exist:
 - ModelScope project: https://modelscope.cn/models/Coiss520/agentic-kvsim
 - ModelScope dataset: https://modelscope.cn/datasets/Coiss520/agentic-kvsim-agentx-trace
 
-The ModelScope cards and cross-links are prepared locally.  Push the final
-cross-link commit from the account owner's session:
+The ModelScope cards and cross-links are live.  Push the latest
+message-path/docs commit from the account owner's session:
 
 ```powershell
 git status
 git push
 ```
 
-The dataset page now contains the zipped release.  Replace its README with
-`submissions/modelscope/dataset-repo/README.md`; the currently uploaded README
-is 4.77KB, which matches the project card rather than the dataset card.  The
-dataset card starts with YAML front matter (`license`, `tasks`) and is 3.5KB.
+The dataset page now contains the zipped release and the correct 3.51KB
+`submissions/modelscope/dataset-repo/README.md`; its pre-release badge is gone.
 The upload package is
 `results/runs/modelscope_upload/agentx_weka_6trace_agentic_trace_qwen.zip`
 (27,068,221 bytes; contains the canonical 41MB JSON).  ModelScope's dataset
 validation expects data files such as `.jsonl`/`.zip`;
 use the zip package rather than the raw `.json`.
+An optional classification tip remains; add `domain`/`tags` YAML later if the
+page should be fully classified.
 
 The model page remains "预发布" because a model repository normally requires
 model weights/structure files.  This project is a tool repository and does not
